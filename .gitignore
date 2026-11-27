@@ -1,0 +1,35 @@
+# Fichiers de travail : jamais publiés
+shots/
+.atelier/
+node_modules/
+.claude/
+.taste-skill/
+.playwright-mcp/
+skills-lock.json
+A-COMPLETER.md
+
+# Fichiers sensibles
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+credentials*.json
+secrets*.json
+*.secret
+.npmrc
+.netrc
+
+# Système et journaux
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+
+# Base du kit : seuls les fichiers chargés par le site sont publiés
+assets/ui/*
+!assets/ui/ui.js
+assets/motion/*.html
+assets/motion/meta.json

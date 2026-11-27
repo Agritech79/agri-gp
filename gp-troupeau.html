@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="fr" data-type="software" data-radius="sharp" data-buttons="pill" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GP Troupeau : le comptage du bétail par caméra et drone | Agri GP</title>
+<meta name="description" content="GP Troupeau compte vos bêtes sur les images de vos caméras et de votre drone, et vous prévient sur votre téléphone quand il en manque une. Demandez un devis.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="GP Troupeau : le comptage du bétail par caméra et drone | Agri GP">
+<meta property="og:description" content="GP Troupeau compte vos bêtes sur les images de vos caméras et de votre drone, et vous prévient sur votre téléphone quand il en manque une. Demandez un devis.">
+<meta property="og:url" content="https://agrigp.tech/gp-troupeau.html">
+<meta property="og:image" content="https://agrigp.tech/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://agrigp.tech/gp-troupeau.html">
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+<link rel="preload" href="fonts/barlow-condensed-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="css/agri.css">
+<link rel="stylesheet" href="css/pages.css">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<link rel="stylesheet" href="css/produit.css">
+</head>
+<body>
+<!-- type: software ; page GP Troupeau, structure page produit : héros, matériel, relance, appli, guide de choix, fiche technique, installation, FAQ, conclusion -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+  <linearGradient id="inox" x1="0" x2="1"><stop offset="0" stop-color="#8f948b"/><stop offset=".32" stop-color="#e4e6e1"/><stop offset=".5" stop-color="#fbfbf9"/><stop offset=".74" stop-color="#c3c6bf"/><stop offset="1" stop-color="#80857c"/></linearGradient>
+  <pattern id="gouttes" width="18" height="14" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1.7" fill="#fff" fill-opacity=".85"/><circle cx="13" cy="11" r="1.7" fill="#fff" fill-opacity=".85"/></pattern>
+  <symbol id="sonde" viewBox="0 0 120 640">
+    <rect x="58.5" y="10" width="3" height="62" fill="#3a3f37"/>
+    <circle cx="60" cy="10" r="5.5" fill="#24401c"/>
+    <rect x="22" y="70" width="76" height="98" rx="12" fill="#24401c"/>
+    <path d="M34 70h52a12 12 0 0 1 12 12v4H22v-4a12 12 0 0 1 12-12z" fill="#33592a"/>
+    <rect x="32" y="96" width="56" height="30" rx="3" fill="#15270f"/>
+    <path d="M46 96v30M60 96v30M74 96v30M32 111h56" stroke="#2f4c26" stroke-width="1"/>
+    <circle cx="44" cy="147" r="5" fill="var(--led, #f4c21b)"/>
+    <rect x="56" y="143" width="30" height="3" rx="1.5" fill="#4d6b42"/><rect x="56" y="150" width="20" height="3" rx="1.5" fill="#4d6b42"/>
+    <rect x="34" y="166" width="52" height="18" rx="3" fill="#565d50"/>
+    <path d="M34 175h52" stroke="#6f7769" stroke-width="1"/>
+    <rect x="47" y="184" width="26" height="412" fill="url(#inox)"/>
+    <g stroke="#5f645b" stroke-width="1"><path d="M47 214h4" /><path d="M47 246h7" /><path d="M47 278h4" /><path d="M47 310h7" /><path d="M47 342h4" /><path d="M47 374h7" /><path d="M47 406h4" /><path d="M47 438h7" /><path d="M47 470h4" /><path d="M47 502h7" /><path d="M47 534h4" /><path d="M47 566h7" /></g>
+    <rect x="43" y="237" width="34" height="18" rx="3" fill="#3a3f37"/><rect x="43" y="243" width="34" height="6" fill="var(--r1, #f4c21b)"/><rect x="43" y="365" width="34" height="18" rx="3" fill="#3a3f37"/><rect x="43" y="371" width="34" height="6" fill="var(--r2, #f4c21b)"/><rect x="43" y="557" width="34" height="18" rx="3" fill="#3a3f37"/><rect x="43" y="563" width="34" height="6" fill="var(--r3, #f4c21b)"/>
+    <path d="M47 596h26l-11 42h-4z" fill="url(#inox)"/>
+    <path d="M47 596h26" stroke="#80857c" stroke-width="1"/>
+  </symbol>
+  <symbol id="boucle" viewBox="0 0 44 52">
+    <path d="M12 0h20a6 6 0 0 1 6 6v6l5 30a8 8 0 0 1-8 10H9a8 8 0 0 1-8-10l5-30V6a6 6 0 0 1 6-6z"/>
+  </symbol>
+</defs></svg>
+<header class="nav nav--centre">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Aller au contenu</a>
+    <a class="nav__logo" href="index.html"><span class="mark" data-mark="stack" aria-hidden="true"></span>Agri GP</a>
+    <nav class="nav__links" aria-label="Menu principal">
+      <div class="nav__item"><a class="nav__link" href="gp-troupeau.html" aria-current="page">GP Troupeau</a></div>
+      <div class="nav__item"><a class="nav__link" href="gp-sol.html">GP Sol</a></div>
+      <div class="nav__item"><a class="nav__link" href="index.html#application">Pour qui</a></div>
+      <div class="nav__item"><a class="nav__link" href="contact.html">Contact</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="contact.html">Demander une démonstration</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Ouvrir le menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero hero--product" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text hero__in">
+      <div class="hero__head">
+        <div>
+          <h1 id="hero-h">GP Troupeau compte vos bêtes.</h1>
+          <p class="hero__lead">À votre place : le logiciel lit les images de vos caméras et de votre drone, compte chaque bête du lot et vous prévient dès qu’il en manque une.</p>
+        </div>
+        <div class="btn-row"><a class="btn btn--primary" href="contact.html?logiciel=troupeau&amp;demande=devis">Demander un devis<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="#materiel">Voir le matériel</a></div>
+      </div>
+      <div class="hero__stage coupe coupe--photo" data-scene="drone-wide">
+        <svg class="coupe__svg" viewBox="0 0 1280 520" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Vue de drone d'une pâture : GP Troupeau encadre chaque bête et en compte 47 sur 48. Image d'exemple.">
+  <defs>
+    <pattern id="fauche-l" width="80" height="80" patternUnits="userSpaceOnUse" patternTransform="rotate(-24)"><rect width="80" height="80" fill="#668f4c"/><rect width="40" height="80" fill="#6f9854"/></pattern>
+    <linearGradient id="scan-glow-l" x1="0" x2="1"><stop offset="0" stop-color="#f4c21b" stop-opacity="0"/><stop offset="1" stop-color="#f4c21b" stop-opacity=".28"/></linearGradient>
+  </defs>
+  <rect width="1280" height="520" fill="url(#fauche-l)"/>
+  <rect x="1150" y="440" width="84" height="22" rx="3" fill="#b9c2c4" stroke="#24401c"/>
+  <path d="M0 470 C 260 430, 520 500, 760 452 S 1120 420, 1280 470" fill="none" stroke="#5a8143" stroke-width="18" stroke-linecap="round" opacity=".7"/>
+  <g class="cows"><g transform="translate(100.1 158.2) rotate(353)"><ellipse rx="13" ry="7.5" fill="#8a5a36" stroke="#24401c" stroke-width=".9"/><ellipse cx="15" rx="5" ry="4.2" fill="#8a5a36" stroke="#24401c" stroke-width=".9"/><rect x="15.5" y="-7" width="3.2" height="2.6" rx=".6" fill="#f4c21b"/></g><g transform="translate(142.1 124.3) rotate(53)"><ellipse rx="13" ry="7.5" fill="#fbfaf5" stroke="#24401c" stroke-width=".9"/><ellipse cx="15" rx="5" ry="4.2" fill="#fbfaf5" stroke="#24401c" stroke-width=".9"/><rect x="15.5" y="-7" width="3.2" height="2.6" rx=".6" fill="#f4c21b"/></g><g transform="translate(166.7 208.4) rotate(352)"><ellipse rx="13" ry="7.5" fill="#fbfaf5" stroke="#24401c" stroke-width=".9"/><ellipse cx="15" rx="5" ry="4.2" fill="#fbfaf5" stroke="#24401c" stroke-width=".9"/><rect x="15.5" y="-7" width="3.2" height="2.6" rx=".6" fill="#f4c21b"/></g><g transform="translate(262.8 138) rotate(328)"><ellipse rx="13" ry="7.5" fill="#8a5a36" stroke="#24401c" stroke-width=".9"/><ellipse cx="15" rx="5" ry="4.2" fill="#8a5a36" stroke="#24401c" stroke-width=".9"/><rect x="15.5" y="-7" width="3.2" height="2.6" rx=".6" fill="#f4c21b"/></g><g transform="translate(263.4 222) rotate(150)"><ellipse rx="13" ry="7.5" fill="#fbfaf5" stroke="#24401c" stroke-width=".9"/><ellipse cx="15" rx="5" ry="4.2" fill="#fbfaf5" stroke="#24401c" stroke-width=".9"/><rect x="15.5" y="-7" width="3.2" height="2.6" rx=".6" fill="#f4c21b"/></g><g transform="translate(307.1 288.5) rotate(11)"><ellipse rx="13" ry="7.5" fill="#fbfaf5" stroke="#24401c" stroke-width=".9"/><ellipse cx="15" rx="5" ry="4.2" fill="#fbfaf5" stroke="#24401c" stroke-width=".9"/><rect x="15.5" y="-7" width="3.2" height="2.6" rx=".6" fill="#f4c21b"/></g><g transform="translate(317 344.1) rotate(69)"><ellipse rx="13" ry="7.5" fill="#8a5a36" stroke="#24401c" stroke-width=".9"/><ellipse cx="15" rx="5" ry="4.2" fill="#8a5a36" stroke="#24401c" stroke-width=".9"/><rect x="15.5" y="-7" width="3.2" height="2.6" rx=".6" fill="#f4c21b"/></g><g transform="translate(318.9 380.3) rotate(70)"><ellipse rx="13" ry="7.5" fill="#fbfaf5" stroke="#24401c" stroke-width=".9"/><ellipse cx="15" rx="5" ry="4.2" fill="#fbfaf5" stroke="#24401c" stroke-width=".9"/><rect x="15.5" y="-7" width="3.2" height="2.6" rx=".6" fill="#f4c21b"/></g><g transform="translate(326.5 229.4) rotate(256)"><ellipse rx="13" ry="7.5" fill="#3b2a1f" stroke="#24401c" stroke-width=".9"/><ellipse cx="15" rx="5" ry="4.2" fill="#3b2a1f" stroke="#24401c" stroke-width=".9"/><rect x="15.5" y="-7" width="3.2" height="2.6" rx=".6" fill="#f4c21b"/></g><g transform="translate(372 367.3) rotate(339)"><ellipse rx="13" ry="7.5" fill="#fbfaf5" stroke="#24401c" stroke-width=".9"/><ellipse cx="15" rx="5" ry="4.2" fill="#fbfaf5" stroke="#24401c" stroke-width=".9"/><rect x="15.5" y="-7" width="3.2" height="2.6" rx=".6" fill="#f4c21b"/></g><g transform="translate(380.5 195.2) rotate(329)"><ellipse rx="13" ry="7.5" fill="#3b2a1f" stroke="#24401c" stroke-width=".9"/><ellipse cx="15" rx="5" ry="4.2" fill="#3b2a1f" stroke="#24401c" stroke-width=".9"/><rect x="15.5" y="-7" width="3.2" height="2.6" rx=".6" fill="#f4c21b"/></g><g transform="translate(393.3 124.8) rotate(121)"><ellipse rx="13" ry="7.5" fill="#fbfaf5" stroke="#24401c" stroke-width=".9"/><ellipse cx="15" rx="5" ry="4.2" fill="#fbfaf5" stroke="#24401c" stroke-width=".9"/><rect x="15.5" y="-7" width="3.2" height="2.6" rx=".6" fill="#f4c21b"/></g><g transform="translate(401.1 334) rotate(263)"><ellipse rx="13" ry="7.5" fill="#fbfaf5" stroke="#24401c" stroke-width=".9"/><ellipse cx="15" rx="5" ry="4.2" fill="#fbfaf5" stroke="#24401c" stroke-width=".9"/><rect x="15.5" y="-7" width="3.2" height="2.6" rx=".6" fill="#f4c21b"/></g><g transform="translate(423.5 152.7) rotate(328)"><ellipse rx="13" ry="7.5" fill="#fbfaf5" stroke="#24401c" stroke-width=".9"/><ellipse cx="15" rx="5" ry="4.2" fill="#fbfaf5" stroke="#24401c" stroke-width=".9"/><rect x="15.5" y="-7" width="3.2" height="2.6" rx=".6" fill="#f4c21b"/></g><g transform="translate(424.7 225.7) rotate(12)"><ellipse rx="13" ry="7.5" fill="#fbfaf5" stroke="#24401c" stroke-width=".9"/><ellipse cx="15" rx="5" ry="4.2" fill="#fbfaf5" stroke="#24401c" stroke-width=".9"/><rect x="15.5" y="-7" width="3.2" height="2.6" rx=".6" fill="#f4c21b"/></g><g transform="translate(493.1 126.3) rotate(60)"><ellipse rx="13" ry="7.5" fill="#fbfaf5" stroke="#24401c" stroke-width=".9"/><ellipse cx="15" rx="5" ry="4.2" fill="#fbfaf5" stroke="#24401c" stroke-width=".9"/><rect x="15.5" y="-7" width="3.2" height="2.6" rx=".6" fill="#f4c21b"/></g><g transform="translate(513.8 358.9) rotate(356)"><ellipse rx="13" ry="7.5" fill="#3b2a1f" stroke="#24401c" stroke-width=".9"/><ellipse cx="15" rx="5" ry="4.2" fill="#3b2a1f" stroke="#24401c" stroke-width=".9"/><rect x="15.5" y="-7" width="3.2" height="2.6" rx=".6" fill="#f4c21b"/></g><g transform="translate(544 96.6) rotate(258)"><ellipse rx="13" ry="7.5" fill="#3b2a1f" stroke="#24401c" stroke-width=".9"/><ellipse cx="15" rx="5" ry="4.2" fill="#3b2a1f" stroke="#24401c" stroke-width=".9"/><rect x="15.5" y="-7" width="3.2" height="2.6" rx=".6" fill="#f4c21b"/></g><g transform="translate(545.1 165.9) rotate(266)"><ellipse rx="13" ry="7.5" fill="#fbfaf5" stroke="#24401c" stroke-width=".9"/><ellipse cx="15" rx="5" ry="4.2" fill="#fbfaf5" stroke="#24401c" stroke-width=".9"/><rect x="15.5" y="-7" width="3.2" height="2.6" rx=".6" fill="#f4c21b"/></g><g transform="translate(565.8 420.2) rotate(65)"><ellipse rx="13" ry="7.5" fill="#fbfaf5" stroke="#24401c" stroke-width=".9"/><ellipse cx="15" rx="5" ry="4.2" fill="#fbfaf5" stroke="#24401c" stroke-width=".9"/><rect x="15.5" y="-7" width="3.2" height="2.6" rx=".6" fill="#f4c21b"/></g><g transform="translate(570.7 208.4) rotate(232)"><ellipse rx="13" ry="7.5" fill="#3b2a1f" stroke="#24401c" stroke-width=".9"/><ellipse cx="15" rx="5" ry="4.2" fill="#3b2a1f" stroke="#24401c" stroke-width=".9"/><rect x="15.5" y="-7" width="3.2" height="2.6" rx=".6" fill="#f4c21b"/></g><g transform="translate(616 173.8) rotate(59)"><ellipse rx="13" ry="7.5" fill="#3b2a1f" stroke="#24401c" stroke-width=".9"/><ellipse cx="15" rx="5" ry="4.2" fill="#3b2a1f" stroke="#24401c" stroke-width=".9"/><rect x="15.5" y="-7" width="3.2" height="2.6" rx=".6" fill="#f4c21b"/></g><g transform="translate(633 399.8) rotate(100)"><ellipse rx="13" ry="7.5" fill="#fbfaf5" stroke="#24401c" stroke-width=".9"/><ellipse cx="15" rx="5" ry="4.2" fill="#fbfaf5" stroke="#24401c" stroke-width=".9"/><rect x="15.5" y="-7" width="3.2" height="2.6" rx=".6" fill="#f4c21b"/></g><g transform="translate(638.3 332) rotate(59)"><ellipse rx="13" ry="7.5" fill="#3b2a1f" stroke="#24401c" stroke-width=".9"/><ellipse cx="15" rx="5" ry="4.2" fill="#3b2a1f" stroke="#24401c" stroke-width=".9"/><rect x="15.5" y="-7" width="3.2" height="2.6" rx=".6" fill="#f4c21b"/></g><g transform="translate(686 148.5) rotate(141)"><ellipse rx="13" ry="7.5" fill="#fbfaf5" stroke="#24401c" stroke-width=".9"/><ellipse cx="15" rx="5" ry="4.2" fill="#fbfaf5" stroke="#24401c" stroke-width=".9"/><rect x="15.5" y="-7" width="3.2" height="2.6" rx=".6" fill="#f4c21b"/></g><g transform="translate(702.2 458.1) rotate(5)"><ellipse rx="13" ry="7.5" fill="#8a5a36" stroke="#24401c" stroke-width=".9"/><ellipse cx="15" rx="5" ry="4.2" fill="#8a5a36" stroke="#24401c" stroke-width=".9"/><rect x="15.5" y="-7" width="3.2" height="2.6" rx=".6" fill="#f4c21b"/></g><g transform="translate(732.7 421.1) rotate(60)"><ellipse rx="13" ry="7.5" fill="#fbfaf5" stroke="#24401c" stroke-width=".9"/><ellipse cx="15" rx="5" ry="4.2" fill="#fbfaf5" stroke="#24401c" stroke-width=".9"/><rect x="15.5" y="-7" width="3.2" height="2.6" rx=".6" fill="#f4c21b"/></g><g transform="translate(733.4 155) rotate(277)"><ellipse rx="13" ry="7.5" fill="#8a5a36" stroke="#24401c" stroke-width=".9"/><ellipse cx="15" rx="5" ry="4.2" fill="#8a5a36" stroke="#24401c" stroke-width=".9"/><rect x="15.5" y="-7" width="3.2" height="2.6" rx=".6" fill="#f4c21b"/></g><g transform="translate(744.3 464.4) rotate(37)"><ellipse rx="13" ry="7.5" fill="#fbfaf5" stroke="#24401c" stroke-width=".9"/><ellipse cx="15" rx="5" ry="4.2" fill="#fbfaf5" stroke="#24401c" stroke-width=".9"/><rect x="15.5" y="-7" width="3.2" height="2.6" rx=".6" fill="#f4c21b"/></g><g transform="translate(787.6 208.7) rotate(334)"><ellipse rx="13" ry="7.5" fill="#3b2a1f" stroke="#24401c" stroke-width=".9"/><ellipse cx="15" rx="5" ry="4.2" fill="#3b2a1f" stroke="#24401c" stroke-width=".9"/><rect x="15.5" y="-7" width="3.2" height="2.6" rx=".6" fill="#f4c21b"/></g><g transform="translate(793 71.4) rotate(190)"><ellipse rx="13" ry="7.5" fill="#8a5a36" stroke="#24401c" stroke-width=".9"/><ellipse cx="15" rx="5" ry="4.2" fill="#8a5a36" stroke="#24401c" stroke-width=".9"/><rect x="15.5" y="-7" width="3.2" height="2.6" rx=".6" fill="#f4c21b"/></g><g transform="translate(806.9 107.3) rotate(65)"><ellipse rx="13" ry="7.5" fill="#3b2a1f" stroke="#24401c" stroke-width=".9"/><ellipse cx="15" rx="5" ry="4.2" fill="#3b2a1f" stroke="#24401c" stroke-width=".9"/><rect x="15.5" y="-7" width="3.2" height="2.6" rx=".6" fill="#f4c21b"/></g><g transform="translate(816.2 271.8) rotate(116)"><ellipse rx="13" ry="7.5" fill="#fbfaf5" stroke="#24401c" stroke-width=".9"/><ellipse cx="15" rx="5" ry="4.2" fill="#fbfaf5" stroke="#24401c" stroke-width=".9"/><rect x="15.5" y="-7" width="3.2" height="2.6" rx=".6" fill="#f4c21b"/></g><g transform="translate(875.1 440.9) rotate(305)"><ellipse rx="13" ry="7.5" fill="#3b2a1f" stroke="#24401c" stroke-width=".9"/><ellipse cx="15" rx="5" ry="4.2" fill="#3b2a1f" stroke="#24401c" stroke-width=".9"/><rect x="15.5" y="-7" width="3.2" height="2.6" rx=".6" fill="#f4c21b"/></g><g transform="translate(880.8 262.7) rotate(322)"><ellipse rx="13" ry="7.5" fill="#fbfaf5" stroke="#24401c" stroke-width=".9"/><ellipse cx="15" rx="5" ry="4.2" fill="#fbfaf5" stroke="#24401c" stroke-width=".9"/><rect x="15.5" y="-7" width="3.2" height="2.6" rx=".6" fill="#f4c21b"/></g><g transform="translate(886.2 367.9) rotate(259)"><ellipse rx="13" ry="7.5" fill="#8a5a36" stroke="#24401c" stroke-width=".9"/><ellipse cx="15" rx="5" ry="4.2" fill="#8a5a36" stroke="#24401c" stroke-width=".9"/><rect x="15.5" y="-7" width="3.2" height="2.6" rx=".6" fill="#f4c21b"/></g><g transform="translate(887.9 206.5) rotate(116)"><ellipse rx="13" ry="7.5" fill="#8a5a36" stroke="#24401c" stroke-width=".9"/><ellipse cx="15" rx="5" ry="4.2" fill="#8a5a36" stroke="#24401c" stroke-width=".9"/><rect x="15.5" y="-7" width="3.2" height="2.6" rx=".6" fill="#f4c21b"/></g><g transform="translate(934.2 355) rotate(215)"><ellipse rx="13" ry="7.5" fill="#8a5a36" stroke="#24401c" stroke-width=".9"/><ellipse cx="15" rx="5" ry="4.2" fill="#8a5a36" stroke="#24401c" stroke-width=".9"/><rect x="15.5" y="-7" width="3.2" height="2.6" rx=".6" fill="#f4c21b"/></g><g transform="translate(949.5 248.5) rotate(270)"><ellipse rx="13" ry="7.5" fill="#fbfaf5" stroke="#24401c" stroke-width=".9"/><ellipse cx="15" rx="5" ry="4.2" fill="#fbfaf5" stroke="#24401c" stroke-width=".9"/><rect x="15.5" y="-7" width="3.2" height="2.6" rx=".6" fill="#f4c21b"/></g><g transform="translate(971.3 297.3) rotate(58)"><ellipse rx="13" ry="7.5" fill="#fbfaf5" stroke="#24401c" stroke-width=".9"/><ellipse cx="15" rx="5" ry="4.2" fill="#fbfaf5" stroke="#24401c" stroke-width=".9"/><rect x="15.5" y="-7" width="3.2" height="2.6" rx=".6" fill="#f4c21b"/></g><g transform="translate(979.3 367.2) rotate(109)"><ellipse rx="13" ry="7.5" fill="#fbfaf5" stroke="#24401c" stroke-width=".9"/><ellipse cx="15" rx="5" ry="4.2" fill="#fbfaf5" stroke="#24401c" stroke-width=".9"/><rect x="15.5" y="-7" width="3.2" height="2.6" rx=".6" fill="#f4c21b"/></g><g transform="translate(988.7 333.1) rotate(114)"><ellipse rx="13" ry="7.5" fill="#8a5a36" stroke="#24401c" stroke-width=".9"/><ellipse cx="15" rx="5" ry="4.2" fill="#8a5a36" stroke="#24401c" stroke-width=".9"/><rect x="15.5" y="-7" width="3.2" height="2.6" rx=".6" fill="#f4c21b"/></g><g transform="translate(1018.8 239.4) rotate(198)"><ellipse rx="13" ry="7.5" fill="#8a5a36" stroke="#24401c" stroke-width=".9"/><ellipse cx="15" rx="5" ry="4.2" fill="#8a5a36" stroke="#24401c" stroke-width=".9"/><rect x="15.5" y="-7" width="3.2" height="2.6" rx=".6" fill="#f4c21b"/></g><g transform="translate(1037.7 324.2) rotate(228)"><ellipse rx="13" ry="7.5" fill="#3b2a1f" stroke="#24401c" stroke-width=".9"/><ellipse cx="15" rx="5" ry="4.2" fill="#3b2a1f" stroke="#24401c" stroke-width=".9"/><rect x="15.5" y="-7" width="3.2" height="2.6" rx=".6" fill="#f4c21b"/></g><g transform="translate(1055.1 170.1) rotate(209)"><ellipse rx="13" ry="7.5" fill="#fbfaf5" stroke="#24401c" stroke-width=".9"/><ellipse cx="15" rx="5" ry="4.2" fill="#fbfaf5" stroke="#24401c" stroke-width=".9"/><rect x="15.5" y="-7" width="3.2" height="2.6" rx=".6" fill="#f4c21b"/></g><g transform="translate(1090.6 293.1) rotate(176)"><ellipse rx="13" ry="7.5" fill="#fbfaf5" stroke="#24401c" stroke-width=".9"/><ellipse cx="15" rx="5" ry="4.2" fill="#fbfaf5" stroke="#24401c" stroke-width=".9"/><rect x="15.5" y="-7" width="3.2" height="2.6" rx=".6" fill="#f4c21b"/></g><g transform="translate(1102.4 210.4) rotate(260)"><ellipse rx="13" ry="7.5" fill="#fbfaf5" stroke="#24401c" stroke-width=".9"/><ellipse cx="15" rx="5" ry="4.2" fill="#fbfaf5" stroke="#24401c" stroke-width=".9"/><rect x="15.5" y="-7" width="3.2" height="2.6" rx=".6" fill="#f4c21b"/></g></g>
+  <g class="boxes"><rect class="box" data-x="100" x="79.1" y="137.2" width="42" height="42" rx="3" fill="none" stroke="#f4c21b" stroke-width="2"/><rect class="box" data-x="142" x="121.1" y="103.3" width="42" height="42" rx="3" fill="none" stroke="#f4c21b" stroke-width="2"/><rect class="box" data-x="167" x="145.7" y="187.4" width="42" height="42" rx="3" fill="none" stroke="#f4c21b" stroke-width="2"/><rect class="box" data-x="263" x="241.8" y="117" width="42" height="42" rx="3" fill="none" stroke="#f4c21b" stroke-width="2"/><rect class="box" data-x="263" x="242.4" y="201" width="42" height="42" rx="3" fill="none" stroke="#f4c21b" stroke-width="2"/><rect class="box" data-x="307" x="286.1" y="267.5" width="42" height="42" rx="3" fill="none" stroke="#f4c21b" stroke-width="2"/><rect class="box" data-x="317" x="296" y="323.1" width="42" height="42" rx="3" fill="none" stroke="#f4c21b" stroke-width="2"/><rect class="box" data-x="319" x="297.9" y="359.3" width="42" height="42" rx="3" fill="none" stroke="#f4c21b" stroke-width="2"/><rect class="box" data-x="326" x="305.5" y="208.4" width="42" height="42" rx="3" fill="none" stroke="#f4c21b" stroke-width="2"/><rect class="box" data-x="372" x="351" y="346.3" width="42" height="42" rx="3" fill="none" stroke="#f4c21b" stroke-width="2"/><rect class="box" data-x="380" x="359.5" y="174.2" width="42" height="42" rx="3" fill="none" stroke="#f4c21b" stroke-width="2"/><rect class="box" data-x="393" x="372.3" y="103.8" width="42" height="42" rx="3" fill="none" stroke="#f4c21b" stroke-width="2"/><rect class="box" data-x="401" x="380.1" y="313" width="42" height="42" rx="3" fill="none" stroke="#f4c21b" stroke-width="2"/><rect class="box" data-x="424" x="402.5" y="131.7" width="42" height="42" rx="3" fill="none" stroke="#f4c21b" stroke-width="2"/><rect class="box" data-x="425" x="403.7" y="204.7" width="42" height="42" rx="3" fill="none" stroke="#f4c21b" stroke-width="2"/><rect class="box" data-x="493" x="472.1" y="105.3" width="42" height="42" rx="3" fill="none" stroke="#f4c21b" stroke-width="2"/><rect class="box" data-x="514" x="492.8" y="337.9" width="42" height="42" rx="3" fill="none" stroke="#f4c21b" stroke-width="2"/><rect class="box" data-x="544" x="523" y="75.6" width="42" height="42" rx="3" fill="none" stroke="#f4c21b" stroke-width="2"/><rect class="box" data-x="545" x="524.1" y="144.9" width="42" height="42" rx="3" fill="none" stroke="#f4c21b" stroke-width="2"/><rect class="box" data-x="566" x="544.8" y="399.2" width="42" height="42" rx="3" fill="none" stroke="#f4c21b" stroke-width="2"/><rect class="box" data-x="571" x="549.7" y="187.4" width="42" height="42" rx="3" fill="none" stroke="#f4c21b" stroke-width="2"/><rect class="box" data-x="616" x="595" y="152.8" width="42" height="42" rx="3" fill="none" stroke="#f4c21b" stroke-width="2"/><rect class="box" data-x="633" x="612" y="378.8" width="42" height="42" rx="3" fill="none" stroke="#f4c21b" stroke-width="2"/><rect class="box" data-x="638" x="617.3" y="311" width="42" height="42" rx="3" fill="none" stroke="#f4c21b" stroke-width="2"/><rect class="box" data-x="686" x="665" y="127.5" width="42" height="42" rx="3" fill="none" stroke="#f4c21b" stroke-width="2"/><rect class="box" data-x="702" x="681.2" y="437.1" width="42" height="42" rx="3" fill="none" stroke="#f4c21b" stroke-width="2"/><rect class="box" data-x="733" x="711.7" y="400.1" width="42" height="42" rx="3" fill="none" stroke="#f4c21b" stroke-width="2"/><rect class="box" data-x="733" x="712.4" y="134" width="42" height="42" rx="3" fill="none" stroke="#f4c21b" stroke-width="2"/><rect class="box" data-x="744" x="723.3" y="443.4" width="42" height="42" rx="3" fill="none" stroke="#f4c21b" stroke-width="2"/><rect class="box" data-x="788" x="766.6" y="187.7" width="42" height="42" rx="3" fill="none" stroke="#f4c21b" stroke-width="2"/><rect class="box" data-x="793" x="772" y="50.4" width="42" height="42" rx="3" fill="none" stroke="#f4c21b" stroke-width="2"/><rect class="box" data-x="807" x="785.9" y="86.3" width="42" height="42" rx="3" fill="none" stroke="#f4c21b" stroke-width="2"/><rect class="box" data-x="816" x="795.2" y="250.8" width="42" height="42" rx="3" fill="none" stroke="#f4c21b" stroke-width="2"/><rect class="box" data-x="875" x="854.1" y="419.9" width="42" height="42" rx="3" fill="none" stroke="#f4c21b" stroke-width="2"/><rect class="box" data-x="881" x="859.8" y="241.7" width="42" height="42" rx="3" fill="none" stroke="#f4c21b" stroke-width="2"/><rect class="box" data-x="886" x="865.2" y="346.9" width="42" height="42" rx="3" fill="none" stroke="#f4c21b" stroke-width="2"/><rect class="box" data-x="888" x="866.9" y="185.5" width="42" height="42" rx="3" fill="none" stroke="#f4c21b" stroke-width="2"/><rect class="box" data-x="934" x="913.2" y="334" width="42" height="42" rx="3" fill="none" stroke="#f4c21b" stroke-width="2"/><rect class="box" data-x="949" x="928.5" y="227.5" width="42" height="42" rx="3" fill="none" stroke="#f4c21b" stroke-width="2"/><rect class="box" data-x="971" x="950.3" y="276.3" width="42" height="42" rx="3" fill="none" stroke="#f4c21b" stroke-width="2"/><rect class="box" data-x="979" x="958.3" y="346.2" width="42" height="42" rx="3" fill="none" stroke="#f4c21b" stroke-width="2"/><rect class="box" data-x="989" x="967.7" y="312.1" width="42" height="42" rx="3" fill="none" stroke="#f4c21b" stroke-width="2"/><rect class="box" data-x="1019" x="997.8" y="218.4" width="42" height="42" rx="3" fill="none" stroke="#f4c21b" stroke-width="2"/><rect class="box" data-x="1038" x="1016.7" y="303.2" width="42" height="42" rx="3" fill="none" stroke="#f4c21b" stroke-width="2"/><rect class="box" data-x="1055" x="1034.1" y="149.1" width="42" height="42" rx="3" fill="none" stroke="#f4c21b" stroke-width="2"/><rect class="box" data-x="1091" x="1069.6" y="272.1" width="42" height="42" rx="3" fill="none" stroke="#f4c21b" stroke-width="2"/><rect class="box" data-x="1102" x="1081.4" y="189.4" width="42" height="42" rx="3" fill="none" stroke="#f4c21b" stroke-width="2"/></g>
+  <g class="scan" opacity="0"><rect x="-80" y="0" width="80" height="520" fill="url(#scan-glow-l)"/><rect x="-1.5" y="0" width="3" height="520" fill="#f4c21b"/></g>
+  <path d="M16 46V16H46" fill="none" stroke="#fff" stroke-width="3"/><path d="M1264 46V16H1234" fill="none" stroke="#fff" stroke-width="3"/><path d="M16 474V504H46" fill="none" stroke="#fff" stroke-width="3"/><path d="M1264 474V504H1234" fill="none" stroke="#fff" stroke-width="3"/>
+</svg>
+        <div class="stage-count" aria-hidden="true">
+          <span class="tag-exemple">Exemple</span>
+          <p class="stage-count__value"><span class="odo" data-odo="47">47</span><span class="counter__total">/ 48</span></p>
+          <p class="stage-count__label">Lot Nord, comptage de 14 h 12</p>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="section section--auto" id="materiel" aria-labelledby="materiel-h">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="t-label">Le matériel</p>
+        <h2 id="materiel-h">Vos caméras, votre drone : GP Troupeau lit leurs images.</h2>
+      </div>
+      <ul class="capteurs capteurs--deux">
+        <li class="capteur">
+          <div class="capteur__art capteur__art--pre"><svg viewBox="0 0 240 170" aria-hidden="true">
+  <rect width="240" height="170" fill="#6f9854"/><rect y="118" width="240" height="52" fill="#668f4c"/>
+  <path d="M0 118 C 60 108, 150 126, 240 112" fill="none" stroke="#5a8143" stroke-width="6"/>
+  <rect x="58" y="34" width="8" height="120" rx="2" fill="#6b4226"/>
+  <g transform="translate(62 40) rotate(18)"><rect x="-6" y="-12" width="58" height="26" rx="6" fill="#f4f2ec" stroke="#24401c" stroke-width="2"/><rect x="48" y="-7" width="10" height="16" rx="2" fill="#24401c"/><circle cx="8" cy="1" r="3" fill="#f4c21b"/></g>
+  <path d="M122 60 L230 150 L120 150 Z" fill="#f4c21b" opacity=".18"/>
+  <g transform="translate(150 128) rotate(10) scale(.8)"><ellipse rx="13" ry="7.5" fill="#fbfaf5" stroke="#24401c" stroke-width="1.1"/><ellipse cx="15" rx="5" ry="4.2" fill="#fbfaf5" stroke="#24401c" stroke-width="1.1"/></g><g transform="translate(182 140) rotate(-20) scale(.8)"><ellipse rx="13" ry="7.5" fill="#fbfaf5" stroke="#24401c" stroke-width="1.1"/><ellipse cx="15" rx="5" ry="4.2" fill="#fbfaf5" stroke="#24401c" stroke-width="1.1"/></g><g transform="translate(206 124) rotate(30) scale(.8)"><ellipse rx="13" ry="7.5" fill="#fbfaf5" stroke="#24401c" stroke-width="1.1"/><ellipse cx="15" rx="5" ry="4.2" fill="#fbfaf5" stroke="#24401c" stroke-width="1.1"/></g>
+</svg></div>
+          <h3>Caméra fixe</h3>
+          <p class="capteur__role">Filme en continu un lieu précis : un bâtiment, un couloir, un point d’eau.</p>
+          <dl class="capteur__faits">
+            <div><dt>Modèles compatibles</dt><dd><span class="slot">[MODÈLES DE CAMÉRAS COMPATIBLES]</span></dd></div>
+            <div><dt>Raccordement</dt><dd><span class="slot">[RACCORDEMENT DES CAMÉRAS]</span></dd></div>
+          </dl>
+        </li>
+        <li class="capteur">
+          <div class="capteur__art capteur__art--pre"><svg viewBox="0 0 240 170" aria-hidden="true">
+  <rect width="240" height="170" fill="#6f9854"/>
+  <g transform="translate(40 130) rotate(20) scale(.75)"><ellipse rx="13" ry="7.5" fill="#fbfaf5" stroke="#24401c" stroke-width="1.1"/><ellipse cx="15" rx="5" ry="4.2" fill="#fbfaf5" stroke="#24401c" stroke-width="1.1"/></g><g transform="translate(70 146) rotate(-30) scale(.75)"><ellipse rx="13" ry="7.5" fill="#fbfaf5" stroke="#24401c" stroke-width="1.1"/><ellipse cx="15" rx="5" ry="4.2" fill="#fbfaf5" stroke="#24401c" stroke-width="1.1"/></g><g transform="translate(110 132) rotate(60) scale(.75)"><ellipse rx="13" ry="7.5" fill="#8a5a36" stroke="#24401c" stroke-width="1.1"/><ellipse cx="15" rx="5" ry="4.2" fill="#8a5a36" stroke="#24401c" stroke-width="1.1"/></g><g transform="translate(170 140) rotate(-10) scale(.75)"><ellipse rx="13" ry="7.5" fill="#fbfaf5" stroke="#24401c" stroke-width="1.1"/><ellipse cx="15" rx="5" ry="4.2" fill="#fbfaf5" stroke="#24401c" stroke-width="1.1"/></g><g transform="translate(200 124) rotate(40) scale(.75)"><ellipse rx="13" ry="7.5" fill="#8a5a36" stroke="#24401c" stroke-width="1.1"/><ellipse cx="15" rx="5" ry="4.2" fill="#8a5a36" stroke="#24401c" stroke-width="1.1"/></g><g transform="translate(140 156) rotate(0) scale(.75)"><ellipse rx="13" ry="7.5" fill="#fbfaf5" stroke="#24401c" stroke-width="1.1"/><ellipse cx="15" rx="5" ry="4.2" fill="#fbfaf5" stroke="#24401c" stroke-width="1.1"/></g>
+  <path d="M120 66 L30 168 L210 168 Z" fill="#f4c21b" opacity=".16"/>
+  <g transform="translate(120 46)" stroke="#24401c" stroke-width="2.4" stroke-linecap="round">
+    <path d="M-34 -10 L34 10 M-34 10 L34 -10"/>
+    <rect x="-16" y="-9" width="32" height="18" rx="6" fill="#f4f2ec"/>
+    <ellipse cx="-38" cy="-12" rx="15" ry="4" fill="#f4f2ec" stroke-width="1.8"/><ellipse cx="38" cy="-12" rx="15" ry="4" fill="#f4f2ec" stroke-width="1.8"/><ellipse cx="-38" cy="12" rx="15" ry="4" fill="#f4f2ec" stroke-width="1.8"/><ellipse cx="38" cy="12" rx="15" ry="4" fill="#f4f2ec" stroke-width="1.8"/>
+    <circle cx="0" cy="10" r="4" fill="#f4c21b" stroke-width="1.6"/>
+  </g>
+</svg></div>
+          <h3>Drone</h3>
+          <p class="capteur__role">Survole les pâtures et prend les images du lot, quand vous le lancez.</p>
+          <dl class="capteur__faits">
+            <div><dt>Modèles compatibles</dt><dd><span class="slot">[MODÈLES DE DRONES COMPATIBLES]</span></dd></div>
+            <div><dt>Raccordement</dt><dd><span class="slot">[TRANSFERT DES IMAGES DU DRONE]</span></dd></div>
+          </dl>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--auto relance ground-inverse" aria-labelledby="relance-troupeau-h">
+    <div class="wrap">
+      <div class="relance__in">
+        <div><h2 id="relance-troupeau-h">Un devis pour votre troupeau.</h2><p>Dites-nous combien de bêtes, combien de lots, et les caméras ou le drone que vous avez déjà.</p></div>
+        <div class="relance__actions"><a class="btn btn--primary" href="contact.html?logiciel=troupeau&amp;demande=devis">Demander un devis<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><p class="relance__tel">Ou appelez-nous : <span class="slot">[TÉLÉPHONE]</span></p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--auto circuit" id="circuit" aria-labelledby="circuit-h">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="t-label">L’appli</p>
+        <h2 id="circuit-h">De l’image à l’alerte, sans compter de tête.</h2>
+      </div>
+      <ol class="circuit__steps" data-circuit>
+        <li class="circuit__rail" aria-hidden="true"><span class="circuit__fill"></span><span class="circuit__pulse"></span></li>
+        <li class="circuit__step"><span class="circuit__icon"><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><rect x="6" y="14" width="26" height="20" rx="3"/><path d="M32 20l10-5v18l-10-5"/><circle cx="19" cy="24" r="5"/></svg></span><div class="circuit__tile"><svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="240" fill="url(#fauche-l)"/><g transform="translate(41.8 63.6) rotate(8)"><ellipse rx="13" ry="7.5" fill="#3b2a1f" stroke="#24401c" stroke-width=".9"/><ellipse cx="15" rx="5" ry="4.2" fill="#3b2a1f" stroke="#24401c" stroke-width=".9"/><rect x="15.5" y="-7" width="3.2" height="2.6" rx=".6" fill="#f4c21b"/></g><g transform="translate(222.7 43.6) rotate(110)"><ellipse rx="13" ry="7.5" fill="#3b2a1f" stroke="#24401c" stroke-width=".9"/><ellipse cx="15" rx="5" ry="4.2" fill="#3b2a1f" stroke="#24401c" stroke-width=".9"/><rect x="15.5" y="-7" width="3.2" height="2.6" rx=".6" fill="#f4c21b"/></g><g transform="translate(315.6 143.6) rotate(354)"><ellipse rx="13" ry="7.5" fill="#8a5a36" stroke="#24401c" stroke-width=".9"/><ellipse cx="15" rx="5" ry="4.2" fill="#8a5a36" stroke="#24401c" stroke-width=".9"/><rect x="15.5" y="-7" width="3.2" height="2.6" rx=".6" fill="#f4c21b"/></g><g transform="translate(98 188.7) rotate(244)"><ellipse rx="13" ry="7.5" fill="#8a5a36" stroke="#24401c" stroke-width=".9"/><ellipse cx="15" rx="5" ry="4.2" fill="#8a5a36" stroke="#24401c" stroke-width=".9"/><rect x="15.5" y="-7" width="3.2" height="2.6" rx=".6" fill="#f4c21b"/></g><g transform="translate(282.8 161.8) rotate(53)"><ellipse rx="13" ry="7.5" fill="#3b2a1f" stroke="#24401c" stroke-width=".9"/><ellipse cx="15" rx="5" ry="4.2" fill="#3b2a1f" stroke="#24401c" stroke-width=".9"/><rect x="15.5" y="-7" width="3.2" height="2.6" rx=".6" fill="#f4c21b"/></g><g transform="translate(101.4 60.5) rotate(257)"><ellipse rx="13" ry="7.5" fill="#fbfaf5" stroke="#24401c" stroke-width=".9"/><ellipse cx="15" rx="5" ry="4.2" fill="#fbfaf5" stroke="#24401c" stroke-width=".9"/><rect x="15.5" y="-7" width="3.2" height="2.6" rx=".6" fill="#f4c21b"/></g><g transform="translate(185.2 33.4) rotate(8)"><ellipse rx="13" ry="7.5" fill="#8a5a36" stroke="#24401c" stroke-width=".9"/><ellipse cx="15" rx="5" ry="4.2" fill="#8a5a36" stroke="#24401c" stroke-width=".9"/><rect x="15.5" y="-7" width="3.2" height="2.6" rx=".6" fill="#f4c21b"/></g><g transform="translate(329.4 72.6) rotate(60)"><ellipse rx="13" ry="7.5" fill="#8a5a36" stroke="#24401c" stroke-width=".9"/><ellipse cx="15" rx="5" ry="4.2" fill="#8a5a36" stroke="#24401c" stroke-width=".9"/><rect x="15.5" y="-7" width="3.2" height="2.6" rx=".6" fill="#f4c21b"/></g><g transform="translate(160.3 140.8) rotate(360)"><ellipse rx="13" ry="7.5" fill="#8a5a36" stroke="#24401c" stroke-width=".9"/><ellipse cx="15" rx="5" ry="4.2" fill="#8a5a36" stroke="#24401c" stroke-width=".9"/><rect x="15.5" y="-7" width="3.2" height="2.6" rx=".6" fill="#f4c21b"/></g><g transform="translate(222.4 207.7) rotate(111)"><ellipse rx="13" ry="7.5" fill="#fbfaf5" stroke="#24401c" stroke-width=".9"/><ellipse cx="15" rx="5" ry="4.2" fill="#fbfaf5" stroke="#24401c" stroke-width=".9"/><rect x="15.5" y="-7" width="3.2" height="2.6" rx=".6" fill="#f4c21b"/></g><g transform="translate(99.6 99.9) rotate(166)"><ellipse rx="13" ry="7.5" fill="#fbfaf5" stroke="#24401c" stroke-width=".9"/><ellipse cx="15" rx="5" ry="4.2" fill="#fbfaf5" stroke="#24401c" stroke-width=".9"/><rect x="15.5" y="-7" width="3.2" height="2.6" rx=".6" fill="#f4c21b"/></g><g transform="translate(149.1 71.8) rotate(237)"><ellipse rx="13" ry="7.5" fill="#3b2a1f" stroke="#24401c" stroke-width=".9"/><ellipse cx="15" rx="5" ry="4.2" fill="#3b2a1f" stroke="#24401c" stroke-width=".9"/><rect x="15.5" y="-7" width="3.2" height="2.6" rx=".6" fill="#f4c21b"/></g><g transform="translate(342.5 112.7) rotate(350)"><ellipse rx="13" ry="7.5" fill="#fbfaf5" stroke="#24401c" stroke-width=".9"/><ellipse cx="15" rx="5" ry="4.2" fill="#fbfaf5" stroke="#24401c" stroke-width=".9"/><rect x="15.5" y="-7" width="3.2" height="2.6" rx=".6" fill="#f4c21b"/></g><g transform="translate(143.2 203) rotate(352)"><ellipse rx="13" ry="7.5" fill="#8a5a36" stroke="#24401c" stroke-width=".9"/><ellipse cx="15" rx="5" ry="4.2" fill="#8a5a36" stroke="#24401c" stroke-width=".9"/><rect x="15.5" y="-7" width="3.2" height="2.6" rx=".6" fill="#f4c21b"/></g><g transform="translate(314.9 206.1) rotate(164)"><ellipse rx="13" ry="7.5" fill="#3b2a1f" stroke="#24401c" stroke-width=".9"/><ellipse cx="15" rx="5" ry="4.2" fill="#3b2a1f" stroke="#24401c" stroke-width=".9"/><rect x="15.5" y="-7" width="3.2" height="2.6" rx=".6" fill="#f4c21b"/></g><g transform="translate(33.6 101.1) rotate(109)"><ellipse rx="13" ry="7.5" fill="#fbfaf5" stroke="#24401c" stroke-width=".9"/><ellipse cx="15" rx="5" ry="4.2" fill="#fbfaf5" stroke="#24401c" stroke-width=".9"/><rect x="15.5" y="-7" width="3.2" height="2.6" rx=".6" fill="#f4c21b"/></g><g transform="translate(148.8 34.3) rotate(83)"><ellipse rx="13" ry="7.5" fill="#3b2a1f" stroke="#24401c" stroke-width=".9"/><ellipse cx="15" rx="5" ry="4.2" fill="#3b2a1f" stroke="#24401c" stroke-width=".9"/><rect x="15.5" y="-7" width="3.2" height="2.6" rx=".6" fill="#f4c21b"/></g><g transform="translate(260.3 119.2) rotate(79)"><ellipse rx="13" ry="7.5" fill="#fbfaf5" stroke="#24401c" stroke-width=".9"/><ellipse cx="15" rx="5" ry="4.2" fill="#fbfaf5" stroke="#24401c" stroke-width=".9"/><rect x="15.5" y="-7" width="3.2" height="2.6" rx=".6" fill="#f4c21b"/></g></svg></div><h3>L’image</h3><p>Une caméra fixe ou un passage de drone au-dessus du pré.</p></li>
+        <li class="circuit__step"><span class="circuit__icon"><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M8 16V8h8M32 8h8v8M40 32v8h-8M16 40H8v-8"/><ellipse cx="24" cy="24" rx="9" ry="6"/></svg></span><div class="circuit__tile"><svg viewBox="0 0 240 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="240" height="150" fill="url(#fauche-l)"/><g transform="translate(112 78) scale(3.2)"><g transform="translate(0 0) rotate(-18)"><ellipse rx="13" ry="7.5" fill="#fbfaf5" stroke="#24401c" stroke-width=".9"/><ellipse cx="15" rx="5" ry="4.2" fill="#fbfaf5" stroke="#24401c" stroke-width=".9"/><rect x="15.5" y="-7" width="3.2" height="2.6" rx=".6" fill="#f4c21b"/></g></g><rect x="56" y="34" width="124" height="92" rx="6" fill="none" stroke="#f4c21b" stroke-width="3"/><rect x="56" y="14" width="64" height="22" rx="4" fill="#f4c21b"/><text x="88" y="30" text-anchor="middle" font-family="Barlow, sans-serif" font-size="14" font-weight="700" fill="#24401c">bovin</text></svg></div><h3>La détection</h3><p>GP Troupeau repère chaque bête sur l’image.</p></li>
+        <li class="circuit__step"><span class="circuit__icon"><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M8 38h32M12 30V18M20 30V12M28 30V20M36 30V14"/></svg></span><div class="circuit__tile circuit__tile--count"><p><span>47</span> / 48</p><small>Lot Nord</small></div><h3>Le comptage</h3><p>Il compare le total à l’effectif du lot.</p></li>
+        <li class="circuit__step"><span class="circuit__icon"><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="14" y="6" width="20" height="36" rx="4"/><path d="M21 36h6"/><circle cx="31" cy="12" r="5" fill="#f4c21b" stroke="#24401c"/></svg></span><div class="circuit__tile circuit__tile--notif"><div class="notif"><div class="notif__head"><span class="notif__app">GP Troupeau</span><span>maintenant</span></div><p class="notif__title">Lot Nord : 47 sur 48</p></div></div><h3>L’alerte</h3><p>S’il en manque une, vous êtes prévenu sur votre téléphone.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section section--auto" id="appli" aria-labelledby="appli-h">
+    <div class="wrap grid grid--top">
+      <div class="span-7">
+        <div class="section-head">
+        <p class="t-label">Le suivi</p>
+        <h2 id="appli-h">Chaque lot, son compte, sa dernière image.</h2>
+      </div>
+        <div class="app" role="img" aria-label="Écran d’exemple de l’appli GP Troupeau : quatre lots ; le lot Nord compte 47 bêtes sur 48 au comptage de 14 h 12.">
+          <div class="app__bar"><span class="app__name">GP Troupeau</span><span class="tag-exemple">Exemple</span></div>
+          <div class="app__body app__body--stack">
+            <ul class="app__list">
+              <li class="app__row is-open is-alert"><span class="app__row-name">Lot Nord<small>Pré du Moulin</small></span><span class="app__row-count">47<small> / 48</small></span></li>
+              <li class="app__row"><span class="app__row-name">Lot Sud<small>Prairie de la Croix</small></span><span class="app__row-count">62<small> / 62</small></span></li>
+              <li class="app__row"><span class="app__row-name">Génisses<small>Stabulation</small></span><span class="app__row-count">31<small> / 31</small></span></li>
+              <li class="app__row"><span class="app__row-name">Taurillons<small>Parc 3</small></span><span class="app__row-count">18<small> / 18</small></span></li>
+            </ul>
+            <div class="app__detail">
+              <div class="app__alert">Lot Nord : il manque 1 bête. Dernier comptage complet : aujourd’hui, 9 h 40.</div>
+              <div class="app__thumb"><svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="240" fill="url(#fauche-l)"/><g transform="translate(41.8 63.6) rotate(8)"><ellipse rx="13" ry="7.5" fill="#3b2a1f" stroke="#24401c" stroke-width=".9"/><ellipse cx="15" rx="5" ry="4.2" fill="#3b2a1f" stroke="#24401c" stroke-width=".9"/><rect x="15.5" y="-7" width="3.2" height="2.6" rx=".6" fill="#f4c21b"/></g><rect x="20.8" y="42.6" width="42" height="42" rx="3" fill="none" stroke="#f4c21b" stroke-width="2"/><g transform="translate(222.7 43.6) rotate(110)"><ellipse rx="13" ry="7.5" fill="#3b2a1f" stroke="#24401c" stroke-width=".9"/><ellipse cx="15" rx="5" ry="4.2" fill="#3b2a1f" stroke="#24401c" stroke-width=".9"/><rect x="15.5" y="-7" width="3.2" height="2.6" rx=".6" fill="#f4c21b"/></g><rect x="201.7" y="22.6" width="42" height="42" rx="3" fill="none" stroke="#f4c21b" stroke-width="2"/><g transform="translate(315.6 143.6) rotate(354)"><ellipse rx="13" ry="7.5" fill="#8a5a36" stroke="#24401c" stroke-width=".9"/><ellipse cx="15" rx="5" ry="4.2" fill="#8a5a36" stroke="#24401c" stroke-width=".9"/><rect x="15.5" y="-7" width="3.2" height="2.6" rx=".6" fill="#f4c21b"/></g><rect x="294.6" y="122.6" width="42" height="42" rx="3" fill="none" stroke="#f4c21b" stroke-width="2"/><g transform="translate(98 188.7) rotate(244)"><ellipse rx="13" ry="7.5" fill="#8a5a36" stroke="#24401c" stroke-width=".9"/><ellipse cx="15" rx="5" ry="4.2" fill="#8a5a36" stroke="#24401c" stroke-width=".9"/><rect x="15.5" y="-7" width="3.2" height="2.6" rx=".6" fill="#f4c21b"/></g><rect x="77" y="167.7" width="42" height="42" rx="3" fill="none" stroke="#f4c21b" stroke-width="2"/><g transform="translate(282.8 161.8) rotate(53)"><ellipse rx="13" ry="7.5" fill="#3b2a1f" stroke="#24401c" stroke-width=".9"/><ellipse cx="15" rx="5" ry="4.2" fill="#3b2a1f" stroke="#24401c" stroke-width=".9"/><rect x="15.5" y="-7" width="3.2" height="2.6" rx=".6" fill="#f4c21b"/></g><rect x="261.8" y="140.8" width="42" height="42" rx="3" fill="none" stroke="#f4c21b" stroke-width="2"/><g transform="translate(101.4 60.5) rotate(257)"><ellipse rx="13" ry="7.5" fill="#fbfaf5" stroke="#24401c" stroke-width=".9"/><ellipse cx="15" rx="5" ry="4.2" fill="#fbfaf5" stroke="#24401c" stroke-width=".9"/><rect x="15.5" y="-7" width="3.2" height="2.6" rx=".6" fill="#f4c21b"/></g><rect x="80.4" y="39.5" width="42" height="42" rx="3" fill="none" stroke="#f4c21b" stroke-width="2"/><g transform="translate(185.2 33.4) rotate(8)"><ellipse rx="13" ry="7.5" fill="#8a5a36" stroke="#24401c" stroke-width=".9"/><ellipse cx="15" rx="5" ry="4.2" fill="#8a5a36" stroke="#24401c" stroke-width=".9"/><rect x="15.5" y="-7" width="3.2" height="2.6" rx=".6" fill="#f4c21b"/></g><rect x="164.2" y="12.4" width="42" height="42" rx="3" fill="none" stroke="#f4c21b" stroke-width="2"/><g transform="translate(329.4 72.6) rotate(60)"><ellipse rx="13" ry="7.5" fill="#8a5a36" stroke="#24401c" stroke-width=".9"/><ellipse cx="15" rx="5" ry="4.2" fill="#8a5a36" stroke="#24401c" stroke-width=".9"/><rect x="15.5" y="-7" width="3.2" height="2.6" rx=".6" fill="#f4c21b"/></g><rect x="308.4" y="51.6" width="42" height="42" rx="3" fill="none" stroke="#f4c21b" stroke-width="2"/><g transform="translate(160.3 140.8) rotate(360)"><ellipse rx="13" ry="7.5" fill="#8a5a36" stroke="#24401c" stroke-width=".9"/><ellipse cx="15" rx="5" ry="4.2" fill="#8a5a36" stroke="#24401c" stroke-width=".9"/><rect x="15.5" y="-7" width="3.2" height="2.6" rx=".6" fill="#f4c21b"/></g><rect x="139.3" y="119.8" width="42" height="42" rx="3" fill="none" stroke="#f4c21b" stroke-width="2"/><g transform="translate(222.4 207.7) rotate(111)"><ellipse rx="13" ry="7.5" fill="#fbfaf5" stroke="#24401c" stroke-width=".9"/><ellipse cx="15" rx="5" ry="4.2" fill="#fbfaf5" stroke="#24401c" stroke-width=".9"/><rect x="15.5" y="-7" width="3.2" height="2.6" rx=".6" fill="#f4c21b"/></g><rect x="201.4" y="186.7" width="42" height="42" rx="3" fill="none" stroke="#f4c21b" stroke-width="2"/><g transform="translate(99.6 99.9) rotate(166)"><ellipse rx="13" ry="7.5" fill="#fbfaf5" stroke="#24401c" stroke-width=".9"/><ellipse cx="15" rx="5" ry="4.2" fill="#fbfaf5" stroke="#24401c" stroke-width=".9"/><rect x="15.5" y="-7" width="3.2" height="2.6" rx=".6" fill="#f4c21b"/></g><rect x="78.6" y="78.9" width="42" height="42" rx="3" fill="none" stroke="#f4c21b" stroke-width="2"/><g transform="translate(149.1 71.8) rotate(237)"><ellipse rx="13" ry="7.5" fill="#3b2a1f" stroke="#24401c" stroke-width=".9"/><ellipse cx="15" rx="5" ry="4.2" fill="#3b2a1f" stroke="#24401c" stroke-width=".9"/><rect x="15.5" y="-7" width="3.2" height="2.6" rx=".6" fill="#f4c21b"/></g><rect x="128.1" y="50.8" width="42" height="42" rx="3" fill="none" stroke="#f4c21b" stroke-width="2"/><g transform="translate(342.5 112.7) rotate(350)"><ellipse rx="13" ry="7.5" fill="#fbfaf5" stroke="#24401c" stroke-width=".9"/><ellipse cx="15" rx="5" ry="4.2" fill="#fbfaf5" stroke="#24401c" stroke-width=".9"/><rect x="15.5" y="-7" width="3.2" height="2.6" rx=".6" fill="#f4c21b"/></g><rect x="321.5" y="91.7" width="42" height="42" rx="3" fill="none" stroke="#f4c21b" stroke-width="2"/><g transform="translate(143.2 203) rotate(352)"><ellipse rx="13" ry="7.5" fill="#8a5a36" stroke="#24401c" stroke-width=".9"/><ellipse cx="15" rx="5" ry="4.2" fill="#8a5a36" stroke="#24401c" stroke-width=".9"/><rect x="15.5" y="-7" width="3.2" height="2.6" rx=".6" fill="#f4c21b"/></g><rect x="122.2" y="182" width="42" height="42" rx="3" fill="none" stroke="#f4c21b" stroke-width="2"/><g transform="translate(314.9 206.1) rotate(164)"><ellipse rx="13" ry="7.5" fill="#3b2a1f" stroke="#24401c" stroke-width=".9"/><ellipse cx="15" rx="5" ry="4.2" fill="#3b2a1f" stroke="#24401c" stroke-width=".9"/><rect x="15.5" y="-7" width="3.2" height="2.6" rx=".6" fill="#f4c21b"/></g><rect x="293.9" y="185.1" width="42" height="42" rx="3" fill="none" stroke="#f4c21b" stroke-width="2"/><g transform="translate(33.6 101.1) rotate(109)"><ellipse rx="13" ry="7.5" fill="#fbfaf5" stroke="#24401c" stroke-width=".9"/><ellipse cx="15" rx="5" ry="4.2" fill="#fbfaf5" stroke="#24401c" stroke-width=".9"/><rect x="15.5" y="-7" width="3.2" height="2.6" rx=".6" fill="#f4c21b"/></g><rect x="12.6" y="80.1" width="42" height="42" rx="3" fill="none" stroke="#f4c21b" stroke-width="2"/><g transform="translate(148.8 34.3) rotate(83)"><ellipse rx="13" ry="7.5" fill="#3b2a1f" stroke="#24401c" stroke-width=".9"/><ellipse cx="15" rx="5" ry="4.2" fill="#3b2a1f" stroke="#24401c" stroke-width=".9"/><rect x="15.5" y="-7" width="3.2" height="2.6" rx=".6" fill="#f4c21b"/></g><rect x="127.8" y="13.3" width="42" height="42" rx="3" fill="none" stroke="#f4c21b" stroke-width="2"/><g transform="translate(260.3 119.2) rotate(79)"><ellipse rx="13" ry="7.5" fill="#fbfaf5" stroke="#24401c" stroke-width=".9"/><ellipse cx="15" rx="5" ry="4.2" fill="#fbfaf5" stroke="#24401c" stroke-width=".9"/><rect x="15.5" y="-7" width="3.2" height="2.6" rx=".6" fill="#f4c21b"/></g><rect x="239.3" y="98.2" width="42" height="42" rx="3" fill="none" stroke="#f4c21b" stroke-width="2"/></svg></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="span-4 start-9 alerte__phone">
+        <div class="phone" role="img" aria-label="Exemple de notification GP Troupeau sur un téléphone : lot Nord, 47 bêtes comptées sur 48.">
+          <div class="phone__screen">
+            <p class="phone__time">14:12</p>
+            <p class="phone__date">mardi 12 mai</p>
+            <div class="notif" data-notif>
+              <div class="notif__head"><span class="notif__app">GP Troupeau</span><span>maintenant</span></div>
+              <p class="notif__title">Lot Nord : 47 bêtes sur 48</p>
+              <p class="notif__text">Il en manque une depuis le comptage de 14 h 12.</p>
+            </div>
+            <span class="tag-exemple phone__tag">Exemple</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--auto" id="guide" aria-labelledby="guide-h">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="t-label">Guide de choix</p>
+        <h2 id="guide-h">Caméra fixe, drone, ou les deux ?</h2>
+        <p>Selon la taille de votre troupeau et vos pâtures.</p>
+      </div>
+      <p class="legende"><span><b>Recommandé</b></span><span><b>Possible</b></span><span><b>Non adapté</b></span> : chaque case dira l’un des trois.</p>
+      <div class="tableau">
+        <table>
+          <caption>Matériel conseillé selon la taille du troupeau et le type de pâture</caption>
+          <thead><tr><th scope="col"><span class="visually-hidden">Critère</span></th><th scope="col">Caméra fixe</th><th scope="col">Drone</th></tr></thead>
+          <tbody>
+            <tr class="tableau__groupe"><th scope="rowgroup" colspan="3">Taille du troupeau</th></tr>
+            <tr><th scope="row">Moins de <span class="slot">[SEUIL 1]</span> bêtes</th><td data-label="Caméra fixe"><span class="slot">[AVIS]</span></td><td data-label="Drone"><span class="slot">[AVIS]</span></td></tr>
+            <tr><th scope="row">De <span class="slot">[SEUIL 1]</span> à <span class="slot">[SEUIL 2]</span> bêtes</th><td data-label="Caméra fixe"><span class="slot">[AVIS]</span></td><td data-label="Drone"><span class="slot">[AVIS]</span></td></tr>
+            <tr><th scope="row">Plus de <span class="slot">[SEUIL 2]</span> bêtes</th><td data-label="Caméra fixe"><span class="slot">[AVIS]</span></td><td data-label="Drone"><span class="slot">[AVIS]</span></td></tr>
+          </tbody>
+          <tbody>
+            <tr class="tableau__groupe"><th scope="rowgroup" colspan="3">Type de pâture</th></tr>
+            <tr><th scope="row">Grande pâture ouverte</th><td data-label="Caméra fixe"><span class="slot">[AVIS]</span></td><td data-label="Drone"><span class="slot">[AVIS]</span></td></tr>
+            <tr><th scope="row">Parcs boisés ou vallonnés</th><td data-label="Caméra fixe"><span class="slot">[AVIS]</span></td><td data-label="Drone"><span class="slot">[AVIS]</span></td></tr>
+            <tr><th scope="row">Stabulation ou bâtiment</th><td data-label="Caméra fixe"><span class="slot">[AVIS]</span></td><td data-label="Drone"><span class="slot">[AVIS]</span></td></tr>
+            <tr><th scope="row">Pâtures éloignées du siège</th><td data-label="Caméra fixe"><span class="slot">[AVIS]</span></td><td data-label="Drone"><span class="slot">[AVIS]</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--auto" id="fiche" aria-labelledby="fiche-h">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="t-label">Fiche technique</p>
+        <h2 id="fiche-h">Ce qu’il faut savoir avant de s’équiper.</h2>
+      </div>
+      <div class="tableau">
+        <table>
+          <caption>Fiche technique de GP Troupeau selon la source des images</caption>
+          <thead><tr><th scope="col"><span class="visually-hidden">Critère</span></th><th scope="col">Caméra fixe</th><th scope="col">Drone</th></tr></thead>
+          <tbody>
+            
+            <tr><th scope="row">Images utilisées</th><td data-label="Caméra fixe">Le flux de la caméra</td><td data-label="Drone">Les images de chaque vol</td></tr>
+            <tr><th scope="row">Modèles compatibles</th><td data-label="Caméra fixe"><span class="slot">[MODÈLES DE CAMÉRAS COMPATIBLES]</span></td><td data-label="Drone"><span class="slot">[MODÈLES DE DRONES COMPATIBLES]</span></td></tr>
+            <tr><th scope="row">Fréquence de comptage</th><td data-label="Caméra fixe"><span class="slot">[FRÉQUENCE DE COMPTAGE]</span></td><td data-label="Drone"><span class="slot">[FRÉQUENCE DE COMPTAGE]</span></td></tr>
+            <tr><th scope="row">Connectivité</th><td data-label="Caméra fixe"><span class="slot">[CONNECTIVITÉ]</span></td><td data-label="Drone"><span class="slot">[CONNECTIVITÉ]</span></td></tr>
+            <tr><th scope="row">Autonomie</th><td data-label="Caméra fixe"><span class="slot">[ALIMENTATION DES CAMÉRAS]</span></td><td data-label="Drone"><span class="slot">[AUTONOMIE DU DRONE]</span></td></tr>
+            <tr><th scope="row">Alertes</th><td data-label="Caméra fixe">Sur votre téléphone, dès qu’une bête manque</td><td data-label="Drone">Sur votre téléphone, dès qu’une bête manque</td></tr>
+            <tr><th scope="row">Garantie</th><td data-label="Caméra fixe"><span class="slot">[GARANTIE]</span></td><td data-label="Drone"><span class="slot">[GARANTIE]</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--auto" id="installation" aria-labelledby="pose-troupeau-h">
+    <div class="wrap grid grid--top">
+      <div class="span-5">
+        <div class="section-head">
+        <p class="t-label">Installation</p>
+        <h2 id="pose-troupeau-h">Du premier rendez-vous au premier comptage.</h2>
+      </div>
+        <ol class="pose">
+          <li><h3>Faire le point sur votre matériel</h3><p>Les caméras et le drone que vous avez déjà, et ce qu’il faudrait ajouter.</p></li>
+          <li><h3>Raccorder les caméras ou le drone</h3><p>Les images arrivent dans GP Troupeau. Qui s’en charge : <span class="slot">[MODE D’INSTALLATION]</span></p></li>
+          <li><h3>Déclarer vos lots</h3><p>Dans l’appli, chaque lot avec son effectif : c’est la référence du comptage.</p></li>
+          <li><h3>Recevoir le premier comptage</h3><p>Le premier résultat s’affiche dans l’appli ; les alertes partent sur votre téléphone.</p></li>
+        </ol>
+      </div>
+      <div class="span-6 start-7">
+        <!-- VIDÉO : remplacer ce cadre par <video controls poster="…"><source src="…"></video> ou par l'intégration du lecteur -->
+        <figure class="video-slot" data-photo-slot="video">
+          <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#24401c"/><path d="M26 20l18 12-18 12z" fill="#f4c21b"/></svg>
+          <figcaption><span class="slot">[VIDÉO TUTORIEL]</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--auto" id="faq" aria-labelledby="faq-h">
+    <div class="wrap grid grid--top">
+      <div class="span-4"><div class="section-head">
+        <p class="t-label">Questions fréquentes</p>
+        <h2 id="faq-h">Ce qu’on nous demande avant de s’équiper.</h2>
+      </div></div>
+      <div class="span-8 start-5">
+      <div class="accordeon">
+        <details>
+          <summary><span>Combien coûte GP Troupeau, et comment obtenir un devis ?</span><svg class="accordeon__ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+          <div class="accordeon__body"><p><span class="slot">[PRIX OU FOURCHETTE DE PRIX]</span></p><p>Le devis dépend du nombre de bêtes, de lots et du matériel à équiper. <a class="link" href="contact.html?logiciel=troupeau&amp;demande=devis">Demander un devis</a></p></div>
+        </details>
+        <details>
+          <summary><span>Qui installe les caméras et raccorde le drone ?</span><svg class="accordeon__ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+          <div class="accordeon__body"><p><span class="slot">[MODE D’INSTALLATION]</span> Les étapes sont détaillées plus haut, dans la partie Installation.</p></div>
+        </details>
+        <details>
+          <summary><span>Mes pâtures sont en zone blanche : est-ce que ça marche ?</span><svg class="accordeon__ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+          <div class="accordeon__body"><p><span class="slot">[RÉSEAU EN ZONE BLANCHE]</span></p></div>
+        </details>
+        <details>
+          <summary><span>À qui appartiennent les images et les comptages ?</span><svg class="accordeon__ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+          <div class="accordeon__body"><p><span class="slot">[PROPRIÉTÉ DES DONNÉES]</span></p></div>
+        </details>
+        <details>
+          <summary><span>Mes caméras et mon drone actuels sont-ils compatibles ?</span><svg class="accordeon__ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+          <div class="accordeon__body"><p><span class="slot">[COMPATIBILITÉ AVEC LE MATÉRIEL EXISTANT]</span></p></div>
+        </details>
+        <details>
+          <summary><span>Que se passe-t-il en cas de panne ?</span><svg class="accordeon__ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+          <div class="accordeon__body"><p><span class="slot">[CONDITIONS DU SAV]</span></p><p>Le support répond <span class="slot">[HORAIRES DU SUPPORT]</span> au <span class="slot">[TÉLÉPHONE]</span>.</p></div>
+        </details>
+      </div>
+      </div>
+    </div>
+  </section>
+<section class="conclusion" aria-labelledby="close-h">
+    <div class="wrap">
+    <div class="closing__cta close--sonde">
+      <div class="section-head">
+        <h2 id="close-h">Comptez votre premier lot.</h2>
+        <p>Dites-nous combien de bêtes et de lots vous suivez : on vous envoie un devis.</p>
+        <div class="btn-row"><a class="btn btn--primary btn--xl" href="contact.html?logiciel=troupeau&amp;demande=devis">Demander un devis<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a></div>
+      </div>
+    </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing footer--dark ground-inverse footer--compact" id="contact" aria-label="Pied de page">
+  <div class="wrap">
+    <div class="closing__links">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <a class="nav__logo" href="index.html"><span class="mark" data-mark="stack" aria-hidden="true"></span>Agri GP</a>
+          <p class="footer__lede">Logiciels pour compter le bétail et lire le sol des parcelles.</p>
+          <!-- BADGES : remplacer chaque case par le badge officiel (kits marketing d'Apple et de Google), dans un lien vers la fiche de l'appli -->
+          <div class="footer__stores" aria-label="Applis mobiles">
+            <span class="store-slot"><span class="slot">[BADGE APP STORE]</span></span>
+            <span class="store-slot"><span class="slot">[BADGE GOOGLE PLAY]</span></span>
+          </div>
+          <!-- RÉSEAUX SOCIAUX : un lien par réseau, avec son icône officielle et un aria-label (« Agri GP sur LinkedIn ») -->
+          <p class="footer__social"><span class="slot">[RÉSEAUX SOCIAUX]</span></p>
+        </div>
+        <div class="footer__col"><h3>Logiciels</h3><ul><li><a href="gp-troupeau.html">GP Troupeau</a></li><li><a href="gp-sol.html">GP Sol</a></li><li><a href="index.html#application">Pour qui</a></li></ul></div>
+        <div class="footer__col"><h3>Ressources</h3><ul><li><a href="gp-sol.html#faq">FAQ GP Sol</a></li><li><a href="gp-troupeau.html#faq">FAQ GP Troupeau</a></li><li><a href="gp-sol.html#installation">Installer une sonde</a></li><li><a href="gp-troupeau.html#installation">Raccorder caméras et drone</a></li></ul></div>
+        <div class="footer__col"><h3>Entreprise</h3><ul><li><a href="index.html#probleme">À propos</a></li><li><a href="contact.html">Contact</a></li><li><a href="mentions-legales.html">Mentions légales</a></li><li><a href="confidentialite.html">Confidentialité</a></li></ul></div>
+        <div class="footer__col footer__support"><h3>Support</h3>
+          <address class="footer__contact">
+            <span><span class="footer__k">Horaires</span><span class="slot">[HORAIRES DU SUPPORT]</span></span>
+            <span><span class="footer__k">Téléphone</span><span class="slot">[TÉLÉPHONE]</span></span>
+            <span><span class="footer__k">E-mail</span><span class="slot">[E-MAIL]</span></span>
+            <span><span class="footer__k">Adresse</span><span class="slot">[ADRESSE]</span></span>
+          </address>
+        </div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 Agri GP</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/CustomEase.min.js" defer></script>
+<script src="js/pages.js" defer></script>
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+</body>
+</html>

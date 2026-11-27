@@ -1,0 +1,49 @@
+/* Agri GP : page Contact (chargée après agri.css et pages.css). */
+main > section.contact { height: auto; min-height: 100svh; padding: calc(var(--nav) + var(--s-9)) 0 var(--s-9); }
+.contact__intro { display: grid; gap: var(--s-5); align-content: start; }
+.contact__intro h1 { font-size: clamp(46px, 2.86vw + 35px, 76px); }
+.contact__coords { margin: var(--s-4) 0 0; display: grid; gap: 0; border-top: 1px solid var(--line); }
+.contact__coords > div { display: flex; justify-content: space-between; gap: var(--s-4); padding: 14px 0; border-bottom: 1px solid var(--line); }
+.contact__coords dt { color: var(--muted); font-weight: 600; }
+.contact__coords dd { margin: 0; }
+.contact__sonde { width: 150px; margin-top: var(--s-5); }
+.contact__sonde svg { width: 100%; height: auto; }
+
+/* le formulaire : posé sur la craie, champs de 48 px, texte à 16 px (le téléphone ne zoome pas) */
+.contact__form { background: var(--craie); border-radius: var(--r-lg); padding: var(--s-7); gap: var(--s-5) var(--s-4); }
+.contact__form .field { font-size: 15px; font-weight: 600; color: var(--ink); }
+.contact__form .field :is(input:not([type="checkbox"]), select, textarea) { height: 48px; font-size: 16px; font-family: var(--font-text); background: #fff; border: 1px solid color-mix(in oklab, var(--pature) 35%, transparent); border-radius: var(--r-sm); padding-inline: 14px; color: var(--ink); width: 100%; }
+.contact__form .field textarea { height: auto; min-height: 120px; padding-block: 12px; }
+.contact__form .field :is(input:not([type="checkbox"]), select, textarea):hover { border-color: var(--pature); }
+.field__hint { font-weight: 400; color: var(--muted); }
+.choix { grid-column: 1 / -1; border: 0; margin: 0; padding: 0; min-width: 0; }
+.choix legend { padding: 0; margin-bottom: var(--s-2); }
+.choix__row { display: flex; flex-wrap: wrap; gap: var(--s-3); }
+.choix__item { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 16px; background: #fff; border: 1px solid color-mix(in oklab, var(--pature) 35%, transparent); border-radius: var(--r-sm); font-size: 16px; font-weight: 500; cursor: pointer; }
+.choix__item:has(input:checked) { border: 2px solid var(--pature); padding: 0 15px; }
+.choix__item input { width: 20px; height: 20px; accent-color: var(--pature); margin: 0; }
+.contact__form .btn-row .btn { min-width: 0; }
+.contact__form .form__status:not(:empty) { padding: 14px 16px; border-radius: var(--r-sm); background: #fff; border-left: 4px solid var(--pature); font-weight: 600; font-size: 16px; }
+.contact__form .form__status.is-error { border-left-color: #b42318; }
+.contact__form .t-small { font-size: 14px; }
+
+
+@media (max-width: 1023px) {
+  .contact__intro, .contact__form { grid-column: 1 / -1; }
+  .contact__form { margin-top: var(--s-7); }
+  .contact__sonde { display: none; }
+}
+@media (max-width: 639px) {
+  main > section.contact { padding-top: calc(var(--nav) + var(--s-8)); }
+  .contact__form { padding: var(--s-5); }
+  .contact__form .btn-row .btn { width: 100%; }
+}
+.contact__form { align-items: start; }
+.contact__form .choix__item { white-space: nowrap; }
+.contact__form .choix__item input[type="checkbox"] { width: 20px; height: 20px; min-height: 0; padding: 0; border: 0; flex: none; }
+@media (min-width: 1024px) {
+  main > section.contact { padding-top: calc(var(--nav) + var(--s-7)); }
+  .contact__form { padding: var(--s-6) var(--s-7); row-gap: var(--s-4); }
+  .contact__form .field textarea { min-height: 88px; }
+}
+.contact__privacy a { color: var(--pature); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
