@@ -1,0 +1,20 @@
+/* Agri GP, refonte : pages légales. Une colonne de lecture, des filets fins. */
+.legal { padding: calc(var(--entete) + clamp(48px, 6vw, 88px)) 0 clamp(80px, 9vw, 128px); }
+.legal__grille { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(32px, 5vw, 72px); align-items: start; }
+.legal__tete { display: grid; gap: 18px; position: sticky; top: calc(var(--entete) + 32px); }
+.legal__tete h1 { font-size: clamp(40px, 3vw + 22px, 64px); }
+.legal__intro { font-size: var(--t-intro); color: var(--gris); }
+.legal__corps { border-top: 2px solid var(--nuit); }
+.legal__bloc { display: grid; gap: 12px; padding: 28px 0; border-bottom: 1px solid var(--ligne); }
+.legal__bloc h2 { font-size: var(--t-h3); }
+.legal__bloc p, .legal__puces { color: var(--gris); max-width: 64ch; }
+.legal__bloc a { color: var(--nuit); font-weight: 600; }
+.legal__puces { display: grid; gap: 6px; padding-left: 1.2em; list-style: disc; }
+.legal__puces li::marker { color: var(--ambre); }
+.legal__liste { display: grid; }
+.legal__liste > div { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--ligne); }
+.legal__liste dt { font-weight: 600; }
+@media (max-width: 900px) {
+  .legal__grille { grid-template-columns: 1fr; }
+  .legal__tete { position: static; }
+}

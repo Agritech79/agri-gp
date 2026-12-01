@@ -1,138 +1,110 @@
 <!doctype html>
-<html lang="fr" data-type="software" data-radius="sharp" data-buttons="pill" data-motion>
+<html lang="fr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Politique de confidentialité | Agri GP</title>
-<meta name="description" content="Ce que deviennent les informations envoyées par le formulaire de contact d’Agri GP, combien de temps elles sont gardées et comment exercer vos droits.">
+<meta name="description" content="Ce que deviennent les informations envoyées par le formulaire de contact d’Agri GP, et comment exercer vos droits.">
+<link rel="canonical" href="https://agrigp.tech/confidentialite.html">
 <meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
 <meta property="og:title" content="Politique de confidentialité | Agri GP">
-<meta property="og:description" content="Ce que deviennent les informations envoyées par le formulaire de contact d’Agri GP, combien de temps elles sont gardées et comment exercer vos droits.">
+<meta property="og:description" content="Ce que deviennent les informations envoyées par le formulaire de contact d’Agri GP, et comment exercer vos droits.">
 <meta property="og:url" content="https://agrigp.tech/confidentialite.html">
 <meta property="og:image" content="https://agrigp.tech/share.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#ffffff">
-<link rel="canonical" href="https://agrigp.tech/confidentialite.html">
-<meta name="site-kind" content="software">
-<meta name="page-type" content="software">
-<link rel="preload" href="fonts/barlow-condensed-800.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#173F2B">
+<link rel="preload" href="fonts/barlow-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/system.css">
-<link rel="stylesheet" href="assets/motion/motion.css">
-<link rel="stylesheet" href="assets/layout/layout.css">
-<link rel="stylesheet" href="css/agri.css">
-<link rel="stylesheet" href="css/pages.css">
-<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
-<link rel="stylesheet" href="css/legal.css">
+
+<link rel="stylesheet" href="css/v2.css">
+<link rel="stylesheet" href="css/v2-pages.css">
+<link rel="stylesheet" href="css/v2-legal.css">
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
-<!-- page légale : un modèle à remplir et à faire relire ; aucun emplacement entre crochets ne doit rester à la mise en ligne -->
-<header class="nav nav--centre">
-  <div class="wrap nav__bar">
-    <a class="skip-link" href="#top">Aller au contenu</a>
-    <a class="nav__logo" href="index.html"><span class="mark" data-mark="stack" aria-hidden="true"></span>Agri GP</a>
-    <nav class="nav__links" aria-label="Menu principal">
-      <div class="nav__item"><a class="nav__link" href="gp-troupeau.html">GP Troupeau</a></div>
-      <div class="nav__item"><a class="nav__link" href="gp-sol.html">GP Sol</a></div>
-      <div class="nav__item"><a class="nav__link" href="index.html#application">Pour qui</a></div>
-      <div class="nav__item"><a class="nav__link" href="contact.html">Contact</a></div>
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<header class="entete" data-entete>
+  <div class="conteneur entete__barre">
+    <a class="logo" href="index.html" aria-label="Agri GP, accueil"><svg class="logo__mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#173F2B"/><rect x="7" y="8" width="18" height="4.4" rx="2.2" fill="#E8A344"/><rect x="7" y="14" width="12.5" height="4.4" rx="2.2" fill="#E8A344"/><rect x="7" y="20" width="7" height="4.4" rx="2.2" fill="#E8A344"/></svg><span>Agri GP</span></a>
+    <nav class="menu" id="menu" aria-label="Menu principal">
+      <ul>
+        <li><a href="gp-troupeau.html">GP Troupeau</a></li>
+        <li><a href="gp-sol.html">GP Sol</a></li>
+        <li><a href="index.html#application">Pour qui</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <a class="bouton bouton--ambre menu__cta" href="contact.html">Demander une démonstration</a>
     </nav>
-    <div class="nav__actions">
-      <a class="btn btn--primary" href="contact.html">Demander une démonstration</a>
-    </div>
-    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Ouvrir le menu">
-      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    <button class="menu__bouton" type="button" aria-expanded="false" aria-controls="menu" data-menu>
+      <span class="visually-hidden">Ouvrir le menu</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
     </button>
   </div>
 </header>
 
-<main id="top">
+<main id="contenu">
   <section class="legal" aria-labelledby="legal-h">
-    <div class="wrap grid">
-      <header class="legal__head">
-        <p class="t-label">Agri GP</p>
-        <h1 id="legal-h">Politique de confidentialité</h1>
-        <p class="t-lead">Ce que deviennent les informations que vous nous envoyez, et comment en garder la main.</p>
+    <div class="conteneur legal__grille">
+      <header class="legal__tete">
+        <p class="surtitre" data-apparait>Agri GP</p>
+        <h1 id="legal-h" data-apparait>Politique de confidentialité</h1>
+        <p class="legal__intro" data-apparait>Ce que deviennent les informations que vous nous envoyez, et comment en garder la main.</p>
       </header>
-      <div class="legal__body">
-        <section class="legal__block">
+      <div class="legal__corps">
+        <section class="legal__bloc">
           <h2>Qui est responsable de vos données</h2>
-          <p><span class="slot">[RAISON SOCIALE]</span>, <span class="slot">[FORME JURIDIQUE]</span>, dont le siège est situé <span class="slot">[ADRESSE DU SIÈGE]</span>. Pour toute question sur vos données : <span class="slot">[E-MAIL]</span>.</p>
+          <p>Agri GP. Pour toute question sur vos données, écrivez-nous via le <a href="contact.html">formulaire de contact</a>.</p>
         </section>
-        <section class="legal__block">
+        <section class="legal__bloc">
           <h2>Ce que nous recevons</h2>
-          <p>Uniquement ce que vous écrivez dans le formulaire de demande de démonstration :</p>
-          <ul class="legal__bullets">
-            <li>votre nom et prénom, et votre adresse e-mail ;</li>
-            <li>si vous les donnez : le nom de votre exploitation, votre téléphone et votre message ;</li>
-            <li>ce que vous produisez et les logiciels qui vous intéressent.</li>
-          </ul>
+          <p>Uniquement ce que vous écrivez dans le formulaire de demande de démonstration :</p><ul class="legal__puces"><li>votre nom et votre adresse e-mail ;</li><li>si vous les donnez : le nom de votre exploitation, votre téléphone et votre message ;</li><li>ce que vous produisez et les logiciels qui vous intéressent.</li></ul>
         </section>
-        <section class="legal__block">
+        <section class="legal__bloc">
           <h2>Pourquoi</h2>
           <p>Pour répondre à votre demande : vous recontacter, organiser la démonstration de GP Troupeau ou de GP Sol et préparer une éventuelle offre. Vos informations ne servent à rien d’autre et ne sont ni vendues ni louées.</p>
         </section>
-        <section class="legal__block">
+        <section class="legal__bloc">
           <h2>Qui y a accès</h2>
           <p>Les personnes d’Agri GP qui traitent les demandes, et le prestataire technique qui achemine le formulaire jusqu’à nous.</p>
         </section>
-        <section class="legal__block">
-          <h2>Combien de temps</h2>
-          <p><span class="slot">[DURÉE DE CONSERVATION DES DONNÉES]</span></p>
-        </section>
-        <section class="legal__block">
+        <section class="legal__bloc">
           <h2>Vos droits</h2>
-          <p>Vous pouvez demander à consulter, corriger ou effacer vos informations, vous opposer à leur utilisation, en limiter l’usage ou en recevoir une copie. Écrivez-nous à <span class="slot">[E-MAIL]</span> : nous vous répondons dans un délai d’un mois au plus.</p>
-          <p>Si notre réponse ne vous satisfait pas, vous pouvez adresser une réclamation à la CNIL, sur <a class="link" href="https://www.cnil.fr">cnil.fr</a>.</p>
+          <p>Vous pouvez demander à consulter, corriger ou effacer vos informations, vous opposer à leur utilisation, en limiter l’usage ou en recevoir une copie. Écrivez-nous via le <a href="contact.html">formulaire de contact</a> : nous vous répondons dans un délai d’un mois au plus.</p><p>Si notre réponse ne vous satisfait pas, vous pouvez adresser une réclamation à la CNIL, sur <a href="https://www.cnil.fr">cnil.fr</a>.</p>
         </section>
-        <section class="legal__block">
+        <section class="legal__bloc">
           <h2>Cookies et services tiers</h2>
-          <p>Ce site ne dépose aucun cookie de mesure d’audience ni de publicité. Les polices sont servies par le site lui-même. La bibliothèque d’animation GSAP est chargée depuis le service jsDelivr, qui reçoit à cette occasion l’adresse IP de votre navigateur, comme pour tout fichier téléchargé.</p>
+          <p>Ce site ne dépose aucun cookie. Les polices, les images et les scripts sont servis par le site lui-même : aucune visite n’est transmise à un service tiers.</p>
         </section>
       </div>
     </div>
   </section>
 </main>
 
-<footer class="footer closing footer--dark ground-inverse footer--compact" id="contact" aria-label="Pied de page">
-  <div class="wrap">
-    <div class="closing__links">
-      <div class="footer__grid">
-        <div class="footer__brand">
-          <a class="nav__logo" href="index.html"><span class="mark" data-mark="stack" aria-hidden="true"></span>Agri GP</a>
-          <p class="footer__lede">Logiciels pour compter le bétail et lire le sol des parcelles.</p>
-          <!-- BADGES : remplacer chaque case par le badge officiel (kits marketing d'Apple et de Google), dans un lien vers la fiche de l'appli -->
-          <div class="footer__stores" aria-label="Applis mobiles">
-            <span class="store-slot"><span class="slot">[BADGE APP STORE]</span></span>
-            <span class="store-slot"><span class="slot">[BADGE GOOGLE PLAY]</span></span>
-          </div>
-          <!-- RÉSEAUX SOCIAUX : un lien par réseau, avec son icône officielle et un aria-label (« Agri GP sur LinkedIn ») -->
-          <p class="footer__social"><span class="slot">[RÉSEAUX SOCIAUX]</span></p>
-        </div>
-        <div class="footer__col"><h3>Logiciels</h3><ul><li><a href="gp-troupeau.html">GP Troupeau</a></li><li><a href="gp-sol.html">GP Sol</a></li><li><a href="index.html#application">Pour qui</a></li></ul></div>
-        <div class="footer__col"><h3>Ressources</h3><ul><li><a href="gp-sol.html#faq">FAQ GP Sol</a></li><li><a href="gp-troupeau.html#faq">FAQ GP Troupeau</a></li><li><a href="gp-sol.html#installation">Installer une sonde</a></li><li><a href="gp-troupeau.html#installation">Raccorder caméras et drone</a></li></ul></div>
-        <div class="footer__col"><h3>Entreprise</h3><ul><li><a href="index.html#probleme">À propos</a></li><li><a href="contact.html">Contact</a></li><li><a href="mentions-legales.html">Mentions légales</a></li><li><a href="confidentialite.html">Confidentialité</a></li></ul></div>
-        <div class="footer__col footer__support"><h3>Support</h3>
-          <address class="footer__contact">
-            <span><span class="footer__k">Horaires</span><span class="slot">[HORAIRES DU SUPPORT]</span></span>
-            <span><span class="footer__k">Téléphone</span><span class="slot">[TÉLÉPHONE]</span></span>
-            <span><span class="footer__k">E-mail</span><span class="slot">[E-MAIL]</span></span>
-            <span><span class="footer__k">Adresse</span><span class="slot">[ADRESSE]</span></span>
-          </address>
-        </div>
+<footer class="pied">
+  <div class="conteneur">
+    <div class="pied__grille">
+      <div class="pied__marque">
+        <a class="logo logo--clair" href="index.html"><svg class="logo__mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#173F2B"/><rect x="7" y="8" width="18" height="4.4" rx="2.2" fill="#E8A344"/><rect x="7" y="14" width="12.5" height="4.4" rx="2.2" fill="#E8A344"/><rect x="7" y="20" width="7" height="4.4" rx="2.2" fill="#E8A344"/></svg><span>Agri GP</span></a>
+        <p>Logiciels pour compter le bétail et lire le sol des parcelles.</p>
+        
       </div>
-      <div class="footer__legal">
-        <span>&copy; 2026 Agri GP</span>
+      <nav class="pied__col" aria-label="Logiciels"><h2>Logiciels</h2><ul><li><a href="gp-troupeau.html">GP Troupeau</a></li><li><a href="gp-sol.html">GP Sol</a></li><li><a href="index.html#application">Pour qui</a></li></ul></nav>
+      <nav class="pied__col" aria-label="Ressources"><h2>Ressources</h2><ul><li><a href="gp-sol.html#installation">Installer une sonde</a></li><li><a href="gp-troupeau.html#installation">Raccorder caméras et drone</a></li></ul></nav>
+      <nav class="pied__col" aria-label="Entreprise"><h2>Entreprise</h2><ul><li><a href="index.html#probleme">À propos</a></li><li><a href="contact.html">Contact</a></li><li><a href="mentions-legales.html">Mentions légales</a></li><li><a href="confidentialite.html">Confidentialité</a></li></ul></nav>
+      <div class="pied__col"><h2>Support</h2>
+        <ul class="pied__contact"><li><a href="contact.html">Écrire au support</a></li></ul>
       </div>
+    </div>
+    <div class="pied__bas">
+      <span>&copy; 2026 Agri GP</span>
+      <details class="pied__credits"><summary>Crédits photos</summary><p>Photographies publiées sous la licence Unsplash :</p><ul><li><a href="https://unsplash.com/photos/AxoNnnH1Y98">Leon Ephraïm</a></li><li><a href="https://unsplash.com/photos/iZo0ZLGDhq0">Bernd Dittrich</a></li><li><a href="https://unsplash.com/photos/BN6iQEVN0ZQ">Adrian Infernus</a></li><li><a href="https://unsplash.com/photos/5mb398I76Jo">Tamas Pap</a></li><li><a href="https://unsplash.com/photos/GQnt3OceU_Y">Pierre Goiffon</a>, Saint-Baudille-de-la-Tour, France</li><li><a href="https://unsplash.com/photos/IQVFVH0ajag">Dan Meyers</a></li><li><a href="https://unsplash.com/photos/djqwrpFx59A">Jean-Luc Duchêne</a>, Lagorce, Ardèche, France</li></ul></details>
     </div>
   </div>
 </footer>
-
-<script type="module" src="assets/system.js"></script>
-<script type="module" src="assets/motion/motion.js"></script>
+<script src="js/v2.js" defer></script>
 </body>
 </html>

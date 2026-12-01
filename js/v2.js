@@ -35,8 +35,8 @@
     repere.observe(sentinelle);
   }
 
-  /* ---- héros : une seule entrée, au chargement */
-  if (heros) requestAnimationFrame(() => requestAnimationFrame(() => heros.classList.add('is-pret')));
+  // une seule entrée au chargement, pour le héros comme pour les pages qui n'en ont pas (Contact, pages légales)
+  requestAnimationFrame(() => requestAnimationFrame(() => document.body.classList.add('is-pret')));
 
   /* ---- apparitions à l'entrée dans l'écran, une fois ; les éléments voisins se suivent de 70 ms */
   const reveles = [...document.querySelectorAll('[data-revele]')];

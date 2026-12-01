@@ -1,0 +1,48 @@
+/* Agri GP, refonte : page Contact et formulaire. Chargé après v2.css et v2-pages.css. */
+
+.contact { padding: calc(var(--entete) + clamp(48px, 6vw, 88px)) 0 clamp(72px, 8vw, 120px); }
+.contact__grille { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 5vw, 72px); align-items: start; }
+.contact__intro { display: grid; gap: 20px; align-content: start; position: sticky; top: calc(var(--entete) + 32px); }
+.contact__intro h1 { font-size: clamp(40px, 3vw + 22px, 64px); }
+.contact__texte { font-size: var(--t-intro); color: var(--gris); max-width: 44ch; }
+.contact__coords { display: grid; border-top: 1px solid var(--ligne); }
+.contact__coords > div { display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--ligne); }
+.contact__coords dt { font-weight: 600; }
+.contact__coords a { color: var(--nuit); font-weight: 600; }
+.contact__photo { border-radius: var(--rayon); overflow: hidden; aspect-ratio: 4 / 3; margin-top: 8px; box-shadow: var(--ombre); }
+.contact__photo picture { height: 100%; }
+@media (max-width: 960px) {
+  .contact__grille { grid-template-columns: 1fr; }
+  .contact__intro { position: static; }
+  .contact__photo { aspect-ratio: 16 / 9; }
+}
+
+.formulaire { background: #fff; border: 1px solid var(--ligne); border-radius: calc(var(--rayon) + 4px); padding: clamp(24px, 3.5vw, 44px); box-shadow: var(--ombre); display: grid; gap: 20px; }
+.formulaire__grille { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 16px; align-items: start; }
+.champ { display: grid; gap: 8px; min-width: 0; }
+.champ--large { grid-column: 1 / -1; }
+.champ label, .choix legend { font-weight: 600; font-size: 15px; }
+.champ__aide { font-weight: 400; color: var(--gris); }
+.champ input, .champ select, .champ textarea { width: 100%; min-height: 50px; padding: 0 14px; border: 1.5px solid var(--ligne-forte); border-radius: 10px; background: var(--blanc); color: var(--encre); font: 400 16px/1.4 "Barlow", sans-serif; transition: border-color 160ms var(--sortie), background-color 160ms var(--sortie); }
+.champ textarea { min-height: 120px; padding: 12px 14px; resize: vertical; }
+.champ input:focus, .champ select:focus, .champ textarea:focus { border-color: var(--nuit); background: #fff; }
+.champ [aria-invalid="true"] { border-color: #B42318; background: #FFF6F5; }
+.champ__erreur { color: #A11F14; font-size: 15px; font-weight: 500; }
+.choix { border: 0; margin: 0; padding: 0; }
+.choix legend { padding: 0; margin-bottom: 8px; }
+.choix__ligne { display: flex; flex-wrap: wrap; gap: 10px; }
+.choix__option { display: inline-flex; align-items: center; gap: 10px; min-height: 50px; padding: 0 16px; border: 1.5px solid var(--ligne-forte); border-radius: 10px; background: var(--blanc); font-weight: 500; cursor: pointer; white-space: nowrap; }
+.choix__option:has(input:checked) { border-color: var(--nuit); background: var(--vert-pale); }
+.choix__option input { width: 20px; height: 20px; accent-color: var(--nuit); margin: 0; }
+.formulaire__envoi { justify-self: start; }
+.formulaire__statut:empty { display: none; }
+.formulaire__statut { padding: 14px 16px; border-radius: 10px; font-weight: 600; background: var(--vert-pale); color: var(--vert-fonce); }
+.formulaire__statut[data-type="erreur"] { background: #FDECEA; color: #8F1C12; }
+.formulaire__statut[data-type="ok"] { background: var(--vert-pale); color: var(--vert-fonce); }
+.formulaire__mention { font-size: 15px; color: var(--gris); }
+.formulaire__mention a { color: var(--nuit); font-weight: 600; }
+.formulaire__piege { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+@media (max-width: 600px) {
+  .formulaire__grille { grid-template-columns: 1fr; }
+  .formulaire__envoi { justify-self: stretch; }
+}
