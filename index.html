@@ -1,467 +1,299 @@
 <!doctype html>
-<html lang="fr" data-type="software" data-radius="sharp" data-buttons="pill" data-motion>
+<html lang="fr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Agri GP : logiciels pour compter le bétail et lire le sol</title>
 <meta name="description" content="GP Troupeau compte vos bêtes sur les images de caméra ou de drone. GP Sol lit les sondes de vos parcelles et vous dit quand arroser, semer ou attendre.">
+<link rel="canonical" href="https://agrigp.tech/">
 <meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
 <meta property="og:title" content="Agri GP : logiciels pour compter le bétail et lire le sol">
 <meta property="og:description" content="GP Troupeau compte vos bêtes sur les images de caméra ou de drone. GP Sol lit les sondes de vos parcelles et vous dit quand arroser, semer ou attendre.">
 <meta property="og:url" content="https://agrigp.tech/">
 <meta property="og:image" content="https://agrigp.tech/share.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#ffffff">
-<link rel="canonical" href="https://agrigp.tech/">
-<meta name="site-kind" content="software">
-<meta name="page-type" content="software">
-<link rel="preload" href="fonts/barlow-condensed-800.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#173F2B">
+<link rel="preload" href="fonts/barlow-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/system.css">
-<link rel="stylesheet" href="assets/motion/motion.css">
-<link rel="stylesheet" href="assets/layout/layout.css">
-<link rel="stylesheet" href="css/agri.css">
-<link rel="stylesheet" href="css/pages.css">
-<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<link rel="preload" as="image" type="image/avif" imagesrcset="assets/img/hero-prairie-640.avif 640w, assets/img/hero-prairie-960.avif 960w, assets/img/hero-prairie-1440.avif 1440w, assets/img/hero-prairie-2000.avif 2000w" imagesizes="100vw" fetchpriority="high">
+<link rel="stylesheet" href="css/v2.css">
+
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
-<!-- type: software (site-kind software ; GP Sol s'appuie sur une sonde, dessinée en SVG à la demande du brief)
-     deal: hero product, nav nav-centre, close close-type, footer footer-dark, rhythm space, buttons pill, mark stack
-     moments: le récit au scroll du brief (GSAP + ScrollTrigger, js/recit.js) dans #probleme, #explication et #application
-     Section Preuves : masquée par data-preuves="masquee" tant que les vrais chiffres ne sont pas là. -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
-  <linearGradient id="inox" x1="0" x2="1"><stop offset="0" stop-color="#8f948b"/><stop offset=".32" stop-color="#e4e6e1"/><stop offset=".5" stop-color="#fbfbf9"/><stop offset=".74" stop-color="#c3c6bf"/><stop offset="1" stop-color="#80857c"/></linearGradient>
-  <pattern id="gouttes" width="18" height="14" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1.7" fill="#fff" fill-opacity=".85"/><circle cx="13" cy="11" r="1.7" fill="#fff" fill-opacity=".85"/></pattern>
-  <symbol id="sonde" viewBox="0 0 120 640">
-    <rect x="58.5" y="10" width="3" height="62" fill="#3a3f37"/>
-    <circle cx="60" cy="10" r="5.5" fill="#24401c"/>
-    <rect x="22" y="70" width="76" height="98" rx="12" fill="#24401c"/>
-    <path d="M34 70h52a12 12 0 0 1 12 12v4H22v-4a12 12 0 0 1 12-12z" fill="#33592a"/>
-    <rect x="32" y="96" width="56" height="30" rx="3" fill="#15270f"/>
-    <path d="M46 96v30M60 96v30M74 96v30M32 111h56" stroke="#2f4c26" stroke-width="1"/>
-    <circle cx="44" cy="147" r="5" fill="var(--led, #f4c21b)"/>
-    <rect x="56" y="143" width="30" height="3" rx="1.5" fill="#4d6b42"/><rect x="56" y="150" width="20" height="3" rx="1.5" fill="#4d6b42"/>
-    <rect x="34" y="166" width="52" height="18" rx="3" fill="#565d50"/>
-    <path d="M34 175h52" stroke="#6f7769" stroke-width="1"/>
-    <rect x="47" y="184" width="26" height="412" fill="url(#inox)"/>
-    <g stroke="#5f645b" stroke-width="1"><path d="M47 214h4" /><path d="M47 246h7" /><path d="M47 278h4" /><path d="M47 310h7" /><path d="M47 342h4" /><path d="M47 374h7" /><path d="M47 406h4" /><path d="M47 438h7" /><path d="M47 470h4" /><path d="M47 502h7" /><path d="M47 534h4" /><path d="M47 566h7" /></g>
-    <rect x="43" y="237" width="34" height="18" rx="3" fill="#3a3f37"/><rect x="43" y="243" width="34" height="6" fill="var(--r1, #f4c21b)"/><rect x="43" y="365" width="34" height="18" rx="3" fill="#3a3f37"/><rect x="43" y="371" width="34" height="6" fill="var(--r2, #f4c21b)"/><rect x="43" y="557" width="34" height="18" rx="3" fill="#3a3f37"/><rect x="43" y="563" width="34" height="6" fill="var(--r3, #f4c21b)"/>
-    <path d="M47 596h26l-11 42h-4z" fill="url(#inox)"/>
-    <path d="M47 596h26" stroke="#80857c" stroke-width="1"/>
-  </symbol>
-  <symbol id="boucle" viewBox="0 0 44 52">
-    <path d="M12 0h20a6 6 0 0 1 6 6v6l5 30a8 8 0 0 1-8 10H9a8 8 0 0 1-8-10l5-30V6a6 6 0 0 1 6-6z"/>
-  </symbol>
-</defs></svg>
-<header class="nav nav--centre">
-  <div class="wrap nav__bar">
-    <a class="skip-link" href="#top">Aller au contenu</a>
-    <a class="nav__logo" href="index.html"><span class="mark" data-mark="stack" aria-hidden="true"></span>Agri GP</a>
-    <nav class="nav__links" aria-label="Menu principal">
-      <div class="nav__item"><a class="nav__link" href="gp-troupeau.html">GP Troupeau</a></div>
-      <div class="nav__item"><a class="nav__link" href="gp-sol.html">GP Sol</a></div>
-      <div class="nav__item"><a class="nav__link" href="#application">Pour qui</a></div>
-      <div class="nav__item"><a class="nav__link" href="contact.html">Contact</a></div>
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<header class="entete entete--photo" data-entete>
+  <div class="conteneur entete__barre">
+    <a class="logo" href="index.html" aria-label="Agri GP, accueil"><svg class="logo__mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#173F2B"/><rect x="7" y="8" width="18" height="4.4" rx="2.2" fill="#E8A344"/><rect x="7" y="14" width="12.5" height="4.4" rx="2.2" fill="#E8A344"/><rect x="7" y="20" width="7" height="4.4" rx="2.2" fill="#E8A344"/></svg><span>Agri GP</span></a>
+    <nav class="menu" id="menu" aria-label="Menu principal">
+      <ul>
+        <li><a href="gp-troupeau.html">GP Troupeau</a></li>
+        <li><a href="gp-sol.html">GP Sol</a></li>
+        <li><a href="#application">Pour qui</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <a class="bouton bouton--ambre menu__cta" href="contact.html">Demander une démonstration</a>
     </nav>
-    <div class="nav__actions">
-      <a class="btn btn--primary" href="contact.html">Demander une démonstration</a>
-    </div>
-    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Ouvrir le menu">
-      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    <button class="menu__bouton" type="button" aria-expanded="false" aria-controls="menu" data-menu>
+      <span class="visually-hidden">Ouvrir le menu</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
     </button>
   </div>
 </header>
 
-<main id="top">
-  <section class="hero hero--product" data-enter aria-labelledby="hero-h">
-    <div class="wrap"><div class="hero-text hero__in">
-      <div class="hero__head">
-        <div>
-          <h1 id="hero-h">Vos bêtes comptées, votre sol mesuré.</h1>
-          <p class="hero__lead">GP Troupeau compte le bétail sur les images de vos caméras et de votre drone. GP Sol lit les sondes plantées dans vos parcelles, à 10, 30 et 60 cm, et vous dit quand arroser, semer ou attendre.</p>
-        </div>
-        <div class="btn-row"><a class="btn btn--primary" href="contact.html">Demander une démonstration<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="#explication">Voir comment ça marche</a></div>
+<main id="contenu">
+  <!-- 2 · Héros photographique -->
+  <section class="heros" aria-labelledby="heros-h">
+    <div class="heros__photo" data-heros-photo><picture class="">
+      <source type="image/avif" srcset="assets/img/hero-prairie-640.avif 640w, assets/img/hero-prairie-960.avif 960w, assets/img/hero-prairie-1440.avif 1440w, assets/img/hero-prairie-2000.avif 2000w" sizes="100vw">
+      <source type="image/webp" srcset="assets/img/hero-prairie-640.webp 640w, assets/img/hero-prairie-960.webp 960w, assets/img/hero-prairie-1440.webp 1440w, assets/img/hero-prairie-2000.webp 2000w" sizes="100vw">
+      <img src="assets/img/hero-prairie-1440.jpg" srcset="assets/img/hero-prairie-640.jpg 640w, assets/img/hero-prairie-960.jpg 960w, assets/img/hero-prairie-1440.jpg 1440w, assets/img/hero-prairie-2000.jpg 2000w" sizes="100vw" width="1440" height="960" alt="Vaches au pâturage dans une grande prairie bordée d'arbres, sous un ciel lumineux." style="object-position:50% 70%" fetchpriority="high" loading="eager" decoding="async">
+    </picture></div>
+    <div class="heros__voile" aria-hidden="true"></div>
+    <div class="conteneur heros__contenu">
+      <p class="surtitre surtitre--clair" data-apparait>GP Troupeau · GP Sol</p>
+      <h1 id="heros-h" data-apparait>Vos bêtes comptées, votre sol mesuré.</h1>
+      <p class="heros__intro" data-apparait>GP Troupeau compte le bétail sur les images de vos caméras et de votre drone. GP Sol lit les sondes plantées dans vos parcelles, à 10, 30 et 60 cm, et vous dit quand arroser, semer ou attendre.</p>
+      <div class="heros__actions" data-apparait>
+        <a class="bouton bouton--ambre bouton--grand" href="contact.html">Demander une démo<svg class="bouton__fleche" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg></a>
+        <a class="bouton bouton--verre bouton--grand" href="#solutions">Découvrir les solutions</a>
       </div>
-      <div class="hero__stage coupe" data-product-place="stage">
-        <svg class="coupe__svg" viewBox="0 0 1280 560" preserveAspectRatio="xMidYMin slice" role="img" aria-label="Coupe d'une parcelle : la sonde GP Sol plantée dans le sol, avec ses capteurs à 10, 30 et 60 centimètres de profondeur.">
-  <g class="coupe__soil"><rect x="0" y="150" width="1280" height="410" fill="#8a5a36"/><path d="M0 277.2 L80 280.4 L160 279.3 L240 280.2 L320 282 L400 282.5 L480 278.3 L560 277.5 L640 277.5 L720 283.6 L800 278.4 L880 281.7 L960 281.1 L1040 278 L1120 278.5 L1200 281.9 L1280 277.3 L1280 560 L0 560 Z" fill="#6b4226"/><path d="M0 408.6 L80 409.6 L160 410 L240 410.4 L320 408.9 L400 414.5 L480 414.7 L560 412.7 L640 413 L720 410.6 L800 416.1 L880 410.4 L960 409.2 L1040 414.2 L1120 410.7 L1200 414.7 L1280 409.5 L1280 560 L0 560 Z" fill="#4e2f1b"/><g><ellipse cx="1260.4" cy="290.7" rx="6.8" ry="5" fill="#875b3a"/><ellipse cx="1245.6" cy="316.8" rx="1.9" ry="1.4" fill="#875b3a"/><ellipse cx="1213" cy="480.7" rx="2.4" ry="1.8" fill="#6e4a30"/><ellipse cx="1221.8" cy="313" rx="2.7" ry="2" fill="#875b3a"/><ellipse cx="837.3" cy="526.2" rx="6.3" ry="4.7" fill="#6e4a30"/><ellipse cx="383.3" cy="333" rx="4" ry="2.9" fill="#875b3a"/><ellipse cx="1055.6" cy="472.2" rx="1.8" ry="1.4" fill="#6e4a30"/><ellipse cx="588.2" cy="402.8" rx="5.6" ry="4.1" fill="#875b3a"/><ellipse cx="232.6" cy="476.6" rx="5.7" ry="4.2" fill="#6e4a30"/><ellipse cx="702.6" cy="407.6" rx="7.2" ry="5.3" fill="#875b3a"/><ellipse cx="1079.4" cy="318.1" rx="2.7" ry="2" fill="#875b3a"/><ellipse cx="195.1" cy="403.7" rx="6.4" ry="4.7" fill="#875b3a"/><ellipse cx="754.2" cy="480.8" rx="3.7" ry="2.8" fill="#6e4a30"/><ellipse cx="192.3" cy="505.2" rx="3.1" ry="2.3" fill="#6e4a30"/><ellipse cx="83.7" cy="205.2" rx="3.1" ry="2.3" fill="#a37550"/><ellipse cx="267.1" cy="524.4" rx="2.4" ry="1.8" fill="#6e4a30"/><ellipse cx="852.1" cy="555.5" rx="5.6" ry="4.1" fill="#6e4a30"/><ellipse cx="67.9" cy="533.1" rx="4.6" ry="3.4" fill="#6e4a30"/><ellipse cx="688.6" cy="490.5" rx="2.8" ry="2.1" fill="#6e4a30"/><ellipse cx="1034.2" cy="411.4" rx="2.8" ry="2.1" fill="#875b3a"/><ellipse cx="516.8" cy="440.2" rx="6.6" ry="4.9" fill="#6e4a30"/><ellipse cx="590.3" cy="414.9" rx="5.7" ry="4.2" fill="#6e4a30"/><ellipse cx="126.9" cy="370.2" rx="5" ry="3.7" fill="#875b3a"/><ellipse cx="1108.6" cy="401.4" rx="2.8" ry="2.1" fill="#875b3a"/><ellipse cx="860.4" cy="456.7" rx="6.7" ry="4.9" fill="#6e4a30"/><ellipse cx="613.5" cy="411.9" rx="5.2" ry="3.9" fill="#875b3a"/><ellipse cx="500.8" cy="260.6" rx="2.2" ry="1.6" fill="#a37550"/><ellipse cx="11.5" cy="505.5" rx="2.8" ry="2.1" fill="#6e4a30"/><ellipse cx="165.7" cy="226.3" rx="3.8" ry="2.8" fill="#a37550"/><ellipse cx="694.6" cy="474.2" rx="7.1" ry="5.3" fill="#6e4a30"/><ellipse cx="1223.9" cy="455.9" rx="4.1" ry="3" fill="#6e4a30"/><ellipse cx="201.5" cy="202.7" rx="1.8" ry="1.4" fill="#a37550"/><ellipse cx="566.5" cy="402.7" rx="6" ry="4.4" fill="#875b3a"/><ellipse cx="986" cy="415.5" rx="6.6" ry="4.9" fill="#6e4a30"/><ellipse cx="568.9" cy="458.2" rx="7.1" ry="5.3" fill="#6e4a30"/><ellipse cx="544.6" cy="298.7" rx="5.6" ry="4.1" fill="#875b3a"/><ellipse cx="595.9" cy="485.3" rx="3.7" ry="2.8" fill="#6e4a30"/><ellipse cx="484" cy="522.9" rx="5" ry="3.7" fill="#6e4a30"/><ellipse cx="1136.4" cy="544.2" rx="3.7" ry="2.7" fill="#6e4a30"/><ellipse cx="1107.1" cy="543" rx="3.8" ry="2.8" fill="#6e4a30"/><ellipse cx="549.5" cy="481.4" rx="2.4" ry="1.8" fill="#6e4a30"/><ellipse cx="109" cy="439.5" rx="5.6" ry="4.2" fill="#6e4a30"/><ellipse cx="545.4" cy="321.1" rx="6.5" ry="4.8" fill="#875b3a"/><ellipse cx="503.8" cy="300.7" rx="5.3" ry="4" fill="#875b3a"/><ellipse cx="971.7" cy="235.2" rx="2.6" ry="1.9" fill="#a37550"/><ellipse cx="468.4" cy="348.7" rx="1.6" ry="1.2" fill="#875b3a"/><ellipse cx="546.3" cy="351.5" rx="6.2" ry="4.6" fill="#875b3a"/><ellipse cx="826.6" cy="543.4" rx="1.6" ry="1.2" fill="#6e4a30"/><ellipse cx="960.5" cy="476.3" rx="4.9" ry="3.6" fill="#6e4a30"/><ellipse cx="342.4" cy="386.5" rx="3.7" ry="2.7" fill="#875b3a"/><ellipse cx="1149.7" cy="514.4" rx="3.3" ry="2.4" fill="#6e4a30"/><ellipse cx="85.7" cy="394" rx="2" ry="1.5" fill="#875b3a"/><ellipse cx="1105" cy="545.2" rx="4.7" ry="3.5" fill="#6e4a30"/><ellipse cx="783.7" cy="518.4" rx="4.7" ry="3.4" fill="#6e4a30"/><ellipse cx="309.9" cy="333.4" rx="5.8" ry="4.3" fill="#875b3a"/><ellipse cx="409.7" cy="445.9" rx="2.5" ry="1.9" fill="#6e4a30"/><ellipse cx="188.1" cy="438.9" rx="3.8" ry="2.8" fill="#6e4a30"/><ellipse cx="288.2" cy="248" rx="1.5" ry="1.1" fill="#a37550"/><ellipse cx="736" cy="455" rx="3.7" ry="2.8" fill="#6e4a30"/><ellipse cx="179.5" cy="285" rx="4.2" ry="3.1" fill="#875b3a"/><ellipse cx="59.1" cy="164.9" rx="3.1" ry="2.3" fill="#a37550"/><ellipse cx="765" cy="483.4" rx="5.4" ry="4" fill="#6e4a30"/><ellipse cx="534.5" cy="446.6" rx="3.5" ry="2.6" fill="#6e4a30"/><ellipse cx="827.6" cy="547.1" rx="3.4" ry="2.5" fill="#6e4a30"/><ellipse cx="696.3" cy="541.2" rx="5.3" ry="3.9" fill="#6e4a30"/><ellipse cx="515.3" cy="336.9" rx="3.9" ry="2.9" fill="#875b3a"/><ellipse cx="812.2" cy="234.9" rx="4.3" ry="3.2" fill="#a37550"/><ellipse cx="1141.1" cy="389.4" rx="6.5" ry="4.8" fill="#875b3a"/><ellipse cx="3.4" cy="162.7" rx="2.3" ry="1.7" fill="#a37550"/><ellipse cx="1225.6" cy="278.8" rx="2.1" ry="1.6" fill="#a37550"/><ellipse cx="53.4" cy="205.1" rx="3.2" ry="2.4" fill="#a37550"/><ellipse cx="162.3" cy="406.2" rx="4.3" ry="3.2" fill="#875b3a"/><ellipse cx="313.9" cy="322.8" rx="3.1" ry="2.3" fill="#875b3a"/><ellipse cx="821.2" cy="524.5" rx="5.2" ry="3.9" fill="#6e4a30"/><ellipse cx="213.1" cy="305.9" rx="6.6" ry="4.9" fill="#875b3a"/><ellipse cx="217" cy="511" rx="6.3" ry="4.6" fill="#6e4a30"/><ellipse cx="1090.7" cy="223.8" rx="2.3" ry="1.7" fill="#a37550"/><ellipse cx="342.2" cy="349.5" rx="6.5" ry="4.8" fill="#875b3a"/><ellipse cx="43.5" cy="430.4" rx="4.8" ry="3.6" fill="#6e4a30"/><ellipse cx="937.2" cy="541.9" rx="4.1" ry="3.1" fill="#6e4a30"/><ellipse cx="248.9" cy="371" rx="6.2" ry="4.6" fill="#875b3a"/><ellipse cx="987.5" cy="545.9" rx="5.6" ry="4.2" fill="#6e4a30"/><ellipse cx="842.5" cy="331.3" rx="6.8" ry="5.1" fill="#875b3a"/><ellipse cx="491.9" cy="230.6" rx="1.6" ry="1.2" fill="#a37550"/><ellipse cx="11" cy="312.5" rx="6.8" ry="5.1" fill="#875b3a"/><ellipse cx="1017.2" cy="272.8" rx="3.4" ry="2.5" fill="#a37550"/><ellipse cx="127.4" cy="543.8" rx="3.5" ry="2.6" fill="#6e4a30"/><ellipse cx="740.3" cy="324.4" rx="5.4" ry="4" fill="#875b3a"/><ellipse cx="1265.9" cy="487.6" rx="2" ry="1.5" fill="#6e4a30"/><ellipse cx="562.9" cy="430" rx="5.4" ry="4" fill="#6e4a30"/><ellipse cx="1213.5" cy="294.6" rx="3.8" ry="2.8" fill="#875b3a"/><ellipse cx="1193.2" cy="431.7" rx="6" ry="4.4" fill="#6e4a30"/><ellipse cx="374.5" cy="421.3" rx="6.1" ry="4.5" fill="#6e4a30"/><ellipse cx="229.2" cy="243.3" rx="2.4" ry="1.7" fill="#a37550"/><ellipse cx="209.3" cy="377.6" rx="6.4" ry="4.8" fill="#875b3a"/><ellipse cx="139.8" cy="302.3" rx="6" ry="4.4" fill="#875b3a"/><ellipse cx="36.7" cy="179.4" rx="3" ry="2.2" fill="#a37550"/><ellipse cx="207.7" cy="280.5" rx="3.8" ry="2.8" fill="#a37550"/><ellipse cx="1050.2" cy="361" rx="7.2" ry="5.3" fill="#875b3a"/><ellipse cx="705.8" cy="360.7" rx="7.3" ry="5.4" fill="#875b3a"/><ellipse cx="1045.7" cy="289.5" rx="7.2" ry="5.3" fill="#875b3a"/><ellipse cx="13.2" cy="386" rx="1.5" ry="1.1" fill="#875b3a"/><ellipse cx="727.6" cy="444.5" rx="4.3" ry="3.2" fill="#6e4a30"/><ellipse cx="1053" cy="203.3" rx="4.1" ry="3" fill="#a37550"/><ellipse cx="964.5" cy="448.7" rx="6.2" ry="4.6" fill="#6e4a30"/><ellipse cx="947.5" cy="530.6" rx="4.6" ry="3.4" fill="#6e4a30"/><ellipse cx="470.1" cy="227.2" rx="2.7" ry="2" fill="#a37550"/><ellipse cx="396.7" cy="250" rx="3.6" ry="2.6" fill="#a37550"/><ellipse cx="1247.5" cy="311" rx="1.9" ry="1.4" fill="#875b3a"/><ellipse cx="334.8" cy="509.8" rx="4.5" ry="3.3" fill="#6e4a30"/><ellipse cx="908.7" cy="399.3" rx="3.5" ry="2.6" fill="#875b3a"/><ellipse cx="395.9" cy="304.6" rx="1.5" ry="1.1" fill="#875b3a"/><ellipse cx="711" cy="484.7" rx="2.6" ry="1.9" fill="#6e4a30"/><ellipse cx="216.6" cy="446.7" rx="5.3" ry="3.9" fill="#6e4a30"/><ellipse cx="1127.1" cy="267" rx="4.3" ry="3.1" fill="#a37550"/><ellipse cx="788.5" cy="252.4" rx="3.8" ry="2.8" fill="#a37550"/><ellipse cx="148.1" cy="384.8" rx="1.7" ry="1.3" fill="#875b3a"/><ellipse cx="35.9" cy="536.4" rx="3.2" ry="2.4" fill="#6e4a30"/><ellipse cx="419.4" cy="424.2" rx="5.4" ry="4" fill="#6e4a30"/><ellipse cx="271.2" cy="271.2" rx="2.8" ry="2.1" fill="#a37550"/><ellipse cx="1140.6" cy="273.7" rx="1.8" ry="1.3" fill="#a37550"/><ellipse cx="475.5" cy="379.7" rx="4.8" ry="3.5" fill="#875b3a"/><ellipse cx="577.2" cy="344.8" rx="6.6" ry="4.9" fill="#875b3a"/><ellipse cx="111.2" cy="403.4" rx="5.8" ry="4.3" fill="#875b3a"/><ellipse cx="1271.7" cy="202.3" rx="1.9" ry="1.4" fill="#a37550"/><ellipse cx="802.8" cy="545" rx="1.4" ry="1" fill="#6e4a30"/><ellipse cx="112.7" cy="426.1" rx="2.2" ry="1.6" fill="#6e4a30"/><ellipse cx="932.5" cy="392.2" rx="2.7" ry="2" fill="#875b3a"/><ellipse cx="779.3" cy="198.3" rx="1.7" ry="1.2" fill="#a37550"/><ellipse cx="1177.7" cy="355.5" rx="4.8" ry="3.5" fill="#875b3a"/><ellipse cx="1078.2" cy="209.6" rx="3.8" ry="2.8" fill="#a37550"/><ellipse cx="843" cy="359.4" rx="6.6" ry="4.9" fill="#875b3a"/><ellipse cx="965.9" cy="491.6" rx="3" ry="2.2" fill="#6e4a30"/><ellipse cx="888" cy="381.7" rx="5.8" ry="4.3" fill="#875b3a"/><ellipse cx="108.2" cy="322" rx="3.5" ry="2.6" fill="#875b3a"/><ellipse cx="1275.5" cy="495.7" rx="3.5" ry="2.6" fill="#6e4a30"/><ellipse cx="436.5" cy="445.6" rx="5.2" ry="3.9" fill="#6e4a30"/><ellipse cx="675.7" cy="182.1" rx="3.7" ry="2.8" fill="#a37550"/><ellipse cx="316.8" cy="327.6" rx="1.7" ry="1.3" fill="#875b3a"/><ellipse cx="113.8" cy="533.4" rx="2.8" ry="2.1" fill="#6e4a30"/><ellipse cx="394.6" cy="397" rx="6.2" ry="4.6" fill="#875b3a"/><ellipse cx="101.1" cy="483.5" rx="3.2" ry="2.4" fill="#6e4a30"/><ellipse cx="317.1" cy="403" rx="1.4" ry="1.1" fill="#875b3a"/><ellipse cx="346" cy="203.4" rx="1.7" ry="1.2" fill="#a37550"/><ellipse cx="851.2" cy="465.5" rx="5.5" ry="4.1" fill="#6e4a30"/><ellipse cx="1087.8" cy="544.2" rx="2" ry="1.5" fill="#6e4a30"/><ellipse cx="897.4" cy="460.1" rx="7.2" ry="5.3" fill="#6e4a30"/><ellipse cx="297.4" cy="402.2" rx="4.3" ry="3.2" fill="#875b3a"/><ellipse cx="1262.1" cy="260" rx="2.5" ry="1.8" fill="#a37550"/><ellipse cx="579.3" cy="512.5" rx="6.6" ry="4.9" fill="#6e4a30"/><ellipse cx="68.9" cy="481" rx="6.1" ry="4.5" fill="#6e4a30"/><ellipse cx="713.6" cy="339.2" rx="3.3" ry="2.4" fill="#875b3a"/><ellipse cx="420.3" cy="285.2" rx="7" ry="5.2" fill="#875b3a"/><ellipse cx="1263.6" cy="368.7" rx="3.4" ry="2.5" fill="#875b3a"/><ellipse cx="788.5" cy="300.2" rx="4.5" ry="3.3" fill="#875b3a"/><ellipse cx="1048.5" cy="246.9" rx="4" ry="3" fill="#a37550"/><ellipse cx="270.1" cy="487.9" rx="3.6" ry="2.7" fill="#6e4a30"/><ellipse cx="671.7" cy="335.5" rx="2" ry="1.5" fill="#875b3a"/><ellipse cx="1256.6" cy="317.9" rx="2.2" ry="1.6" fill="#875b3a"/><ellipse cx="788" cy="477.4" rx="3" ry="2.2" fill="#6e4a30"/><ellipse cx="127.2" cy="406.3" rx="2.4" ry="1.8" fill="#875b3a"/><ellipse cx="1045.5" cy="500.1" rx="1.9" ry="1.4" fill="#6e4a30"/><ellipse cx="467.5" cy="442.3" rx="2.6" ry="1.9" fill="#6e4a30"/><ellipse cx="319" cy="474.6" rx="3" ry="2.2" fill="#6e4a30"/><ellipse cx="1112.7" cy="373.8" rx="3.3" ry="2.4" fill="#875b3a"/><ellipse cx="519.8" cy="452.1" rx="4.9" ry="3.6" fill="#6e4a30"/><ellipse cx="756.4" cy="169.7" rx="3.5" ry="2.6" fill="#a37550"/><ellipse cx="1012.5" cy="255.8" rx="1.8" ry="1.3" fill="#a37550"/><ellipse cx="485.5" cy="305.9" rx="5.6" ry="4.1" fill="#875b3a"/><ellipse cx="606.8" cy="362.4" rx="1.4" ry="1" fill="#875b3a"/><ellipse cx="1272.4" cy="498" rx="3" ry="2.2" fill="#6e4a30"/><ellipse cx="1139.7" cy="423.4" rx="3.8" ry="2.8" fill="#6e4a30"/><ellipse cx="1072.8" cy="363" rx="4.5" ry="3.3" fill="#875b3a"/><ellipse cx="245" cy="503.8" rx="1.6" ry="1.2" fill="#6e4a30"/><ellipse cx="677.1" cy="521.2" rx="4.3" ry="3.1" fill="#6e4a30"/><ellipse cx="229.5" cy="404" rx="7.4" ry="5.4" fill="#875b3a"/><ellipse cx="1146" cy="369.9" rx="2.2" ry="1.6" fill="#875b3a"/><ellipse cx="588.7" cy="250.5" rx="2.2" ry="1.7" fill="#a37550"/><ellipse cx="714.1" cy="280.2" rx="3.7" ry="2.7" fill="#a37550"/><ellipse cx="785.5" cy="456" rx="3" ry="2.2" fill="#6e4a30"/><ellipse cx="152.8" cy="236.9" rx="2.8" ry="2.1" fill="#a37550"/><ellipse cx="172.4" cy="494.1" rx="2.2" ry="1.6" fill="#6e4a30"/><ellipse cx="893.2" cy="437" rx="3.2" ry="2.4" fill="#6e4a30"/><ellipse cx="747" cy="370.7" rx="7" ry="5.2" fill="#875b3a"/><ellipse cx="131.5" cy="342.5" rx="4.8" ry="3.6" fill="#875b3a"/><ellipse cx="332.2" cy="234.6" rx="3.7" ry="2.7" fill="#a37550"/><ellipse cx="1265.6" cy="392.1" rx="5.6" ry="4.1" fill="#875b3a"/><ellipse cx="373.6" cy="439.5" rx="2.6" ry="1.9" fill="#6e4a30"/><ellipse cx="1152.9" cy="545.3" rx="4.7" ry="3.5" fill="#6e4a30"/><ellipse cx="1196.6" cy="437.2" rx="4.1" ry="3" fill="#6e4a30"/></g></g>
-  <g class="coupe__surface"><path d="M96 152c-5.4 33.5 -18 55.9 -25.1 111.8M96 152c-3.6 25.4 -11.9 42.4 -16.7 84.8M96 152c0.3 34.7 1 57.9 1.3 115.7M96 152c1.8 27.2 6.2 45.3 8.6 90.6M96 152c4.7 30.6 15.6 50.9 21.8 101.8" fill="none" stroke="#d9b58c" stroke-width="1.3" stroke-linecap="round" opacity=".85"/><path d="M236 152c-5.6 31.3 -18.7 52.2 -26.2 104.5M236 152c-2.1 35.7 -6.9 59.5 -9.7 119M236 152c0 32.3 0.1 53.8 0.1 107.6M236 152c2.2 39.3 7.3 65.5 10.2 131M236 152c5 28.1 16.5 46.9 23.1 93.8" fill="none" stroke="#d9b58c" stroke-width="1.3" stroke-linecap="round" opacity=".85"/><path d="M376 152c-5.4 26.5 -18 44.2 -25.3 88.4M376 152c-3 33 -10.1 55 -14.1 110M376 152c-0.4 23.4 -1.2 39 -1.7 78M376 152c3.2 27.3 10.7 45.5 15 90.9M376 152c5.9 29.6 19.8 49.3 27.7 98.5" fill="none" stroke="#d9b58c" stroke-width="1.3" stroke-linecap="round" opacity=".85"/><path d="M904 152c-5.6 35.3 -18.7 58.9 -26.2 117.8M904 152c-2.4 36.7 -8.1 61.1 -11.4 122.2M904 152c-0.6 32.7 -2.1 54.5 -3 109M904 152c3.2 26.8 10.7 44.7 15 89.4M904 152c6 34.5 20.1 57.6 28.1 115.1" fill="none" stroke="#d9b58c" stroke-width="1.3" stroke-linecap="round" opacity=".85"/><path d="M1044 152c-6.2 34.5 -20.6 57.4 -28.8 114.9M1044 152c-2.5 27.7 -8.4 46.2 -11.8 92.4M1044 152c-0.2 23.3 -0.8 38.9 -1.1 77.7M1044 152c1.9 26 6.3 43.3 8.9 86.6M1044 152c5.1 33.8 17.1 56.3 23.9 112.6" fill="none" stroke="#d9b58c" stroke-width="1.3" stroke-linecap="round" opacity=".85"/><path d="M1184 152c-4.6 22.3 -15.2 37.2 -21.3 74.4M1184 152c-3.3 33.1 -11.1 55.1 -15.6 110.2M1184 152c0.9 22.6 3 37.7 4.1 75.3M1184 152c3.1 28 10.5 46.6 14.6 93.2M1184 152c4.8 25 16.1 41.7 22.5 83.4" fill="none" stroke="#d9b58c" stroke-width="1.3" stroke-linecap="round" opacity=".85"/><path d="M0 150H1280" stroke="#24401c" stroke-width="2" class="coupe__ground-line" pathLength="1"/><path d="M2 150q1.3 -7.5 2.5 -14.9M9.8 150q-1.3 -6.5 -2.6 -13M18 150q0.7 -5.6 1.3 -11.2M26.3 150q-0.1 -6.7 -0.2 -13.4M34.6 150q-1.4 -3.1 -2.8 -6.2M41.9 150q0.2 -3.9 0.3 -7.9M47.3 150q0.2 -5.9 0.4 -11.8M56.2 150q-0.9 -2.6 -1.7 -5.2M61.9 150q0.2 -2.8 0.5 -5.7M67 150q-0.9 -2.7 -1.8 -5.4M74.9 150q0.5 -6.3 1 -12.6M80.9 150q0 -6.3 0 -12.6M86.4 150q-0.6 -2.9 -1.3 -5.7M92.4 150q0.8 -3.7 1.6 -7.3M102.9 150q-0.6 -6.4 -1.3 -12.9M111.5 150q0.8 -5 1.5 -9.9M122.1 150q0.2 -3.4 0.3 -6.7M130.4 150q1.3 -4.9 2.6 -9.8M140.5 150q0.3 -6.6 0.6 -13.2M146.2 150q-0.6 -2.5 -1.2 -5M155.7 150q-1.5 -6.7 -3 -13.3M164.1 150q0.8 -6.1 1.6 -12.1M171.4 150q0 -4.8 0 -9.5M177.7 150q-1 -3 -2.1 -5.9M186.7 150q-1.2 -7.3 -2.4 -14.6M196.8 150q-1.1 -4.1 -2.1 -8.2M206.4 150q1 -6.5 2 -12.9M217.1 150q0.1 -4.1 0.2 -8.2M225.3 150q-1.2 -7.3 -2.5 -14.5M231.8 150q-0.2 -4.8 -0.4 -9.6M237.8 150q1 -5.5 2 -11M248.5 150q-1.2 -6.7 -2.3 -13.4M257.6 150q0.6 -6.6 1.2 -13.1M264.3 150q-0.5 -6.5 -0.9 -12.9M274.6 150q-0.1 -2.7 -0.2 -5.4M283.7 150q-0.2 -6 -0.4 -11.9M293.6 150q1.4 -6.3 2.7 -12.5M298.7 150q1 -6.5 2 -13.1M307.7 150q1.1 -6.7 2.1 -13.4M316.4 150q-0.8 -4.3 -1.5 -8.7M322.1 150q-0.5 -4 -1.1 -8.1M329.2 150q-0.5 -4 -1.1 -8M334.4 150q-0.7 -7 -1.4 -13.9M339.5 150q-1 -7.5 -2 -14.9M349.6 150q0.3 -4.8 0.6 -9.6M357 150q0.3 -7.1 0.6 -14.2M365.3 150q-0.3 -3 -0.5 -6M373.7 150q-1 -4.9 -2 -9.8M381.9 150q-1.1 -4.5 -2.1 -9M391.4 150q-0.8 -3.9 -1.6 -7.7M403.1 150q-1 -7.1 -1.9 -14.2M411.2 150q0.8 -6 1.6 -11.9M421.1 150q0 -4.1 0.1 -8.1M431.1 150q-0.3 -3 -0.5 -5.9M440.1 150q1 -5.4 2 -10.8M449.4 150q-1 -6.3 -2 -12.6M457.4 150q1 -5.4 1.9 -10.8M464.2 150q-0.8 -6.2 -1.5 -12.4M473.7 150q0.2 -2.6 0.4 -5.1M480.3 150q0.4 -3.3 0.8 -6.6M486.9 150q0.4 -3.2 0.8 -6.3M492.4 150q-0.1 -3.8 -0.1 -7.7M499.2 150q-1.4 -3.9 -2.9 -7.9M509 150q0.4 -4.7 0.8 -9.4M516.1 150q0.6 -7 1.1 -14.1M525.6 150q-0.5 -4.8 -1 -9.6M531.5 150q-1.3 -3.2 -2.6 -6.5M539.1 150q-0.2 -3.7 -0.4 -7.3M547.1 150q0.6 -3.1 1.3 -6.3M553.3 150q1.2 -7.1 2.3 -14.3M558.6 150q-1.2 -6.1 -2.5 -12.3M567.7 150q-0.6 -4.4 -1.3 -8.8M574.2 150q-0.1 -5 -0.3 -10M581.7 150q-0.8 -5 -1.7 -10M592.3 150q-0.2 -7 -0.4 -14M599.6 150q1.3 -3.7 2.5 -7.4M606.1 150q1.2 -6.1 2.3 -12.2M673.4 150q-1.2 -4 -2.4 -8M679.4 150q-0.6 -6.5 -1.3 -13M687.6 150q1.5 -2.6 2.9 -5.1M693.2 150q0.1 -3.5 0.3 -7.1M701.4 150q-1.1 -4.4 -2.3 -8.8M706.6 150q1.3 -4.7 2.5 -9.4M718.2 150q-0.3 -7.2 -0.6 -14.3M724.1 150q-1 -2.9 -2 -5.7M729.1 150q-0.2 -2.9 -0.4 -5.8M740.3 150q0.2 -2.5 0.4 -5M751.9 150q0.9 -4.7 1.8 -9.3M757 150q-1.1 -6.3 -2.1 -12.6M765.8 150q0.9 -2.7 1.8 -5.3M777 150q-0.4 -5 -0.8 -10M788.3 150q-0.4 -3.2 -0.8 -6.5M794.2 150q-0.7 -4.8 -1.4 -9.7M806.2 150q-0.3 -2.7 -0.7 -5.3M816 150q-0.8 -6.8 -1.5 -13.7M827.7 150q-1 -5.2 -2.1 -10.4M836.4 150q-0.3 -6 -0.6 -12M842.2 150q-0.8 -3.3 -1.7 -6.5M851.5 150q0 -6 0 -12M858.3 150q1.1 -5.1 2.3 -10.2M867.1 150q0.9 -2.9 1.8 -5.7M877.5 150q-0.3 -3 -0.7 -6.1M888.7 150q-0.8 -6.7 -1.7 -13.3M894.8 150q0.9 -4.2 1.7 -8.3M901.5 150q-0.3 -5.5 -0.6 -10.9M908.7 150q0 -7.5 0 -15M918.9 150q1.3 -7.4 2.7 -14.8M924.3 150q0.3 -6.3 0.5 -12.6M935.6 150q1 -5.3 2 -10.7M941.7 150q0 -6.4 0.1 -12.7M950.2 150q-0.9 -7.4 -1.9 -14.8M961.8 150q0.3 -2.7 0.6 -5.5M973.7 150q0.3 -7.4 0.6 -14.7M981 150q1 -6.3 2 -12.5M992 150q-0.8 -4.3 -1.5 -8.5M1000.5 150q1.5 -6.9 3 -13.9M1009.6 150q-0.1 -5.5 -0.3 -11.1M1020.1 150q0.7 -7.4 1.4 -14.9M1030.9 150q-0.4 -6.5 -0.7 -12.9M1041.1 150q0.3 -5.8 0.5 -11.6M1049.5 150q0.9 -5 1.8 -10.1M1060.6 150q-1.5 -5.1 -2.9 -10.2M1066.8 150q-1.5 -5.6 -3 -11.1M1074.2 150q-1.4 -2.5 -2.8 -5M1085.4 150q0.7 -4.3 1.3 -8.6M1091.1 150q0.2 -2.8 0.4 -5.5M1096.9 150q0.7 -7.4 1.4 -14.8M1103.2 150q1 -3.7 2 -7.3M1110.5 150q-0.7 -5.1 -1.3 -10.3M1120.3 150q0.8 -7.4 1.7 -14.8M1126 150q-0.1 -2.9 -0.2 -5.7M1136 150q-0.6 -5.9 -1.2 -11.9M1141.4 150q-0.2 -5.5 -0.3 -11.1M1152.1 150q0.7 -6.7 1.4 -13.4M1163.2 150q-0.4 -4.7 -0.7 -9.3M1174.3 150q0.5 -5.4 0.9 -10.7M1179.5 150q-1 -4.2 -2.1 -8.5M1190.6 150q0.7 -7.1 1.3 -14.2M1198.5 150q-0.1 -4.4 -0.2 -8.9M1207.1 150q0 -7.3 0.1 -14.7M1216.1 150q0.6 -4.3 1.3 -8.6M1221.2 150q-1 -6.7 -2 -13.3M1227.4 150q0.7 -5 1.4 -9.9M1235 150q1.3 -3.4 2.7 -6.8M1244.2 150q-1.3 -5.2 -2.6 -10.5M1251.4 150q-1.3 -5.3 -2.5 -10.6M1258.8 150q1.5 -3.3 3 -6.6M1269 150q-0.1 -2.8 -0.2 -5.5" fill="none" stroke="#4b7a3a" stroke-width="1.6" stroke-linecap="round"/><path d="M96 150v-26M96 138c-10-2-16-9-17-17 9 0 15 6 17 13M96 132c9-3 14-10 14-18-8 1-13 7-14 14" fill="none" stroke="#3d6a2f" stroke-width="2.2" stroke-linecap="round"/><path d="M236 150v-26M236 138c-10-2-16-9-17-17 9 0 15 6 17 13M236 132c9-3 14-10 14-18-8 1-13 7-14 14" fill="none" stroke="#3d6a2f" stroke-width="2.2" stroke-linecap="round"/><path d="M376 150v-26M376 138c-10-2-16-9-17-17 9 0 15 6 17 13M376 132c9-3 14-10 14-18-8 1-13 7-14 14" fill="none" stroke="#3d6a2f" stroke-width="2.2" stroke-linecap="round"/><path d="M904 150v-26M904 138c-10-2-16-9-17-17 9 0 15 6 17 13M904 132c9-3 14-10 14-18-8 1-13 7-14 14" fill="none" stroke="#3d6a2f" stroke-width="2.2" stroke-linecap="round"/><path d="M1044 150v-26M1044 138c-10-2-16-9-17-17 9 0 15 6 17 13M1044 132c9-3 14-10 14-18-8 1-13 7-14 14" fill="none" stroke="#3d6a2f" stroke-width="2.2" stroke-linecap="round"/><path d="M1184 150v-26M1184 138c-10-2-16-9-17-17 9 0 15 6 17 13M1184 132c9-3 14-10 14-18-8 1-13 7-14 14" fill="none" stroke="#3d6a2f" stroke-width="2.2" stroke-linecap="round"/></g>
-  <g class="coupe__ruler"><path d="M552 150V552" stroke="#fff" stroke-width="1.4"/><path d="M552 150h-14" stroke="#fff" stroke-width="1.4"/><path d="M552 202.5h-9" stroke="#fff" stroke-width="1.4"/><text x="530" y="207" text-anchor="end" fill="#fff" font-size="13" font-weight="600">10 cm</text><path d="M552 255h-14" stroke="#fff" stroke-width="1.4"/><text x="530" y="259.5" text-anchor="end" fill="#fff" font-size="13" font-weight="600">20 cm</text><path d="M552 307.4h-9" stroke="#fff" stroke-width="1.4"/><text x="530" y="311.9" text-anchor="end" fill="#fff" font-size="13" font-weight="600">30 cm</text><path d="M552 359.9h-14" stroke="#fff" stroke-width="1.4"/><text x="530" y="364.4" text-anchor="end" fill="#fff" font-size="13" font-weight="600">40 cm</text><path d="M552 412.4h-9" stroke="#fff" stroke-width="1.4"/><text x="530" y="416.9" text-anchor="end" fill="#fff" font-size="13" font-weight="600">50 cm</text><path d="M552 464.9h-14" stroke="#fff" stroke-width="1.4"/><text x="530" y="469.4" text-anchor="end" fill="#fff" font-size="13" font-weight="600">60 cm</text><path d="M552 517.4h-9" stroke="#fff" stroke-width="1.4"/><path d="M556 202.5H626" stroke="#f4c21b" stroke-width="1.6" stroke-dasharray="4 5"/><path d="M556 307.4H626" stroke="#f4c21b" stroke-width="1.6" stroke-dasharray="4 5"/><path d="M556 464.9H626" stroke="#f4c21b" stroke-width="1.6" stroke-dasharray="4 5"/></g>
-  <g class="coupe__names"><text x="1256" y="213.6" text-anchor="end" fill="#fff" font-size="17" font-weight="600">Couche de surface</text><text x="1256" y="233.6" text-anchor="end" fill="#fff" fill-opacity=".78" font-size="14">0 à 25 cm</text><text x="1256" y="344.8" text-anchor="end" fill="#fff" font-size="17" font-weight="600">Sous-sol</text><text x="1256" y="364.8" text-anchor="end" fill="#fff" fill-opacity=".78" font-size="14">25 à 50 cm</text><text x="1256" y="464.2" text-anchor="end" fill="#fff" font-size="17" font-weight="600">Fond</text><text x="1256" y="484.2" text-anchor="end" fill="#fff" fill-opacity=".78" font-size="14">50 cm et plus</text></g>
-  <g class="coupe__probe" style="--r1:#f4c21b"><use href="#sonde" x="590.8" y="0.8" width="98.4" height="524.8" /></g>
-</svg>
-      </div>
-    </div></div>
+    </div>
+    <aside class="heros__carte" aria-label="Exemple d’écran GP Troupeau" data-apparait>
+      <div class="heros__carte-tete"><span>GP Troupeau · Lot Nord</span><span class="etiquette-exemple">Exemple</span></div>
+      <p class="heros__carte-chiffre">47<span> / 48</span></p>
+      <p class="heros__carte-texte">animaux détectés au comptage de 14&nbsp;h&nbsp;12</p>
+    </aside>
   </section>
 
-  <section class="story" id="probleme" data-story="probleme" aria-labelledby="probleme-h">
-    <div class="wrap">
-      <div class="story__head">
-        <p class="t-label story__eyebrow">Le problème</p>
+  <!-- 3 · Les deux problèmes concrets -->
+  <section class="section" id="probleme" aria-labelledby="probleme-h">
+    <div class="conteneur">
+      <div class="entete-section" data-revele>
+        <p class="surtitre">Le constat</p>
         <h2 id="probleme-h">Ce qu’on voit trop tard.</h2>
+        <p class="entete-section__intro">Deux situations que connaît chaque exploitation, et qui coûtent du temps, de l’eau et des bêtes.</p>
       </div>
-      <div class="story__chapters">
-        <article class="chapter" data-chapter="troupeau">
-          <div class="chapter__text">
-            <p class="chapter__step">Au pré</p>
-            <h3>Une bête manque. On le voit le soir.</h3>
+      <div class="problemes">
+        <article class="probleme" data-revele>
+          <div class="probleme__photo"><picture class="">
+      <source type="image/avif" srcset="assets/img/charolaises-640.avif 640w, assets/img/charolaises-960.avif 960w, assets/img/charolaises-1440.avif 1440w, assets/img/charolaises-2000.avif 2000w" sizes="(min-width: 900px) 46vw, 100vw">
+      <source type="image/webp" srcset="assets/img/charolaises-640.webp 640w, assets/img/charolaises-960.webp 960w, assets/img/charolaises-1440.webp 1440w, assets/img/charolaises-2000.webp 2000w" sizes="(min-width: 900px) 46vw, 100vw">
+      <img src="assets/img/charolaises-1440.jpg" srcset="assets/img/charolaises-640.jpg 640w, assets/img/charolaises-960.jpg 960w, assets/img/charolaises-1440.jpg 1440w, assets/img/charolaises-2000.jpg 2000w" sizes="(min-width: 900px) 46vw, 100vw" width="1440" height="960" alt="Des vaches charolaises curieuses regardent l'objectif dans un pré." style="object-position:45% 45%" loading="lazy" decoding="async">
+    </picture>
+            <p class="puce-photo"><span>Comptage du soir · 47 / 48</span><span class="etiquette-exemple">Exemple</span></p>
+          </div>
+          <div class="probleme__texte">
+            <p class="probleme__lieu">Au pré</p>
+            <h3>Une bête manque. On le voit trop tard.</h3>
             <p>On compte de tête en rentrant le lot. S’il en manque une, on repart la chercher à la lampe, sans savoir depuis quand elle n’est plus là.</p>
           </div>
-          <div class="chapter__scene" data-scene="tags">
-            <div class="counter" aria-hidden="true">
-              <div class="counter__value"><span class="odo" data-odo="47">47</span><span class="counter__total">/ 48</span></div>
-              <p class="counter__label"><span class="lbl-a">bêtes au pré ce matin</span><span class="lbl-b">bêtes rentrées ce soir</span></p>
-            </div>
-            <svg viewBox="0 0 640 520" preserveAspectRatio="xMinYMin meet" role="img" aria-label="Quarante-huit boucles d'oreille au pré ce matin ; le soir, la boucle FR 0427 manque.">
-  <g class="tags"><g class="tag" transform="translate(28 168)">
-      <use href="#boucle" width="44" height="52" class="tag__shape"/>
-      <circle cx="22" cy="9" r="3.6" fill="#fff"/><text x="22" y="36" text-anchor="middle" font-size="10.5" font-weight="600" fill="#24401c" class="tag__n">0425</text></g><g class="tag" transform="translate(106 168)">
-      <use href="#boucle" width="44" height="52" class="tag__shape"/>
-      <circle cx="22" cy="9" r="3.6" fill="#fff"/><text x="22" y="36" text-anchor="middle" font-size="10.5" font-weight="600" fill="#24401c" class="tag__n">0426</text></g><g class="tag tag--miss" transform="translate(184 168)">
-      <use href="#boucle" width="44" height="52" class="tag__shape"/><use href="#boucle" width="44" height="52" class="tag__ghost"/>
-      <circle cx="22" cy="9" r="3.6" fill="#fff"/><text x="22" y="36" text-anchor="middle" font-size="10.5" font-weight="600" fill="#24401c" class="tag__n">0427</text></g><g class="tag" transform="translate(262 168)">
-      <use href="#boucle" width="44" height="52" class="tag__shape"/>
-      <circle cx="22" cy="9" r="3.6" fill="#fff"/><text x="22" y="36" text-anchor="middle" font-size="10.5" font-weight="600" fill="#24401c" class="tag__n">0428</text></g><g class="tag" transform="translate(340 168)">
-      <use href="#boucle" width="44" height="52" class="tag__shape"/>
-      <circle cx="22" cy="9" r="3.6" fill="#fff"/><text x="22" y="36" text-anchor="middle" font-size="10.5" font-weight="600" fill="#24401c" class="tag__n">0429</text></g><g class="tag" transform="translate(418 168)">
-      <use href="#boucle" width="44" height="52" class="tag__shape"/>
-      <circle cx="22" cy="9" r="3.6" fill="#fff"/><text x="22" y="36" text-anchor="middle" font-size="10.5" font-weight="600" fill="#24401c" class="tag__n">0430</text></g><g class="tag" transform="translate(496 168)">
-      <use href="#boucle" width="44" height="52" class="tag__shape"/>
-      <circle cx="22" cy="9" r="3.6" fill="#fff"/><text x="22" y="36" text-anchor="middle" font-size="10.5" font-weight="600" fill="#24401c" class="tag__n">0431</text></g><g class="tag" transform="translate(574 168)">
-      <use href="#boucle" width="44" height="52" class="tag__shape"/>
-      <circle cx="22" cy="9" r="3.6" fill="#fff"/><text x="22" y="36" text-anchor="middle" font-size="10.5" font-weight="600" fill="#24401c" class="tag__n">0432</text></g><g class="tag" transform="translate(28 226)">
-      <use href="#boucle" width="44" height="52" class="tag__shape"/>
-      <circle cx="22" cy="9" r="3.6" fill="#fff"/><text x="22" y="36" text-anchor="middle" font-size="10.5" font-weight="600" fill="#24401c" class="tag__n">0433</text></g><g class="tag" transform="translate(106 226)">
-      <use href="#boucle" width="44" height="52" class="tag__shape"/>
-      <circle cx="22" cy="9" r="3.6" fill="#fff"/><text x="22" y="36" text-anchor="middle" font-size="10.5" font-weight="600" fill="#24401c" class="tag__n">0434</text></g><g class="tag" transform="translate(184 226)">
-      <use href="#boucle" width="44" height="52" class="tag__shape"/>
-      <circle cx="22" cy="9" r="3.6" fill="#fff"/><text x="22" y="36" text-anchor="middle" font-size="10.5" font-weight="600" fill="#24401c" class="tag__n">0435</text></g><g class="tag" transform="translate(262 226)">
-      <use href="#boucle" width="44" height="52" class="tag__shape"/>
-      <circle cx="22" cy="9" r="3.6" fill="#fff"/><text x="22" y="36" text-anchor="middle" font-size="10.5" font-weight="600" fill="#24401c" class="tag__n">0436</text></g><g class="tag" transform="translate(340 226)">
-      <use href="#boucle" width="44" height="52" class="tag__shape"/>
-      <circle cx="22" cy="9" r="3.6" fill="#fff"/><text x="22" y="36" text-anchor="middle" font-size="10.5" font-weight="600" fill="#24401c" class="tag__n">0437</text></g><g class="tag" transform="translate(418 226)">
-      <use href="#boucle" width="44" height="52" class="tag__shape"/>
-      <circle cx="22" cy="9" r="3.6" fill="#fff"/><text x="22" y="36" text-anchor="middle" font-size="10.5" font-weight="600" fill="#24401c" class="tag__n">0438</text></g><g class="tag" transform="translate(496 226)">
-      <use href="#boucle" width="44" height="52" class="tag__shape"/>
-      <circle cx="22" cy="9" r="3.6" fill="#fff"/><text x="22" y="36" text-anchor="middle" font-size="10.5" font-weight="600" fill="#24401c" class="tag__n">0439</text></g><g class="tag" transform="translate(574 226)">
-      <use href="#boucle" width="44" height="52" class="tag__shape"/>
-      <circle cx="22" cy="9" r="3.6" fill="#fff"/><text x="22" y="36" text-anchor="middle" font-size="10.5" font-weight="600" fill="#24401c" class="tag__n">0440</text></g><g class="tag" transform="translate(28 284)">
-      <use href="#boucle" width="44" height="52" class="tag__shape"/>
-      <circle cx="22" cy="9" r="3.6" fill="#fff"/><text x="22" y="36" text-anchor="middle" font-size="10.5" font-weight="600" fill="#24401c" class="tag__n">0441</text></g><g class="tag" transform="translate(106 284)">
-      <use href="#boucle" width="44" height="52" class="tag__shape"/>
-      <circle cx="22" cy="9" r="3.6" fill="#fff"/><text x="22" y="36" text-anchor="middle" font-size="10.5" font-weight="600" fill="#24401c" class="tag__n">0442</text></g><g class="tag" transform="translate(184 284)">
-      <use href="#boucle" width="44" height="52" class="tag__shape"/>
-      <circle cx="22" cy="9" r="3.6" fill="#fff"/><text x="22" y="36" text-anchor="middle" font-size="10.5" font-weight="600" fill="#24401c" class="tag__n">0443</text></g><g class="tag" transform="translate(262 284)">
-      <use href="#boucle" width="44" height="52" class="tag__shape"/>
-      <circle cx="22" cy="9" r="3.6" fill="#fff"/><text x="22" y="36" text-anchor="middle" font-size="10.5" font-weight="600" fill="#24401c" class="tag__n">0444</text></g><g class="tag" transform="translate(340 284)">
-      <use href="#boucle" width="44" height="52" class="tag__shape"/>
-      <circle cx="22" cy="9" r="3.6" fill="#fff"/><text x="22" y="36" text-anchor="middle" font-size="10.5" font-weight="600" fill="#24401c" class="tag__n">0445</text></g><g class="tag" transform="translate(418 284)">
-      <use href="#boucle" width="44" height="52" class="tag__shape"/>
-      <circle cx="22" cy="9" r="3.6" fill="#fff"/><text x="22" y="36" text-anchor="middle" font-size="10.5" font-weight="600" fill="#24401c" class="tag__n">0446</text></g><g class="tag" transform="translate(496 284)">
-      <use href="#boucle" width="44" height="52" class="tag__shape"/>
-      <circle cx="22" cy="9" r="3.6" fill="#fff"/><text x="22" y="36" text-anchor="middle" font-size="10.5" font-weight="600" fill="#24401c" class="tag__n">0447</text></g><g class="tag" transform="translate(574 284)">
-      <use href="#boucle" width="44" height="52" class="tag__shape"/>
-      <circle cx="22" cy="9" r="3.6" fill="#fff"/><text x="22" y="36" text-anchor="middle" font-size="10.5" font-weight="600" fill="#24401c" class="tag__n">0448</text></g><g class="tag" transform="translate(28 342)">
-      <use href="#boucle" width="44" height="52" class="tag__shape"/>
-      <circle cx="22" cy="9" r="3.6" fill="#fff"/><text x="22" y="36" text-anchor="middle" font-size="10.5" font-weight="600" fill="#24401c" class="tag__n">0449</text></g><g class="tag" transform="translate(106 342)">
-      <use href="#boucle" width="44" height="52" class="tag__shape"/>
-      <circle cx="22" cy="9" r="3.6" fill="#fff"/><text x="22" y="36" text-anchor="middle" font-size="10.5" font-weight="600" fill="#24401c" class="tag__n">0450</text></g><g class="tag" transform="translate(184 342)">
-      <use href="#boucle" width="44" height="52" class="tag__shape"/>
-      <circle cx="22" cy="9" r="3.6" fill="#fff"/><text x="22" y="36" text-anchor="middle" font-size="10.5" font-weight="600" fill="#24401c" class="tag__n">0451</text></g><g class="tag" transform="translate(262 342)">
-      <use href="#boucle" width="44" height="52" class="tag__shape"/>
-      <circle cx="22" cy="9" r="3.6" fill="#fff"/><text x="22" y="36" text-anchor="middle" font-size="10.5" font-weight="600" fill="#24401c" class="tag__n">0452</text></g><g class="tag" transform="translate(340 342)">
-      <use href="#boucle" width="44" height="52" class="tag__shape"/>
-      <circle cx="22" cy="9" r="3.6" fill="#fff"/><text x="22" y="36" text-anchor="middle" font-size="10.5" font-weight="600" fill="#24401c" class="tag__n">0453</text></g><g class="tag" transform="translate(418 342)">
-      <use href="#boucle" width="44" height="52" class="tag__shape"/>
-      <circle cx="22" cy="9" r="3.6" fill="#fff"/><text x="22" y="36" text-anchor="middle" font-size="10.5" font-weight="600" fill="#24401c" class="tag__n">0454</text></g><g class="tag" transform="translate(496 342)">
-      <use href="#boucle" width="44" height="52" class="tag__shape"/>
-      <circle cx="22" cy="9" r="3.6" fill="#fff"/><text x="22" y="36" text-anchor="middle" font-size="10.5" font-weight="600" fill="#24401c" class="tag__n">0455</text></g><g class="tag" transform="translate(574 342)">
-      <use href="#boucle" width="44" height="52" class="tag__shape"/>
-      <circle cx="22" cy="9" r="3.6" fill="#fff"/><text x="22" y="36" text-anchor="middle" font-size="10.5" font-weight="600" fill="#24401c" class="tag__n">0456</text></g><g class="tag" transform="translate(28 400)">
-      <use href="#boucle" width="44" height="52" class="tag__shape"/>
-      <circle cx="22" cy="9" r="3.6" fill="#fff"/><text x="22" y="36" text-anchor="middle" font-size="10.5" font-weight="600" fill="#24401c" class="tag__n">0457</text></g><g class="tag" transform="translate(106 400)">
-      <use href="#boucle" width="44" height="52" class="tag__shape"/>
-      <circle cx="22" cy="9" r="3.6" fill="#fff"/><text x="22" y="36" text-anchor="middle" font-size="10.5" font-weight="600" fill="#24401c" class="tag__n">0458</text></g><g class="tag" transform="translate(184 400)">
-      <use href="#boucle" width="44" height="52" class="tag__shape"/>
-      <circle cx="22" cy="9" r="3.6" fill="#fff"/><text x="22" y="36" text-anchor="middle" font-size="10.5" font-weight="600" fill="#24401c" class="tag__n">0459</text></g><g class="tag" transform="translate(262 400)">
-      <use href="#boucle" width="44" height="52" class="tag__shape"/>
-      <circle cx="22" cy="9" r="3.6" fill="#fff"/><text x="22" y="36" text-anchor="middle" font-size="10.5" font-weight="600" fill="#24401c" class="tag__n">0460</text></g><g class="tag" transform="translate(340 400)">
-      <use href="#boucle" width="44" height="52" class="tag__shape"/>
-      <circle cx="22" cy="9" r="3.6" fill="#fff"/><text x="22" y="36" text-anchor="middle" font-size="10.5" font-weight="600" fill="#24401c" class="tag__n">0461</text></g><g class="tag" transform="translate(418 400)">
-      <use href="#boucle" width="44" height="52" class="tag__shape"/>
-      <circle cx="22" cy="9" r="3.6" fill="#fff"/><text x="22" y="36" text-anchor="middle" font-size="10.5" font-weight="600" fill="#24401c" class="tag__n">0462</text></g><g class="tag" transform="translate(496 400)">
-      <use href="#boucle" width="44" height="52" class="tag__shape"/>
-      <circle cx="22" cy="9" r="3.6" fill="#fff"/><text x="22" y="36" text-anchor="middle" font-size="10.5" font-weight="600" fill="#24401c" class="tag__n">0463</text></g><g class="tag" transform="translate(574 400)">
-      <use href="#boucle" width="44" height="52" class="tag__shape"/>
-      <circle cx="22" cy="9" r="3.6" fill="#fff"/><text x="22" y="36" text-anchor="middle" font-size="10.5" font-weight="600" fill="#24401c" class="tag__n">0464</text></g><g class="tag" transform="translate(28 458)">
-      <use href="#boucle" width="44" height="52" class="tag__shape"/>
-      <circle cx="22" cy="9" r="3.6" fill="#fff"/><text x="22" y="36" text-anchor="middle" font-size="10.5" font-weight="600" fill="#24401c" class="tag__n">0465</text></g><g class="tag" transform="translate(106 458)">
-      <use href="#boucle" width="44" height="52" class="tag__shape"/>
-      <circle cx="22" cy="9" r="3.6" fill="#fff"/><text x="22" y="36" text-anchor="middle" font-size="10.5" font-weight="600" fill="#24401c" class="tag__n">0466</text></g><g class="tag" transform="translate(184 458)">
-      <use href="#boucle" width="44" height="52" class="tag__shape"/>
-      <circle cx="22" cy="9" r="3.6" fill="#fff"/><text x="22" y="36" text-anchor="middle" font-size="10.5" font-weight="600" fill="#24401c" class="tag__n">0467</text></g><g class="tag" transform="translate(262 458)">
-      <use href="#boucle" width="44" height="52" class="tag__shape"/>
-      <circle cx="22" cy="9" r="3.6" fill="#fff"/><text x="22" y="36" text-anchor="middle" font-size="10.5" font-weight="600" fill="#24401c" class="tag__n">0468</text></g><g class="tag" transform="translate(340 458)">
-      <use href="#boucle" width="44" height="52" class="tag__shape"/>
-      <circle cx="22" cy="9" r="3.6" fill="#fff"/><text x="22" y="36" text-anchor="middle" font-size="10.5" font-weight="600" fill="#24401c" class="tag__n">0469</text></g><g class="tag" transform="translate(418 458)">
-      <use href="#boucle" width="44" height="52" class="tag__shape"/>
-      <circle cx="22" cy="9" r="3.6" fill="#fff"/><text x="22" y="36" text-anchor="middle" font-size="10.5" font-weight="600" fill="#24401c" class="tag__n">0470</text></g><g class="tag" transform="translate(496 458)">
-      <use href="#boucle" width="44" height="52" class="tag__shape"/>
-      <circle cx="22" cy="9" r="3.6" fill="#fff"/><text x="22" y="36" text-anchor="middle" font-size="10.5" font-weight="600" fill="#24401c" class="tag__n">0471</text></g><g class="tag" transform="translate(574 458)">
-      <use href="#boucle" width="44" height="52" class="tag__shape"/>
-      <circle cx="22" cy="9" r="3.6" fill="#fff"/><text x="22" y="36" text-anchor="middle" font-size="10.5" font-weight="600" fill="#24401c" class="tag__n">0472</text></g></g>
-  <g transform="translate(124 124)"><g class="miss-label"><rect width="164" height="30" rx="15" fill="#24401c"/><text x="82" y="20" text-anchor="middle" fill="#fff" font-size="14" font-weight="600">FR 0427 · pas rentrée</text></g></g>
-</svg>
-          </div>
         </article>
-        <article class="chapter" data-chapter="eau">
-          <div class="chapter__text">
-            <p class="chapter__step">Dans la parcelle</p>
+        <article class="probleme" data-revele>
+          <div class="probleme__photo"><picture class="">
+      <source type="image/avif" srcset="assets/img/grandes-cultures-640.avif 640w, assets/img/grandes-cultures-960.avif 960w, assets/img/grandes-cultures-1440.avif 1440w, assets/img/grandes-cultures-2000.avif 2000w" sizes="(min-width: 900px) 46vw, 100vw">
+      <source type="image/webp" srcset="assets/img/grandes-cultures-640.webp 640w, assets/img/grandes-cultures-960.webp 960w, assets/img/grandes-cultures-1440.webp 1440w, assets/img/grandes-cultures-2000.webp 2000w" sizes="(min-width: 900px) 46vw, 100vw">
+      <img src="assets/img/grandes-cultures-1440.jpg" srcset="assets/img/grandes-cultures-640.jpg 640w, assets/img/grandes-cultures-960.jpg 960w, assets/img/grandes-cultures-1440.jpg 1440w, assets/img/grandes-cultures-2000.jpg 2000w" sizes="(min-width: 900px) 46vw, 100vw" width="1440" height="1079" alt="Rangées de cultures vertes dans un grand champ, en fin de journée." style="object-position:50% 65%" loading="lazy" decoding="async">
+    </picture>
+            <p class="puce-photo"><span>Arrosage programmé · 6&nbsp;h&nbsp;00</span><span class="etiquette-exemple">Exemple</span></p>
+          </div>
+          <div class="probleme__texte">
+            <p class="probleme__lieu">Dans la parcelle</p>
             <h3>On arrose à l’heure, pas au besoin.</h3>
             <p>Sans mesure dans le sol, l’arrosage suit le calendrier. Une partie de l’eau descend sous les racines et ne sert à rien.</p>
           </div>
-          <div class="chapter__scene" data-scene="eau">
-            <div class="counter" aria-hidden="true">
-              <div class="counter__value">6 h 00</div>
-              <p class="counter__label">arrosage programmé, qu’il ait plu ou non</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 · Deux solutions, deux univers -->
+  <section class="section section--claire" id="solutions" aria-labelledby="solutions-h">
+    <div class="conteneur">
+      <div class="entete-section" data-revele>
+        <p class="surtitre">Nos solutions</p>
+        <h2 id="solutions-h">Deux solutions, deux univers.</h2>
+        <p class="entete-section__intro">Choisissez l’une, l’autre ou les deux : chacune répond à un besoin précis de l’exploitation.</p>
+      </div>
+      <div class="solutions">
+        <article class="solution" data-revele>
+          <a class="solution__lien" href="gp-troupeau.html" aria-label="Découvrir GP Troupeau"></a>
+          <div class="solution__photo"><picture class="">
+      <source type="image/avif" srcset="assets/img/troupeau-drone-640.avif 640w, assets/img/troupeau-drone-960.avif 960w, assets/img/troupeau-drone-1440.avif 1440w, assets/img/troupeau-drone-2000.avif 2000w" sizes="(min-width: 900px) 46vw, 100vw">
+      <source type="image/webp" srcset="assets/img/troupeau-drone-640.webp 640w, assets/img/troupeau-drone-960.webp 960w, assets/img/troupeau-drone-1440.webp 1440w, assets/img/troupeau-drone-2000.webp 2000w" sizes="(min-width: 900px) 46vw, 100vw">
+      <img src="assets/img/troupeau-drone-1440.jpg" srcset="assets/img/troupeau-drone-640.jpg 640w, assets/img/troupeau-drone-960.jpg 960w, assets/img/troupeau-drone-1440.jpg 1440w, assets/img/troupeau-drone-2000.jpg 2000w" sizes="(min-width: 900px) 46vw, 100vw" width="1440" height="1079" alt="Un troupeau de vaches vu du ciel, dispersé sur une prairie." style="object-position:50% 50%" loading="lazy" decoding="async">
+    </picture>
+            <span class="solution__univers">Élevage</span>
+            <div class="solution__apercu" aria-hidden="true"><span class="solution__apercu-k">Lot Nord</span><strong>47 / 48</strong><span class="etiquette-exemple">Exemple</span></div>
+          </div>
+          <div class="solution__texte">
+            <h3>GP Troupeau</h3>
+            <p>Compte les animaux sur les images de vos caméras ou de votre drone, et vous prévient dès qu’il en manque un.</p>
+            <ul class="coches"><li>Caméras fixes ou drone</li><li>Un comptage par lot</li><li>L’alerte sur votre téléphone</li></ul>
+            <span class="lien-fleche">Découvrir GP Troupeau<svg class="bouton__fleche" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg></span>
+          </div>
+        </article>
+        <article class="solution" data-revele>
+          <a class="solution__lien" href="gp-sol.html" aria-label="Découvrir GP Sol"></a>
+          <div class="solution__photo"><picture class="">
+      <source type="image/avif" srcset="assets/img/rangs-mais-640.avif 640w, assets/img/rangs-mais-960.avif 960w, assets/img/rangs-mais-1440.avif 1440w, assets/img/rangs-mais-2000.avif 2000w" sizes="(min-width: 900px) 46vw, 100vw">
+      <source type="image/webp" srcset="assets/img/rangs-mais-640.webp 640w, assets/img/rangs-mais-960.webp 960w, assets/img/rangs-mais-1440.webp 1440w, assets/img/rangs-mais-2000.webp 2000w" sizes="(min-width: 900px) 46vw, 100vw">
+      <img src="assets/img/rangs-mais-1440.jpg" srcset="assets/img/rangs-mais-640.jpg 640w, assets/img/rangs-mais-960.jpg 960w, assets/img/rangs-mais-1440.jpg 1440w, assets/img/rangs-mais-2000.jpg 2000w" sizes="(min-width: 900px) 46vw, 100vw" width="1440" height="960" alt="Jeunes plants de maïs alignés sur une terre brune fraîchement travaillée." style="object-position:60% 60%" loading="lazy" decoding="async">
+    </picture>
+            <span class="solution__univers">Cultures</span>
+            <div class="solution__apercu solution__apercu--sol" aria-hidden="true">
+              <span class="solution__apercu-k">Parcelle Nord</span>
+              <span class="mini-barres"><span style="--v:.55"></span><span style="--v:.68"></span><span style="--v:.78"></span></span>
+              <span class="etiquette-exemple">Exemple</span>
             </div>
-            <svg viewBox="0 0 640 520" preserveAspectRatio="xMinYMin meet" role="img" aria-label="Coupe d'une parcelle arrosée à heure fixe : l'eau descend sous les racines, à plus de 30 centimètres, où elle ne sert plus.">
-  <defs><clipPath id="clip-eau"><rect x="0" y="180" width="640" height="340"/></clipPath></defs>
-  <rect x="0" y="180" width="640" height="340" fill="#8a5a36"/><path d="M0 303.5 L40 307.5 L80 306.4 L120 309.2 L160 304.5 L200 304.8 L240 310.7 L280 310.7 L320 310.8 L360 309.6 L400 305.8 L440 310.5 L480 309.8 L520 308.8 L560 303.6 L600 304 L640 309.5 L640 520 L0 520 Z" fill="#6b4226"/><path d="M0 432.2 L40 433.3 L80 433.2 L120 438.5 L160 431.4 L200 432.5 L240 436.4 L280 431.6 L320 431.1 L360 437 L400 434.4 L440 438.2 L480 433.6 L520 433.4 L560 434.9 L600 438.9 L640 438.2 L640 520 L0 520 Z" fill="#4e2f1b"/><g><ellipse cx="151.3" cy="512.7" rx="1.5" ry="1.1" fill="#6e4a30"/><ellipse cx="531" cy="352.1" rx="7.1" ry="5.2" fill="#875b3a"/><ellipse cx="427.8" cy="441.9" rx="5.8" ry="4.3" fill="#6e4a30"/><ellipse cx="242.5" cy="333.7" rx="3.7" ry="2.7" fill="#875b3a"/><ellipse cx="518" cy="190.7" rx="1.9" ry="1.4" fill="#a37550"/><ellipse cx="360.6" cy="326.5" rx="1.8" ry="1.3" fill="#875b3a"/><ellipse cx="142.9" cy="394.9" rx="6.4" ry="4.7" fill="#875b3a"/><ellipse cx="156.1" cy="280.4" rx="1.5" ry="1.1" fill="#a37550"/><ellipse cx="96.5" cy="320.8" rx="2.5" ry="1.8" fill="#875b3a"/><ellipse cx="518.1" cy="413.6" rx="1.7" ry="1.3" fill="#875b3a"/><ellipse cx="246.8" cy="455.2" rx="1.7" ry="1.3" fill="#6e4a30"/><ellipse cx="4.8" cy="449.6" rx="3.8" ry="2.8" fill="#6e4a30"/><ellipse cx="191.2" cy="393.7" rx="3" ry="2.2" fill="#875b3a"/><ellipse cx="41.7" cy="349.2" rx="6.4" ry="4.7" fill="#875b3a"/><ellipse cx="609" cy="487.6" rx="4.2" ry="3.1" fill="#6e4a30"/><ellipse cx="466.3" cy="426.4" rx="3.7" ry="2.7" fill="#875b3a"/><ellipse cx="51.6" cy="329.7" rx="4.4" ry="3.2" fill="#875b3a"/><ellipse cx="632.5" cy="507.1" rx="6.1" ry="4.5" fill="#6e4a30"/><ellipse cx="565" cy="513.6" rx="4" ry="2.9" fill="#6e4a30"/><ellipse cx="428.3" cy="473.5" rx="5.9" ry="4.4" fill="#6e4a30"/><ellipse cx="47.1" cy="305.7" rx="3.8" ry="2.8" fill="#a37550"/><ellipse cx="74.9" cy="513.4" rx="6.8" ry="5" fill="#6e4a30"/><ellipse cx="569.9" cy="297.6" rx="2.7" ry="2" fill="#a37550"/><ellipse cx="589.2" cy="357.1" rx="6.6" ry="4.9" fill="#875b3a"/><ellipse cx="401.9" cy="310.8" rx="2.3" ry="1.7" fill="#875b3a"/><ellipse cx="97.2" cy="381.7" rx="2.7" ry="2" fill="#875b3a"/><ellipse cx="591.4" cy="400.3" rx="6.6" ry="4.9" fill="#875b3a"/><ellipse cx="22.8" cy="515.7" rx="1.6" ry="1.2" fill="#6e4a30"/><ellipse cx="306" cy="411.9" rx="5.8" ry="4.3" fill="#875b3a"/><ellipse cx="36.5" cy="300.6" rx="3.9" ry="2.9" fill="#a37550"/><ellipse cx="311.4" cy="392.9" rx="6.3" ry="4.7" fill="#875b3a"/><ellipse cx="279.7" cy="406.1" rx="1.6" ry="1.1" fill="#875b3a"/><ellipse cx="249" cy="481.4" rx="6.6" ry="4.9" fill="#6e4a30"/><ellipse cx="211.5" cy="503.4" rx="3.6" ry="2.7" fill="#6e4a30"/><ellipse cx="514" cy="388.5" rx="2.3" ry="1.7" fill="#875b3a"/><ellipse cx="135.7" cy="236.9" rx="1.8" ry="1.3" fill="#a37550"/><ellipse cx="521.5" cy="408.4" rx="5.5" ry="4.1" fill="#875b3a"/><ellipse cx="444.5" cy="460.3" rx="5.8" ry="4.3" fill="#6e4a30"/><ellipse cx="180.3" cy="466.2" rx="6.3" ry="4.7" fill="#6e4a30"/><ellipse cx="252.5" cy="316" rx="6.2" ry="4.6" fill="#875b3a"/><ellipse cx="611.9" cy="236.8" rx="2.6" ry="1.9" fill="#a37550"/><ellipse cx="519.1" cy="352.7" rx="2.9" ry="2.2" fill="#875b3a"/><ellipse cx="33.4" cy="445.8" rx="3.8" ry="2.8" fill="#6e4a30"/><ellipse cx="345" cy="483.6" rx="2.2" ry="1.6" fill="#6e4a30"/><ellipse cx="447" cy="255" rx="1.4" ry="1" fill="#a37550"/><ellipse cx="315.3" cy="467.6" rx="6.4" ry="4.7" fill="#6e4a30"/><ellipse cx="52.3" cy="456.5" rx="3.5" ry="2.6" fill="#6e4a30"/><ellipse cx="517.2" cy="502.4" rx="4.8" ry="3.6" fill="#6e4a30"/><ellipse cx="416.5" cy="487.9" rx="5.2" ry="3.9" fill="#6e4a30"/><ellipse cx="236.8" cy="415.7" rx="5.6" ry="4.2" fill="#875b3a"/><ellipse cx="57.4" cy="355" rx="6.9" ry="5.1" fill="#875b3a"/><ellipse cx="481.5" cy="319" rx="3.5" ry="2.6" fill="#875b3a"/><ellipse cx="392.4" cy="505.4" rx="3.8" ry="2.8" fill="#6e4a30"/><ellipse cx="231.1" cy="399.3" rx="6.1" ry="4.5" fill="#875b3a"/><ellipse cx="14.1" cy="242" rx="2.4" ry="1.8" fill="#a37550"/><ellipse cx="58" cy="435.6" rx="3.4" ry="2.5" fill="#6e4a30"/><ellipse cx="85.7" cy="457.6" rx="2.4" ry="1.8" fill="#6e4a30"/><ellipse cx="135.1" cy="389.1" rx="6.1" ry="4.5" fill="#875b3a"/><ellipse cx="554.6" cy="508" rx="7.2" ry="5.3" fill="#6e4a30"/><ellipse cx="230.9" cy="431.9" rx="6.6" ry="4.9" fill="#875b3a"/><ellipse cx="382.2" cy="394.4" rx="2.6" ry="2" fill="#875b3a"/><ellipse cx="59.3" cy="368" rx="3.6" ry="2.6" fill="#875b3a"/><ellipse cx="623.8" cy="477" rx="6.2" ry="4.6" fill="#6e4a30"/><ellipse cx="355.2" cy="308.3" rx="3.1" ry="2.3" fill="#875b3a"/><ellipse cx="613.7" cy="439.9" rx="6.2" ry="4.6" fill="#6e4a30"/><ellipse cx="289.1" cy="365.5" rx="6.9" ry="5.1" fill="#875b3a"/><ellipse cx="412.6" cy="340.6" rx="4.7" ry="3.5" fill="#875b3a"/><ellipse cx="60.9" cy="468" rx="4.2" ry="3.1" fill="#6e4a30"/><ellipse cx="498.3" cy="515.8" rx="5.9" ry="4.4" fill="#6e4a30"/><ellipse cx="565.2" cy="346.8" rx="3.3" ry="2.5" fill="#875b3a"/><ellipse cx="12.1" cy="501.6" rx="7.3" ry="5.4" fill="#6e4a30"/><ellipse cx="626.7" cy="497" rx="5.7" ry="4.2" fill="#6e4a30"/><ellipse cx="10.7" cy="202.2" rx="3.4" ry="2.5" fill="#a37550"/><ellipse cx="41.2" cy="473.3" rx="7" ry="5.2" fill="#6e4a30"/><ellipse cx="595.6" cy="508.5" rx="6.8" ry="5" fill="#6e4a30"/><ellipse cx="300.5" cy="490.8" rx="5.9" ry="4.4" fill="#6e4a30"/><ellipse cx="353.9" cy="467.7" rx="4.5" ry="3.3" fill="#6e4a30"/><ellipse cx="40.4" cy="507.2" rx="1.7" ry="1.3" fill="#6e4a30"/><ellipse cx="248.1" cy="401.1" rx="1.9" ry="1.4" fill="#875b3a"/><ellipse cx="260.6" cy="194.1" rx="1.7" ry="1.3" fill="#a37550"/><ellipse cx="253.9" cy="275.4" rx="3.6" ry="2.7" fill="#a37550"/><ellipse cx="17.1" cy="491.1" rx="3.5" ry="2.6" fill="#6e4a30"/><ellipse cx="137.6" cy="439.8" rx="5.3" ry="3.9" fill="#6e4a30"/><ellipse cx="407.7" cy="438.8" rx="4.8" ry="3.6" fill="#6e4a30"/></g>
-  <path d="M80 182c-6.1 43.9 -20.3 73.1 -28.4 146.2M80 182c-3.1 26.9 -10.5 44.8 -14.6 89.5M80 182c0.6 32.1 2.1 53.5 3 107M80 182c3.3 32.2 11.1 53.7 15.5 107.3M80 182c5.1 25.3 17.1 42.1 24 84.2" fill="none" stroke="#d9b58c" stroke-width="1.3" stroke-linecap="round" opacity=".85"/><path d="M220 182c-6.2 42.5 -20.8 70.9 -29.1 141.7M220 182c-1.8 45.7 -6 76.2 -8.4 152.3M220 182c-0.9 26.4 -3 43.9 -4.2 87.9M220 182c2.2 36.8 7.3 61.3 10.2 122.5M220 182c6.2 36.9 20.8 61.6 29.1 123.1" fill="none" stroke="#d9b58c" stroke-width="1.3" stroke-linecap="round" opacity=".85"/><path d="M360 182c-5.6 43.7 -18.6 72.9 -26 145.8M360 182c-3.1 33.3 -10.2 55.6 -14.3 111.1M360 182c0.5 35.7 1.6 59.5 2.3 119M360 182c3.4 30.4 11.3 50.7 15.8 101.4M360 182c5.7 38.3 18.9 63.8 26.4 127.7" fill="none" stroke="#d9b58c" stroke-width="1.3" stroke-linecap="round" opacity=".85"/><path d="M500 182c-5.3 37.2 -17.6 62 -24.6 124M500 182c-3.6 45.4 -11.9 75.6 -16.7 151.3M500 182c0 45.8 0 76.3 0 152.6M500 182c2 30.2 6.7 50.3 9.3 100.6M500 182c4.5 39.9 15.1 66.4 21.2 132.9" fill="none" stroke="#d9b58c" stroke-width="1.3" stroke-linecap="round" opacity=".85"/><path d="M0 180H640" stroke="#24401c" stroke-width="2" class="coupe__ground-line" pathLength="1"/><path d="M2 180q0.2 -5.5 0.4 -10.9M9.9 180q0.7 -4.3 1.4 -8.6M21.9 180q1.2 -6.4 2.3 -12.7M30 180q-1 -7.2 -2 -14.3M35.4 180q-1.2 -3.6 -2.4 -7.2M42 180q0.7 -4 1.3 -8.1M47.2 180q-0.4 -2.9 -0.8 -5.7M54.4 180q-0.6 -2.8 -1.2 -5.6M61.1 180q1.5 -4.9 3 -9.9M69.7 180q-0.7 -3.4 -1.4 -6.7M77.2 180q-1.3 -6.1 -2.6 -12.2M83.8 180q-0.1 -4.2 -0.3 -8.4M92.8 180q-1.5 -2.7 -3 -5.4M101.8 180q1.2 -2.7 2.4 -5.4M108.1 180q-0.9 -6.7 -1.9 -13.4M119.5 180q-0.1 -2.7 -0.2 -5.3M127.9 180q-0.4 -2.7 -0.8 -5.4M135.1 180q-1.4 -4.9 -2.8 -9.9M145.8 180q1 -6.3 2.1 -12.6M156.2 180q0.6 -6.7 1.2 -13.4M167.8 180q1.1 -6.3 2.2 -12.5M173.6 180q1 -6.2 2 -12.5M182.6 180q0 -5.7 0 -11.3M192.8 180q0.7 -6.8 1.4 -13.6M201.5 180q1.3 -4 2.6 -7.9M211.8 180q-0.9 -3.9 -1.7 -7.8M218.3 180q-0.2 -4.4 -0.4 -8.8M223.8 180q0.6 -4.7 1.1 -9.3M229 180q0.5 -3.4 1 -6.9M237.7 180q-1.3 -4.6 -2.7 -9.2M245.7 180q-0.6 -4.7 -1.2 -9.5M251.2 180q1 -3.9 2 -7.8M257.7 180q-0.5 -4.1 -1.1 -8.1M264.5 180q-0.2 -2.9 -0.5 -5.8M273.1 180q-1 -3 -2 -6M284.2 180q-0.6 -3.4 -1.2 -6.9M290.1 180q1.1 -3.1 2.1 -6.1M297 180q-0.3 -4.2 -0.6 -8.4M302.7 180q1.2 -4.1 2.5 -8.3M311.3 180q-0.8 -4.9 -1.6 -9.8M318.6 180q-1.3 -5 -2.6 -10M323.8 180q-1 -7 -1.9 -13.9M335.7 180q0.7 -7 1.5 -14M342 180q-0.5 -2.8 -0.9 -5.5M347.3 180q0.4 -6.3 0.9 -12.5M359.1 180q0.6 -2.9 1.1 -5.8M370.2 180q1.1 -4.9 2.1 -9.8M378.2 180q-0.8 -6.7 -1.7 -13.4M390.1 180q-0.6 -7.2 -1.2 -14.4M395.7 180q-0.6 -6.3 -1.2 -12.5M401 180q0.2 -3.8 0.3 -7.7M407.2 180q1.3 -4 2.7 -8M412.4 180q-0.9 -7 -1.9 -14.1M422.2 180q0 -4.1 0 -8.3M431.2 180q0.5 -5.9 1 -11.8M440 180q0 -4.5 0 -8.9M445.9 180q1.3 -6.4 2.5 -12.8M454.5 180q0.8 -7.1 1.7 -14.2M459.9 180q-1.3 -4.7 -2.6 -9.5M469.5 180q-0.9 -4.8 -1.8 -9.5M478.6 180q0.4 -2.5 0.9 -5.1M485.1 180q-1 -7.4 -2 -14.8M492.8 180q-0.5 -3.1 -0.9 -6.2M500.5 180q0.2 -3.5 0.4 -7.1M505.9 180q1.2 -3.2 2.3 -6.3M513.4 180q0.2 -5 0.4 -9.9M522.1 180q0.4 -4.5 0.7 -8.9M532.3 180q1 -6.3 2 -12.5M541.6 180q-0.8 -5 -1.6 -10M552 180q-0.4 -7.3 -0.7 -14.5M561.8 180q-0.9 -4.4 -1.7 -8.8M571.6 180q0.6 -4.5 1.3 -9M577 180q-0.2 -3.9 -0.4 -7.7M584.9 180q-1.1 -3.3 -2.2 -6.5M590.1 180q0.2 -7 0.5 -14.1M597.7 180q-0.9 -2.7 -1.8 -5.3M608.3 180q-0.5 -4.3 -1 -8.7M615.3 180q-0.2 -6.1 -0.4 -12.2M620.4 180q1.1 -4.5 2.2 -8.9M630.1 180q-0.3 -3.7 -0.5 -7.4M639.1 180q-0.7 -6.9 -1.5 -13.9" fill="none" stroke="#4b7a3a" stroke-width="1.6" stroke-linecap="round"/><path d="M80 180v-26M80 168c-10-2-16-9-17-17 9 0 15 6 17 13M80 162c9-3 14-10 14-18-8 1-13 7-14 14" fill="none" stroke="#3d6a2f" stroke-width="2.2" stroke-linecap="round"/><path d="M220 180v-26M220 168c-10-2-16-9-17-17 9 0 15 6 17 13M220 162c9-3 14-10 14-18-8 1-13 7-14 14" fill="none" stroke="#3d6a2f" stroke-width="2.2" stroke-linecap="round"/><path d="M360 180v-26M360 168c-10-2-16-9-17-17 9 0 15 6 17 13M360 162c9-3 14-10 14-18-8 1-13 7-14 14" fill="none" stroke="#3d6a2f" stroke-width="2.2" stroke-linecap="round"/><path d="M500 180v-26M500 168c-10-2-16-9-17-17 9 0 15 6 17 13M500 162c9-3 14-10 14-18-8 1-13 7-14 14" fill="none" stroke="#3d6a2f" stroke-width="2.2" stroke-linecap="round"/>
-  <g clip-path="url(#clip-eau)"><g class="eau" transform="translate(0 0)"><rect class="eau__band" x="0" y="357" width="640" height="96" fill="url(#gouttes)"/></g></g>
-  <path d="M0 333H640" stroke="#f4c21b" stroke-width="1.8" stroke-dasharray="6 6"/>
-  <g transform="translate(444 297)"><rect width="184" height="28" rx="14" fill="#24401c"/><text x="92" y="19" text-anchor="middle" fill="#fff" font-size="14" font-weight="600">Fin des racines · 30 cm</text></g>
-  <g class="eau__label"><rect x="8" y="461" width="262" height="54" rx="6" fill="#24401c"/><text x="20" y="483" fill="#fff" font-size="17" font-weight="600">L'eau passe sous les racines.</text><text x="20" y="505" fill="#fff" fill-opacity=".85" font-size="14">Elle ne sert plus à la culture.</text></g>
-</svg>
+          </div>
+          <div class="solution__texte">
+            <h3>GP Sol</h3>
+            <p>Lit les sondes plantées dans vos parcelles et vous dit quand arroser, semer ou attendre.</p>
+            <ul class="coches"><li>Mesures à 10, 30 et 60 cm</li><li>Humidité et température du sol</li><li>Un conseil par parcelle</li></ul>
+            <span class="lien-fleche">Découvrir GP Sol<svg class="bouton__fleche" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg></span>
           </div>
         </article>
       </div>
     </div>
   </section>
 
-  <section class="story" id="explication" data-story="explication" aria-labelledby="explication-h">
-    <div class="wrap">
-      <div class="story__head">
-        <p class="t-label story__eyebrow">Comment ça marche</p>
-        <h2 id="explication-h">Une sonde dans le sol, un œil sur le pré.</h2>
-      </div>
-      <div class="story__chapters">
-        <article class="chapter" data-chapter="sonde">
-          <div class="chapter__text">
-            <p class="chapter__step">GP Sol</p>
-            <h3>La sonde mesure à 10, 30 et 60 cm.</h3>
-            <p>Plantée dans la parcelle, elle relève l’humidité et la température du sol à trois profondeurs. L’appli vous dit s’il faut arroser, semer ou attendre.</p>
-            <p><a class="link" href="gp-sol.html">Découvrir GP Sol</a></p>
-          </div>
-          <div class="chapter__scene" data-scene="sonde"><svg viewBox="0 0 640 520" preserveAspectRatio="xMinYMin meet" role="img" aria-label="La sonde GP Sol plantée dans la parcelle mesure l'humidité et la température du sol à 10, 30 et 60 centimètres. Valeurs données en exemple.">
-  <defs><pattern id="inconnu" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="12" height="12" fill="#f4f2ec"/><rect width="1.2" height="12" fill="#d9d4c7"/></pattern><clipPath id="clip-scene"><rect width="640" height="520"/></clipPath></defs>
-  <g clip-path="url(#clip-scene)">
-    <rect x="0" y="180" width="640" height="340" fill="#8a5a36"/><path d="M0 281.6 L40 286.9 L80 287.8 L120 283.9 L160 286.9 L200 282.4 L240 283.5 L280 284.8 L320 284.8 L360 287 L400 288.9 L440 286.4 L480 282.8 L520 283 L560 283.7 L600 286.8 L640 284.4 L640 520 L0 520 Z" fill="#6b4226"/><path d="M0 387.5 L40 394.5 L80 389.9 L120 387.9 L160 390.7 L200 394.8 L240 392.4 L280 389 L320 392.3 L360 390.9 L400 389.4 L440 387.8 L480 391.2 L520 391.6 L560 393.7 L600 389.7 L640 389.1 L640 520 L0 520 Z" fill="#4e2f1b"/><g><ellipse cx="410.3" cy="438.5" rx="2.3" ry="1.7" fill="#6e4a30"/><ellipse cx="611.3" cy="464.1" rx="6.4" ry="4.7" fill="#6e4a30"/><ellipse cx="584.2" cy="307.1" rx="5.1" ry="3.8" fill="#875b3a"/><ellipse cx="164.9" cy="460.4" rx="3.6" ry="2.6" fill="#6e4a30"/><ellipse cx="271.1" cy="278.2" rx="2.4" ry="1.8" fill="#a37550"/><ellipse cx="532.8" cy="287.5" rx="3.7" ry="2.7" fill="#875b3a"/><ellipse cx="239.7" cy="290.1" rx="6.2" ry="4.6" fill="#875b3a"/><ellipse cx="276.9" cy="476.5" rx="4.3" ry="3.2" fill="#6e4a30"/><ellipse cx="372.1" cy="396.3" rx="5" ry="3.7" fill="#6e4a30"/><ellipse cx="300.7" cy="500.5" rx="3.4" ry="2.5" fill="#6e4a30"/><ellipse cx="472.8" cy="376.6" rx="3.6" ry="2.7" fill="#875b3a"/><ellipse cx="589.3" cy="390.9" rx="3.7" ry="2.7" fill="#875b3a"/><ellipse cx="415.2" cy="409.1" rx="3.3" ry="2.5" fill="#6e4a30"/><ellipse cx="160.3" cy="444.8" rx="6.3" ry="4.6" fill="#6e4a30"/><ellipse cx="89" cy="481" rx="5.2" ry="3.8" fill="#6e4a30"/><ellipse cx="283.1" cy="243.7" rx="2.4" ry="1.8" fill="#a37550"/><ellipse cx="435.9" cy="274" rx="3.2" ry="2.4" fill="#a37550"/><ellipse cx="283.4" cy="515.4" rx="2.4" ry="1.7" fill="#6e4a30"/><ellipse cx="483.2" cy="398.8" rx="4.8" ry="3.5" fill="#6e4a30"/><ellipse cx="147.1" cy="505.7" rx="1.7" ry="1.3" fill="#6e4a30"/><ellipse cx="491.9" cy="490.7" rx="6.6" ry="4.9" fill="#6e4a30"/><ellipse cx="105.8" cy="202.9" rx="3.3" ry="2.5" fill="#a37550"/><ellipse cx="497.2" cy="387.8" rx="5.9" ry="4.3" fill="#875b3a"/><ellipse cx="290.4" cy="461.9" rx="2.1" ry="1.6" fill="#6e4a30"/><ellipse cx="511.3" cy="298.1" rx="1.7" ry="1.3" fill="#875b3a"/><ellipse cx="417.4" cy="410.3" rx="4.1" ry="3" fill="#6e4a30"/><ellipse cx="9.6" cy="352.4" rx="1.8" ry="1.3" fill="#875b3a"/><ellipse cx="351.4" cy="268.5" rx="3.4" ry="2.5" fill="#a37550"/><ellipse cx="578.9" cy="294.1" rx="4.9" ry="3.6" fill="#875b3a"/><ellipse cx="166.6" cy="371.1" rx="5.9" ry="4.4" fill="#875b3a"/><ellipse cx="594.6" cy="362.7" rx="7.1" ry="5.2" fill="#875b3a"/><ellipse cx="472.1" cy="389.5" rx="7" ry="5.2" fill="#875b3a"/><ellipse cx="608.3" cy="304.5" rx="6.1" ry="4.5" fill="#875b3a"/><ellipse cx="474.1" cy="463.8" rx="6.9" ry="5.1" fill="#6e4a30"/><ellipse cx="453.8" cy="224.7" rx="3.8" ry="2.8" fill="#a37550"/><ellipse cx="283.2" cy="316" rx="3.3" ry="2.4" fill="#875b3a"/><ellipse cx="403.3" cy="469.9" rx="7.4" ry="5.5" fill="#6e4a30"/><ellipse cx="93.7" cy="416.4" rx="5.2" ry="3.9" fill="#6e4a30"/><ellipse cx="69.2" cy="314.5" rx="1.4" ry="1.1" fill="#875b3a"/><ellipse cx="244.6" cy="308.5" rx="7.1" ry="5.3" fill="#875b3a"/><ellipse cx="90.8" cy="206.3" rx="2.9" ry="2.1" fill="#a37550"/><ellipse cx="454.5" cy="267.7" rx="3.5" ry="2.6" fill="#a37550"/><ellipse cx="419.8" cy="229.2" rx="2.6" ry="1.9" fill="#a37550"/><ellipse cx="519" cy="378.7" rx="3.5" ry="2.6" fill="#875b3a"/><ellipse cx="169.8" cy="475.1" rx="5.5" ry="4" fill="#6e4a30"/><ellipse cx="28.6" cy="316.3" rx="5.3" ry="4" fill="#875b3a"/><ellipse cx="48.8" cy="315.1" rx="3.8" ry="2.8" fill="#875b3a"/><ellipse cx="160.4" cy="402.4" rx="3.2" ry="2.4" fill="#6e4a30"/><ellipse cx="339.1" cy="347.3" rx="1.4" ry="1" fill="#875b3a"/><ellipse cx="498.7" cy="247.8" rx="2.3" ry="1.7" fill="#a37550"/><ellipse cx="104.8" cy="457.9" rx="2.5" ry="1.9" fill="#6e4a30"/><ellipse cx="284.7" cy="263.9" rx="2.9" ry="2.1" fill="#a37550"/><ellipse cx="494.1" cy="501.1" rx="2.9" ry="2.2" fill="#6e4a30"/><ellipse cx="439.8" cy="374.6" rx="4.8" ry="3.6" fill="#875b3a"/><ellipse cx="44.9" cy="394.7" rx="6.7" ry="5" fill="#6e4a30"/><ellipse cx="128.1" cy="355.5" rx="5.3" ry="3.9" fill="#875b3a"/><ellipse cx="370.1" cy="344.1" rx="1.4" ry="1" fill="#875b3a"/><ellipse cx="453.5" cy="399.1" rx="1.9" ry="1.4" fill="#6e4a30"/><ellipse cx="400" cy="369.7" rx="3.3" ry="2.4" fill="#875b3a"/><ellipse cx="363" cy="337.7" rx="4.1" ry="3" fill="#875b3a"/><ellipse cx="262.6" cy="341.6" rx="7.4" ry="5.5" fill="#875b3a"/><ellipse cx="445.4" cy="448.6" rx="2.9" ry="2.1" fill="#6e4a30"/><ellipse cx="49.7" cy="503.7" rx="2.7" ry="2" fill="#6e4a30"/><ellipse cx="366.9" cy="411.7" rx="3.8" ry="2.8" fill="#6e4a30"/><ellipse cx="36.9" cy="474.9" rx="7.4" ry="5.5" fill="#6e4a30"/><ellipse cx="97.6" cy="460.7" rx="1.8" ry="1.4" fill="#6e4a30"/><ellipse cx="2.8" cy="193.6" rx="3.9" ry="2.9" fill="#a37550"/><ellipse cx="381.4" cy="427.1" rx="1.9" ry="1.4" fill="#6e4a30"/><ellipse cx="257.8" cy="364.5" rx="1.5" ry="1.1" fill="#875b3a"/><ellipse cx="348.5" cy="287.6" rx="2.2" ry="1.6" fill="#875b3a"/><ellipse cx="261.6" cy="382.1" rx="6.3" ry="4.7" fill="#875b3a"/><ellipse cx="44.3" cy="274.1" rx="1.6" ry="1.1" fill="#a37550"/><ellipse cx="604.2" cy="362.3" rx="6" ry="4.4" fill="#875b3a"/><ellipse cx="607.5" cy="453.1" rx="3.5" ry="2.6" fill="#6e4a30"/><ellipse cx="268.9" cy="378.7" rx="6.7" ry="5" fill="#875b3a"/><ellipse cx="71.9" cy="497.2" rx="3.8" ry="2.8" fill="#6e4a30"/><ellipse cx="36.2" cy="509" rx="7.2" ry="5.3" fill="#6e4a30"/><ellipse cx="141" cy="496.5" rx="1.9" ry="1.4" fill="#6e4a30"/></g>
-    <g class="layers"><g class="layer-name" data-i="0"><text x="14" y="229.8" fill="#fff" font-size="15" font-weight="600">Surface</text><text x="14" y="247.8" fill="#fff" fill-opacity=".8" font-size="13">0 à 25 cm</text></g><g class="layer-name" data-i="1"><text x="14" y="335.4" fill="#fff" font-size="15" font-weight="600">Sous-sol</text><text x="14" y="353.4" fill="#fff" fill-opacity=".8" font-size="13">25 à 50 cm</text></g><g class="layer-name" data-i="2"><text x="14" y="452.6" fill="#fff" font-size="15" font-weight="600">Fond</text><text x="14" y="470.6" fill="#fff" fill-opacity=".8" font-size="13">au-delà de 50 cm</text></g></g>
-    <rect class="cover" x="0" y="181" width="640" height="340" fill="url(#inconnu)" opacity="0"/>
-    <path d="M330 182c-5 28.8 -16.7 48 -23.3 96M330 182c-3.2 21.8 -10.6 36.4 -14.8 72.8M330 182c0.2 28.1 0.7 46.8 1 93.5M330 182c2.6 18.9 8.5 31.5 11.9 63.1M330 182c5.5 18.7 18.4 31.2 25.8 62.3" fill="none" stroke="#d9b58c" stroke-width="1.3" stroke-linecap="round" opacity=".85"/><path d="M470 182c-4.6 26.1 -15.2 43.5 -21.3 87M470 182c-2.7 21.3 -9.1 35.4 -12.7 70.8M470 182c-0.5 25.9 -1.8 43.2 -2.5 86.4M470 182c3.3 22.1 11.2 36.8 15.6 73.6M470 182c4.9 30.1 16.3 50.1 22.8 100.2" fill="none" stroke="#d9b58c" stroke-width="1.3" stroke-linecap="round" opacity=".85"/><path d="M600 182c-5.7 26.6 -19 44.4 -26.6 88.7M600 182c-3.2 27.6 -10.6 46.1 -14.9 92.1M600 182c-0.9 29.6 -2.8 49.4 -4 98.8M600 182c3.4 27.4 11.2 45.6 15.6 91.3M600 182c6 21.3 19.9 35.6 27.9 71.1" fill="none" stroke="#d9b58c" stroke-width="1.3" stroke-linecap="round" opacity=".85"/><path d="M0 180H640" stroke="#24401c" stroke-width="2" class="coupe__ground-line" pathLength="1"/><path d="M2 180q1.5 -5.9 2.9 -11.8M7 180q-1.1 -6.9 -2.1 -13.8M17.6 180q-0.6 -7.2 -1.3 -14.4M23.7 180q-1.2 -5 -2.4 -10.1M29.9 180q1.4 -4.9 2.8 -9.8M38.3 180q-0.5 -6.3 -0.9 -12.6M44.5 180q1.5 -3.9 2.9 -7.8M50.4 180q0 -5.5 0 -10.9M59.5 180q0.4 -6.6 0.8 -13.1M69.9 180q0.4 -7.2 0.9 -14.4M78.5 180q0.9 -6.1 1.9 -12.2M86.5 180q-1.3 -4 -2.6 -8M97 180q0.2 -6 0.5 -11.9M106.7 180q0.2 -5.7 0.3 -11.4M118.3 180q-1 -5.5 -2.1 -10.9M125.4 180q1.4 -6.8 2.8 -13.5M132 180q1.3 -4.4 2.6 -8.8M139.8 180q1 -4.5 2.1 -8.9M146.7 180q-0.4 -4.3 -0.7 -8.6M155.7 180q0.3 -5.7 0.6 -11.4M165.7 180q0.6 -4 1.2 -8M230.4 180q0.7 -4.3 1.3 -8.5M240.4 180q-1.1 -5.6 -2.1 -11.1M245.9 180q-0.9 -4.4 -1.7 -8.7M256 180q-0.5 -5.4 -1 -10.9M267 180q-0.8 -3.7 -1.7 -7.3M275.3 180q-1.2 -3.9 -2.5 -7.8M281 180q0.1 -6.5 0.2 -13M289.8 180q1.2 -3.4 2.5 -6.8M300.1 180q-0.1 -7.3 -0.1 -14.6M307.9 180q1.1 -6.3 2.1 -12.7M313 180q-0.3 -4.9 -0.6 -9.8M323.8 180q1.2 -5.1 2.5 -10.2M333.9 180q-1.4 -3.4 -2.8 -6.8M345.4 180q-0.5 -5.5 -1 -10.9M355.4 180q-1.3 -7.2 -2.5 -14.5M366.9 180q-0.6 -3.2 -1.2 -6.3M375.7 180q-0.3 -6 -0.6 -11.9M381.3 180q-0.2 -6.8 -0.4 -13.6M390.1 180q0.1 -2.7 0.1 -5.5M399.4 180q-1.2 -6.9 -2.4 -13.8M406.3 180q0.9 -4.3 1.8 -8.5M415.6 180q-0.7 -4.9 -1.5 -9.9M423.4 180q0.3 -3.9 0.6 -7.9M430 180q-0.2 -6.3 -0.4 -12.5M436.2 180q1.2 -4.9 2.3 -9.8M444 180q-0.6 -5.8 -1.3 -11.6M455.5 180q-1.5 -6.1 -3 -12.1M462.5 180q1.2 -3.2 2.3 -6.5M470.7 180q0.6 -6.9 1.2 -13.8M478.4 180q-1 -5.9 -1.9 -11.8M487.7 180q1.3 -6.8 2.6 -13.7M498 180q-1.4 -2.9 -2.8 -5.7M507.4 180q0.8 -6.3 1.6 -12.6M517.9 180q1.1 -3.5 2.2 -6.9M525 180q-1.1 -3.8 -2.3 -7.6M530.4 180q-0.8 -4.9 -1.7 -9.9M541.1 180q-0.7 -4.9 -1.4 -9.7M548.3 180q0.2 -4.1 0.5 -8.3M553.6 180q0.7 -5.3 1.4 -10.7M558.8 180q1.5 -6.9 3 -13.8M564.9 180q-0.2 -4.6 -0.4 -9.1M576.1 180q0.4 -3.4 0.7 -6.8M587.2 180q-0.3 -3.2 -0.6 -6.5M595.4 180q0.5 -6.7 1 -13.5M602.2 180q1 -6.5 2.1 -13M610.7 180q-0.4 -6.2 -0.8 -12.5M618.6 180q-1 -6.4 -1.9 -12.8M624.6 180q0.9 -3 1.9 -6.1M631.5 180q1.1 -2.9 2.1 -5.8M637.3 180q-0.7 -3.3 -1.4 -6.7" fill="none" stroke="#4b7a3a" stroke-width="1.6" stroke-linecap="round"/><path d="M330 180v-26M330 168c-10-2-16-9-17-17 9 0 15 6 17 13M330 162c9-3 14-10 14-18-8 1-13 7-14 14" fill="none" stroke="#3d6a2f" stroke-width="2.2" stroke-linecap="round"/><path d="M470 180v-26M470 168c-10-2-16-9-17-17 9 0 15 6 17 13M470 162c9-3 14-10 14-18-8 1-13 7-14 14" fill="none" stroke="#3d6a2f" stroke-width="2.2" stroke-linecap="round"/><path d="M600 180v-26M600 168c-10-2-16-9-17-17 9 0 15 6 17 13M600 162c9-3 14-10 14-18-8 1-13 7-14 14" fill="none" stroke="#3d6a2f" stroke-width="2.2" stroke-linecap="round"/>
-    <g class="probe-move"><use href="#sonde" x="156.4" y="59.9" width="79.2" height="422.4" /></g>
-    <g class="reading" data-i="0"><path d="M212 222.2H292" stroke="#f4c21b" stroke-width="1.6" stroke-dasharray="4 5"/>
-      <rect x="296" y="201.2" width="232" height="42" rx="6" fill="#fff"/>
-      <text x="310" y="228.2" fill="#24401c" font-size="17" font-weight="700">10 cm</text>
-      <text x="372" y="228.2" fill="#24401c" font-size="15">Humidité 22 % · 13 °C</text></g><g class="reading" data-i="1"><path d="M212 306.7H292" stroke="#f4c21b" stroke-width="1.6" stroke-dasharray="4 5"/>
-      <rect x="296" y="285.7" width="232" height="42" rx="6" fill="#fff"/>
-      <text x="310" y="312.7" fill="#24401c" font-size="17" font-weight="700">30 cm</text>
-      <text x="372" y="312.7" fill="#24401c" font-size="15">Humidité 27 % · 12 °C</text></g><g class="reading" data-i="2"><path d="M212 433.4H292" stroke="#f4c21b" stroke-width="1.6" stroke-dasharray="4 5"/>
-      <rect x="296" y="412.4" width="232" height="42" rx="6" fill="#fff"/>
-      <text x="310" y="439.4" fill="#24401c" font-size="17" font-weight="700">60 cm</text>
-      <text x="372" y="439.4" fill="#24401c" font-size="15">Humidité 31 % · 11 °C</text></g>
-    <g class="exemple" transform="translate(296 40)"><rect width="84" height="26" rx="13" fill="#24401c"/><text x="42" y="18" text-anchor="middle" fill="#fff" font-size="13" font-weight="600">Exemple</text></g>
-  </g>
-</svg></div>
-          <!-- sur téléphone, les mesures passent sous le dessin, à taille de lecture -->
-          <div class="scene-legend" aria-hidden="true">
-            <span class="tag-exemple">Exemple</span>
-            <dl><div><dt>10 cm</dt><dd>Humidité 22 % · 13 °C</dd></div><div><dt>30 cm</dt><dd>Humidité 27 % · 12 °C</dd></div><div><dt>60 cm</dt><dd>Humidité 31 % · 11 °C</dd></div></dl>
-          </div>
-        </article>
-        <article class="chapter" data-chapter="drone">
-          <div class="chapter__text">
-            <p class="chapter__step">GP Troupeau</p>
-            <h3>Les caméras comptent à votre place.</h3>
-            <p>GP Troupeau lit les images de vos caméras ou de votre drone, compte chaque bête et vous prévient sur votre téléphone dès qu’il en manque une.</p>
-            <p><a class="link" href="gp-troupeau.html">Découvrir GP Troupeau</a></p>
-          </div>
-          <div class="chapter__scene" data-scene="drone">
-            <div class="counter" aria-hidden="true">
-              <div class="counter__value"><span class="odo" data-odo="47">47</span><span class="counter__total">/ 48</span></div>
-              <p class="counter__label">bêtes comptées sur l’image</p>
-            </div>
-            <svg viewBox="0 0 640 520" preserveAspectRatio="xMinYMin meet" role="img" aria-label="Vue de drone d'une pâture : GP Troupeau encadre chaque bête et en compte 47 sur 48. Image d'exemple.">
-  <defs>
-    <pattern id="fauche" width="56" height="56" patternUnits="userSpaceOnUse" patternTransform="rotate(-24)"><rect width="56" height="56" fill="#668f4c"/><rect width="28" height="56" fill="#6f9854"/></pattern>
-    <linearGradient id="scan-glow" x1="0" x2="1"><stop offset="0" stop-color="#f4c21b" stop-opacity="0"/><stop offset="1" stop-color="#f4c21b" stop-opacity=".28"/></linearGradient>
-    <clipPath id="clip-pre"><rect x="0" y="136" width="640" height="384" rx="6"/></clipPath>
-  </defs>
-  <g clip-path="url(#clip-pre)">
-    <rect x="0" y="136" width="640" height="384" fill="url(#fauche)"/>
-    <rect x="548" y="476" width="64" height="18" rx="3" fill="#b9c2c4" stroke="#24401c" stroke-width="1"/>
-    
-    <g class="cows"><g transform="translate(32 204.2) rotate(136)"><ellipse rx="13" ry="7.5" fill="#fbfaf5" stroke="#24401c" stroke-width=".9"/><ellipse cx="15" rx="5" ry="4.2" fill="#fbfaf5" stroke="#24401c" stroke-width=".9"/><rect x="15.5" y="-7" width="3.2" height="2.6" rx=".6" fill="#f4c21b"/></g><g transform="translate(65.5 302.7) rotate(206)"><ellipse rx="13" ry="7.5" fill="#fbfaf5" stroke="#24401c" stroke-width=".9"/><ellipse cx="15" rx="5" ry="4.2" fill="#fbfaf5" stroke="#24401c" stroke-width=".9"/><rect x="15.5" y="-7" width="3.2" height="2.6" rx=".6" fill="#f4c21b"/></g><g transform="translate(69.3 265.1) rotate(129)"><ellipse rx="13" ry="7.5" fill="#8a5a36" stroke="#24401c" stroke-width=".9"/><ellipse cx="15" rx="5" ry="4.2" fill="#8a5a36" stroke="#24401c" stroke-width=".9"/><rect x="15.5" y="-7" width="3.2" height="2.6" rx=".6" fill="#f4c21b"/></g><g transform="translate(103.6 203.3) rotate(66)"><ellipse rx="13" ry="7.5" fill="#8a5a36" stroke="#24401c" stroke-width=".9"/><ellipse cx="15" rx="5" ry="4.2" fill="#8a5a36" stroke="#24401c" stroke-width=".9"/><rect x="15.5" y="-7" width="3.2" height="2.6" rx=".6" fill="#f4c21b"/></g><g transform="translate(108.6 266.8) rotate(107)"><ellipse rx="13" ry="7.5" fill="#8a5a36" stroke="#24401c" stroke-width=".9"/><ellipse cx="15" rx="5" ry="4.2" fill="#8a5a36" stroke="#24401c" stroke-width=".9"/><rect x="15.5" y="-7" width="3.2" height="2.6" rx=".6" fill="#f4c21b"/></g><g transform="translate(109 316.2) rotate(165)"><ellipse rx="13" ry="7.5" fill="#8a5a36" stroke="#24401c" stroke-width=".9"/><ellipse cx="15" rx="5" ry="4.2" fill="#8a5a36" stroke="#24401c" stroke-width=".9"/><rect x="15.5" y="-7" width="3.2" height="2.6" rx=".6" fill="#f4c21b"/></g><g transform="translate(141.4 357.8) rotate(335)"><ellipse rx="13" ry="7.5" fill="#fbfaf5" stroke="#24401c" stroke-width=".9"/><ellipse cx="15" rx="5" ry="4.2" fill="#fbfaf5" stroke="#24401c" stroke-width=".9"/><rect x="15.5" y="-7" width="3.2" height="2.6" rx=".6" fill="#f4c21b"/></g><g transform="translate(147.6 293) rotate(197)"><ellipse rx="13" ry="7.5" fill="#fbfaf5" stroke="#24401c" stroke-width=".9"/><ellipse cx="15" rx="5" ry="4.2" fill="#fbfaf5" stroke="#24401c" stroke-width=".9"/><rect x="15.5" y="-7" width="3.2" height="2.6" rx=".6" fill="#f4c21b"/></g><g transform="translate(151.3 239) rotate(355)"><ellipse rx="13" ry="7.5" fill="#8a5a36" stroke="#24401c" stroke-width=".9"/><ellipse cx="15" rx="5" ry="4.2" fill="#8a5a36" stroke="#24401c" stroke-width=".9"/><rect x="15.5" y="-7" width="3.2" height="2.6" rx=".6" fill="#f4c21b"/></g><g transform="translate(155.9 438.8) rotate(83)"><ellipse rx="13" ry="7.5" fill="#fbfaf5" stroke="#24401c" stroke-width=".9"/><ellipse cx="15" rx="5" ry="4.2" fill="#fbfaf5" stroke="#24401c" stroke-width=".9"/><rect x="15.5" y="-7" width="3.2" height="2.6" rx=".6" fill="#f4c21b"/></g><g transform="translate(201.2 265) rotate(38)"><ellipse rx="13" ry="7.5" fill="#3b2a1f" stroke="#24401c" stroke-width=".9"/><ellipse cx="15" rx="5" ry="4.2" fill="#3b2a1f" stroke="#24401c" stroke-width=".9"/><rect x="15.5" y="-7" width="3.2" height="2.6" rx=".6" fill="#f4c21b"/></g><g transform="translate(202.9 426.4) rotate(212)"><ellipse rx="13" ry="7.5" fill="#fbfaf5" stroke="#24401c" stroke-width=".9"/><ellipse cx="15" rx="5" ry="4.2" fill="#fbfaf5" stroke="#24401c" stroke-width=".9"/><rect x="15.5" y="-7" width="3.2" height="2.6" rx=".6" fill="#f4c21b"/></g><g transform="translate(204.2 352.4) rotate(26)"><ellipse rx="13" ry="7.5" fill="#8a5a36" stroke="#24401c" stroke-width=".9"/><ellipse cx="15" rx="5" ry="4.2" fill="#8a5a36" stroke="#24401c" stroke-width=".9"/><rect x="15.5" y="-7" width="3.2" height="2.6" rx=".6" fill="#f4c21b"/></g><g transform="translate(205.7 389.5) rotate(243)"><ellipse rx="13" ry="7.5" fill="#3b2a1f" stroke="#24401c" stroke-width=".9"/><ellipse cx="15" rx="5" ry="4.2" fill="#3b2a1f" stroke="#24401c" stroke-width=".9"/><rect x="15.5" y="-7" width="3.2" height="2.6" rx=".6" fill="#f4c21b"/></g><g transform="translate(207.6 314) rotate(107)"><ellipse rx="13" ry="7.5" fill="#fbfaf5" stroke="#24401c" stroke-width=".9"/><ellipse cx="15" rx="5" ry="4.2" fill="#fbfaf5" stroke="#24401c" stroke-width=".9"/><rect x="15.5" y="-7" width="3.2" height="2.6" rx=".6" fill="#f4c21b"/></g><g transform="translate(252.7 393.5) rotate(94)"><ellipse rx="13" ry="7.5" fill="#3b2a1f" stroke="#24401c" stroke-width=".9"/><ellipse cx="15" rx="5" ry="4.2" fill="#3b2a1f" stroke="#24401c" stroke-width=".9"/><rect x="15.5" y="-7" width="3.2" height="2.6" rx=".6" fill="#f4c21b"/></g><g transform="translate(260 264.7) rotate(358)"><ellipse rx="13" ry="7.5" fill="#fbfaf5" stroke="#24401c" stroke-width=".9"/><ellipse cx="15" rx="5" ry="4.2" fill="#fbfaf5" stroke="#24401c" stroke-width=".9"/><rect x="15.5" y="-7" width="3.2" height="2.6" rx=".6" fill="#f4c21b"/></g><g transform="translate(279 439.3) rotate(302)"><ellipse rx="13" ry="7.5" fill="#8a5a36" stroke="#24401c" stroke-width=".9"/><ellipse cx="15" rx="5" ry="4.2" fill="#8a5a36" stroke="#24401c" stroke-width=".9"/><rect x="15.5" y="-7" width="3.2" height="2.6" rx=".6" fill="#f4c21b"/></g><g transform="translate(279.3 212.6) rotate(35)"><ellipse rx="13" ry="7.5" fill="#8a5a36" stroke="#24401c" stroke-width=".9"/><ellipse cx="15" rx="5" ry="4.2" fill="#8a5a36" stroke="#24401c" stroke-width=".9"/><rect x="15.5" y="-7" width="3.2" height="2.6" rx=".6" fill="#f4c21b"/></g><g transform="translate(285.5 178.6) rotate(30)"><ellipse rx="13" ry="7.5" fill="#8a5a36" stroke="#24401c" stroke-width=".9"/><ellipse cx="15" rx="5" ry="4.2" fill="#8a5a36" stroke="#24401c" stroke-width=".9"/><rect x="15.5" y="-7" width="3.2" height="2.6" rx=".6" fill="#f4c21b"/></g><g transform="translate(292.5 355.1) rotate(19)"><ellipse rx="13" ry="7.5" fill="#8a5a36" stroke="#24401c" stroke-width=".9"/><ellipse cx="15" rx="5" ry="4.2" fill="#8a5a36" stroke="#24401c" stroke-width=".9"/><rect x="15.5" y="-7" width="3.2" height="2.6" rx=".6" fill="#f4c21b"/></g><g transform="translate(309.5 392.5) rotate(291)"><ellipse rx="13" ry="7.5" fill="#8a5a36" stroke="#24401c" stroke-width=".9"/><ellipse cx="15" rx="5" ry="4.2" fill="#8a5a36" stroke="#24401c" stroke-width=".9"/><rect x="15.5" y="-7" width="3.2" height="2.6" rx=".6" fill="#f4c21b"/></g><g transform="translate(324.2 262) rotate(105)"><ellipse rx="13" ry="7.5" fill="#fbfaf5" stroke="#24401c" stroke-width=".9"/><ellipse cx="15" rx="5" ry="4.2" fill="#fbfaf5" stroke="#24401c" stroke-width=".9"/><rect x="15.5" y="-7" width="3.2" height="2.6" rx=".6" fill="#f4c21b"/></g><g transform="translate(325.5 188.2) rotate(41)"><ellipse rx="13" ry="7.5" fill="#fbfaf5" stroke="#24401c" stroke-width=".9"/><ellipse cx="15" rx="5" ry="4.2" fill="#fbfaf5" stroke="#24401c" stroke-width=".9"/><rect x="15.5" y="-7" width="3.2" height="2.6" rx=".6" fill="#f4c21b"/></g><g transform="translate(357.6 288.2) rotate(169)"><ellipse rx="13" ry="7.5" fill="#fbfaf5" stroke="#24401c" stroke-width=".9"/><ellipse cx="15" rx="5" ry="4.2" fill="#fbfaf5" stroke="#24401c" stroke-width=".9"/><rect x="15.5" y="-7" width="3.2" height="2.6" rx=".6" fill="#f4c21b"/></g><g transform="translate(360.2 191.9) rotate(185)"><ellipse rx="13" ry="7.5" fill="#8a5a36" stroke="#24401c" stroke-width=".9"/><ellipse cx="15" rx="5" ry="4.2" fill="#8a5a36" stroke="#24401c" stroke-width=".9"/><rect x="15.5" y="-7" width="3.2" height="2.6" rx=".6" fill="#f4c21b"/></g><g transform="translate(360.9 446.9) rotate(3)"><ellipse rx="13" ry="7.5" fill="#fbfaf5" stroke="#24401c" stroke-width=".9"/><ellipse cx="15" rx="5" ry="4.2" fill="#fbfaf5" stroke="#24401c" stroke-width=".9"/><rect x="15.5" y="-7" width="3.2" height="2.6" rx=".6" fill="#f4c21b"/></g><g transform="translate(375.3 387.9) rotate(287)"><ellipse rx="13" ry="7.5" fill="#8a5a36" stroke="#24401c" stroke-width=".9"/><ellipse cx="15" rx="5" ry="4.2" fill="#8a5a36" stroke="#24401c" stroke-width=".9"/><rect x="15.5" y="-7" width="3.2" height="2.6" rx=".6" fill="#f4c21b"/></g><g transform="translate(392.2 205.1) rotate(285)"><ellipse rx="13" ry="7.5" fill="#fbfaf5" stroke="#24401c" stroke-width=".9"/><ellipse cx="15" rx="5" ry="4.2" fill="#fbfaf5" stroke="#24401c" stroke-width=".9"/><rect x="15.5" y="-7" width="3.2" height="2.6" rx=".6" fill="#f4c21b"/></g><g transform="translate(404.6 280.1) rotate(178)"><ellipse rx="13" ry="7.5" fill="#fbfaf5" stroke="#24401c" stroke-width=".9"/><ellipse cx="15" rx="5" ry="4.2" fill="#fbfaf5" stroke="#24401c" stroke-width=".9"/><rect x="15.5" y="-7" width="3.2" height="2.6" rx=".6" fill="#f4c21b"/></g><g transform="translate(410.8 353) rotate(131)"><ellipse rx="13" ry="7.5" fill="#3b2a1f" stroke="#24401c" stroke-width=".9"/><ellipse cx="15" rx="5" ry="4.2" fill="#3b2a1f" stroke="#24401c" stroke-width=".9"/><rect x="15.5" y="-7" width="3.2" height="2.6" rx=".6" fill="#f4c21b"/></g><g transform="translate(413.4 235.8) rotate(312)"><ellipse rx="13" ry="7.5" fill="#fbfaf5" stroke="#24401c" stroke-width=".9"/><ellipse cx="15" rx="5" ry="4.2" fill="#fbfaf5" stroke="#24401c" stroke-width=".9"/><rect x="15.5" y="-7" width="3.2" height="2.6" rx=".6" fill="#f4c21b"/></g><g transform="translate(435.8 398.3) rotate(295)"><ellipse rx="13" ry="7.5" fill="#fbfaf5" stroke="#24401c" stroke-width=".9"/><ellipse cx="15" rx="5" ry="4.2" fill="#fbfaf5" stroke="#24401c" stroke-width=".9"/><rect x="15.5" y="-7" width="3.2" height="2.6" rx=".6" fill="#f4c21b"/></g><g transform="translate(436.2 493.1) rotate(33)"><ellipse rx="13" ry="7.5" fill="#fbfaf5" stroke="#24401c" stroke-width=".9"/><ellipse cx="15" rx="5" ry="4.2" fill="#fbfaf5" stroke="#24401c" stroke-width=".9"/><rect x="15.5" y="-7" width="3.2" height="2.6" rx=".6" fill="#f4c21b"/></g><g transform="translate(453.7 346.8) rotate(68)"><ellipse rx="13" ry="7.5" fill="#8a5a36" stroke="#24401c" stroke-width=".9"/><ellipse cx="15" rx="5" ry="4.2" fill="#8a5a36" stroke="#24401c" stroke-width=".9"/><rect x="15.5" y="-7" width="3.2" height="2.6" rx=".6" fill="#f4c21b"/></g><g transform="translate(466.4 430.6) rotate(172)"><ellipse rx="13" ry="7.5" fill="#fbfaf5" stroke="#24401c" stroke-width=".9"/><ellipse cx="15" rx="5" ry="4.2" fill="#fbfaf5" stroke="#24401c" stroke-width=".9"/><rect x="15.5" y="-7" width="3.2" height="2.6" rx=".6" fill="#f4c21b"/></g><g transform="translate(475.9 259.8) rotate(236)"><ellipse rx="13" ry="7.5" fill="#fbfaf5" stroke="#24401c" stroke-width=".9"/><ellipse cx="15" rx="5" ry="4.2" fill="#fbfaf5" stroke="#24401c" stroke-width=".9"/><rect x="15.5" y="-7" width="3.2" height="2.6" rx=".6" fill="#f4c21b"/></g><g transform="translate(481.2 390) rotate(324)"><ellipse rx="13" ry="7.5" fill="#8a5a36" stroke="#24401c" stroke-width=".9"/><ellipse cx="15" rx="5" ry="4.2" fill="#8a5a36" stroke="#24401c" stroke-width=".9"/><rect x="15.5" y="-7" width="3.2" height="2.6" rx=".6" fill="#f4c21b"/></g><g transform="translate(482.3 322) rotate(221)"><ellipse rx="13" ry="7.5" fill="#3b2a1f" stroke="#24401c" stroke-width=".9"/><ellipse cx="15" rx="5" ry="4.2" fill="#3b2a1f" stroke="#24401c" stroke-width=".9"/><rect x="15.5" y="-7" width="3.2" height="2.6" rx=".6" fill="#f4c21b"/></g><g transform="translate(504.4 424.3) rotate(245)"><ellipse rx="13" ry="7.5" fill="#8a5a36" stroke="#24401c" stroke-width=".9"/><ellipse cx="15" rx="5" ry="4.2" fill="#8a5a36" stroke="#24401c" stroke-width=".9"/><rect x="15.5" y="-7" width="3.2" height="2.6" rx=".6" fill="#f4c21b"/></g><g transform="translate(507.3 470.5) rotate(138)"><ellipse rx="13" ry="7.5" fill="#8a5a36" stroke="#24401c" stroke-width=".9"/><ellipse cx="15" rx="5" ry="4.2" fill="#8a5a36" stroke="#24401c" stroke-width=".9"/><rect x="15.5" y="-7" width="3.2" height="2.6" rx=".6" fill="#f4c21b"/></g><g transform="translate(512.3 265.9) rotate(337)"><ellipse rx="13" ry="7.5" fill="#fbfaf5" stroke="#24401c" stroke-width=".9"/><ellipse cx="15" rx="5" ry="4.2" fill="#fbfaf5" stroke="#24401c" stroke-width=".9"/><rect x="15.5" y="-7" width="3.2" height="2.6" rx=".6" fill="#f4c21b"/></g><g transform="translate(513.1 363.5) rotate(285)"><ellipse rx="13" ry="7.5" fill="#fbfaf5" stroke="#24401c" stroke-width=".9"/><ellipse cx="15" rx="5" ry="4.2" fill="#fbfaf5" stroke="#24401c" stroke-width=".9"/><rect x="15.5" y="-7" width="3.2" height="2.6" rx=".6" fill="#f4c21b"/></g><g transform="translate(523 308.6) rotate(295)"><ellipse rx="13" ry="7.5" fill="#3b2a1f" stroke="#24401c" stroke-width=".9"/><ellipse cx="15" rx="5" ry="4.2" fill="#3b2a1f" stroke="#24401c" stroke-width=".9"/><rect x="15.5" y="-7" width="3.2" height="2.6" rx=".6" fill="#f4c21b"/></g><g transform="translate(535.8 407.7) rotate(94)"><ellipse rx="13" ry="7.5" fill="#3b2a1f" stroke="#24401c" stroke-width=".9"/><ellipse cx="15" rx="5" ry="4.2" fill="#3b2a1f" stroke="#24401c" stroke-width=".9"/><rect x="15.5" y="-7" width="3.2" height="2.6" rx=".6" fill="#f4c21b"/></g><g transform="translate(590.1 275.5) rotate(272)"><ellipse rx="13" ry="7.5" fill="#fbfaf5" stroke="#24401c" stroke-width=".9"/><ellipse cx="15" rx="5" ry="4.2" fill="#fbfaf5" stroke="#24401c" stroke-width=".9"/><rect x="15.5" y="-7" width="3.2" height="2.6" rx=".6" fill="#f4c21b"/></g><g transform="translate(592.9 360.7) rotate(227)"><ellipse rx="13" ry="7.5" fill="#3b2a1f" stroke="#24401c" stroke-width=".9"/><ellipse cx="15" rx="5" ry="4.2" fill="#3b2a1f" stroke="#24401c" stroke-width=".9"/><rect x="15.5" y="-7" width="3.2" height="2.6" rx=".6" fill="#f4c21b"/></g></g>
-    <g class="boxes"><rect class="box" data-x="32" x="11" y="183.2" width="42" height="42" rx="3" fill="none" stroke="#f4c21b" stroke-width="2"/><rect class="box" data-x="66" x="44.5" y="281.7" width="42" height="42" rx="3" fill="none" stroke="#f4c21b" stroke-width="2"/><rect class="box" data-x="69" x="48.3" y="244.1" width="42" height="42" rx="3" fill="none" stroke="#f4c21b" stroke-width="2"/><rect class="box" data-x="104" x="82.6" y="182.3" width="42" height="42" rx="3" fill="none" stroke="#f4c21b" stroke-width="2"/><rect class="box" data-x="109" x="87.6" y="245.8" width="42" height="42" rx="3" fill="none" stroke="#f4c21b" stroke-width="2"/><rect class="box" data-x="109" x="88" y="295.2" width="42" height="42" rx="3" fill="none" stroke="#f4c21b" stroke-width="2"/><rect class="box" data-x="141" x="120.4" y="336.8" width="42" height="42" rx="3" fill="none" stroke="#f4c21b" stroke-width="2"/><rect class="box" data-x="148" x="126.6" y="272" width="42" height="42" rx="3" fill="none" stroke="#f4c21b" stroke-width="2"/><rect class="box" data-x="151" x="130.3" y="218" width="42" height="42" rx="3" fill="none" stroke="#f4c21b" stroke-width="2"/><rect class="box" data-x="156" x="134.9" y="417.8" width="42" height="42" rx="3" fill="none" stroke="#f4c21b" stroke-width="2"/><rect class="box" data-x="201" x="180.2" y="244" width="42" height="42" rx="3" fill="none" stroke="#f4c21b" stroke-width="2"/><rect class="box" data-x="203" x="181.9" y="405.4" width="42" height="42" rx="3" fill="none" stroke="#f4c21b" stroke-width="2"/><rect class="box" data-x="204" x="183.2" y="331.4" width="42" height="42" rx="3" fill="none" stroke="#f4c21b" stroke-width="2"/><rect class="box" data-x="206" x="184.7" y="368.5" width="42" height="42" rx="3" fill="none" stroke="#f4c21b" stroke-width="2"/><rect class="box" data-x="208" x="186.6" y="293" width="42" height="42" rx="3" fill="none" stroke="#f4c21b" stroke-width="2"/><rect class="box" data-x="253" x="231.7" y="372.5" width="42" height="42" rx="3" fill="none" stroke="#f4c21b" stroke-width="2"/><rect class="box" data-x="260" x="239" y="243.7" width="42" height="42" rx="3" fill="none" stroke="#f4c21b" stroke-width="2"/><rect class="box" data-x="279" x="258" y="418.3" width="42" height="42" rx="3" fill="none" stroke="#f4c21b" stroke-width="2"/><rect class="box" data-x="279" x="258.3" y="191.6" width="42" height="42" rx="3" fill="none" stroke="#f4c21b" stroke-width="2"/><rect class="box" data-x="286" x="264.5" y="157.6" width="42" height="42" rx="3" fill="none" stroke="#f4c21b" stroke-width="2"/><rect class="box" data-x="292" x="271.5" y="334.1" width="42" height="42" rx="3" fill="none" stroke="#f4c21b" stroke-width="2"/><rect class="box" data-x="309" x="288.5" y="371.5" width="42" height="42" rx="3" fill="none" stroke="#f4c21b" stroke-width="2"/><rect class="box" data-x="324" x="303.2" y="241" width="42" height="42" rx="3" fill="none" stroke="#f4c21b" stroke-width="2"/><rect class="box" data-x="325" x="304.5" y="167.2" width="42" height="42" rx="3" fill="none" stroke="#f4c21b" stroke-width="2"/><rect class="box" data-x="358" x="336.6" y="267.2" width="42" height="42" rx="3" fill="none" stroke="#f4c21b" stroke-width="2"/><rect class="box" data-x="360" x="339.2" y="170.9" width="42" height="42" rx="3" fill="none" stroke="#f4c21b" stroke-width="2"/><rect class="box" data-x="361" x="339.9" y="425.9" width="42" height="42" rx="3" fill="none" stroke="#f4c21b" stroke-width="2"/><rect class="box" data-x="375" x="354.3" y="366.9" width="42" height="42" rx="3" fill="none" stroke="#f4c21b" stroke-width="2"/><rect class="box" data-x="392" x="371.2" y="184.1" width="42" height="42" rx="3" fill="none" stroke="#f4c21b" stroke-width="2"/><rect class="box" data-x="405" x="383.6" y="259.1" width="42" height="42" rx="3" fill="none" stroke="#f4c21b" stroke-width="2"/><rect class="box" data-x="411" x="389.8" y="332" width="42" height="42" rx="3" fill="none" stroke="#f4c21b" stroke-width="2"/><rect class="box" data-x="413" x="392.4" y="214.8" width="42" height="42" rx="3" fill="none" stroke="#f4c21b" stroke-width="2"/><rect class="box" data-x="436" x="414.8" y="377.3" width="42" height="42" rx="3" fill="none" stroke="#f4c21b" stroke-width="2"/><rect class="box" data-x="436" x="415.2" y="472.1" width="42" height="42" rx="3" fill="none" stroke="#f4c21b" stroke-width="2"/><rect class="box" data-x="454" x="432.7" y="325.8" width="42" height="42" rx="3" fill="none" stroke="#f4c21b" stroke-width="2"/><rect class="box" data-x="466" x="445.4" y="409.6" width="42" height="42" rx="3" fill="none" stroke="#f4c21b" stroke-width="2"/><rect class="box" data-x="476" x="454.9" y="238.8" width="42" height="42" rx="3" fill="none" stroke="#f4c21b" stroke-width="2"/><rect class="box" data-x="481" x="460.2" y="369" width="42" height="42" rx="3" fill="none" stroke="#f4c21b" stroke-width="2"/><rect class="box" data-x="482" x="461.3" y="301" width="42" height="42" rx="3" fill="none" stroke="#f4c21b" stroke-width="2"/><rect class="box" data-x="504" x="483.4" y="403.3" width="42" height="42" rx="3" fill="none" stroke="#f4c21b" stroke-width="2"/><rect class="box" data-x="507" x="486.3" y="449.5" width="42" height="42" rx="3" fill="none" stroke="#f4c21b" stroke-width="2"/><rect class="box" data-x="512" x="491.3" y="244.9" width="42" height="42" rx="3" fill="none" stroke="#f4c21b" stroke-width="2"/><rect class="box" data-x="513" x="492.1" y="342.5" width="42" height="42" rx="3" fill="none" stroke="#f4c21b" stroke-width="2"/><rect class="box" data-x="523" x="502" y="287.6" width="42" height="42" rx="3" fill="none" stroke="#f4c21b" stroke-width="2"/><rect class="box" data-x="536" x="514.8" y="386.7" width="42" height="42" rx="3" fill="none" stroke="#f4c21b" stroke-width="2"/><rect class="box" data-x="590" x="569.1" y="254.5" width="42" height="42" rx="3" fill="none" stroke="#f4c21b" stroke-width="2"/><rect class="box" data-x="593" x="571.9" y="339.7" width="42" height="42" rx="3" fill="none" stroke="#f4c21b" stroke-width="2"/></g>
-    <g class="scan" opacity="0"><rect x="-60" y="136" width="60" height="384" fill="url(#scan-glow)"/><rect x="-1.5" y="136" width="3" height="384" fill="#f4c21b"/></g>
-    <path d="M12 174V148H38" fill="none" stroke="#fff" stroke-width="3"/><path d="M628 174V148H602" fill="none" stroke="#fff" stroke-width="3"/><path d="M12 482V508H38" fill="none" stroke="#fff" stroke-width="3"/><path d="M628 482V508H602" fill="none" stroke="#fff" stroke-width="3"/>
-  </g>
-  <g transform="translate(556 96)"><rect width="84" height="26" rx="13" fill="#24401c"/><text x="42" y="18" text-anchor="middle" fill="#fff" font-size="13" font-weight="600">Exemple</text></g>
-</svg>
-            <p class="scene-chip alert-chip">1 bête manque dans le lot Nord. Alerte envoyée.</p>
-          </div>
-        </article>
+  <!-- 5 · Démonstration des interfaces -->
+  <section class="section section--nuit" id="explication" aria-labelledby="explication-h">
+    <div class="conteneur demo">
+      <div class="demo__photo" data-revele><picture class="">
+      <source type="image/avif" srcset="assets/img/tablette-champ-640.avif 640w, assets/img/tablette-champ-960.avif 960w, assets/img/tablette-champ-1440.avif 1440w, assets/img/tablette-champ-2000.avif 2000w" sizes="(min-width: 1000px) 40vw, 100vw">
+      <source type="image/webp" srcset="assets/img/tablette-champ-640.webp 640w, assets/img/tablette-champ-960.webp 960w, assets/img/tablette-champ-1440.webp 1440w, assets/img/tablette-champ-2000.webp 2000w" sizes="(min-width: 1000px) 40vw, 100vw">
+      <img src="assets/img/tablette-champ-1440.jpg" srcset="assets/img/tablette-champ-640.jpg 640w, assets/img/tablette-champ-960.jpg 960w, assets/img/tablette-champ-1440.jpg 1440w, assets/img/tablette-champ-2000.jpg 2000w" sizes="(min-width: 1000px) 40vw, 100vw" width="1440" height="961" alt="Des mains tiennent une tablette au milieu d'une prairie." style="object-position:50% 50%" loading="lazy" decoding="async">
+    </picture></div>
+      <div class="demo__texte">
+        <div class="entete-section entete-section--clair" data-revele>
+          <p class="surtitre surtitre--clair">Les applis</p>
+          <h2 id="explication-h">Ce que vous voyez sur votre écran.</h2>
+          <p class="entete-section__intro">Un statut clair, des valeurs lisibles et une alerte quand il faut agir.</p>
+        </div>
+        <div class="demo__ecrans" data-revele data-ecrans>
+          <div class="ecran" data-ecran="troupeau">
+    <div class="ecran__tete"><span>GP Troupeau · Lot Nord</span><span class="etiquette-exemple">Exemple</span></div>
+    <p class="ecran__statut"><span class="point" aria-hidden="true"></span>Statut : données à jour</p>
+    <p class="ecran__grand"><span data-compte="47">47</span><span class="ecran__sur"> / 48</span></p>
+    <p class="ecran__legende">animaux détectés sur l’image</p>
+    <p class="ecran__alerte">Alerte · 1 animal à vérifier</p>
+  </div>
+          <div class="ecran" data-ecran="sol">
+    <div class="ecran__tete"><span>GP Sol · Parcelle Nord</span><span class="etiquette-exemple">Exemple</span></div>
+    <p class="ecran__statut"><span class="point" aria-hidden="true"></span>Statut : données à jour</p>
+    <dl class="ecran__mesures">
+      <div><dt>10 cm</dt><dd><span class="barre" aria-hidden="true"><span style="--v:0.55"></span></span><span class="ecran__valeur">22 % · 13 °C</span></dd></div>
+      <div><dt>30 cm</dt><dd><span class="barre" aria-hidden="true"><span style="--v:0.675"></span></span><span class="ecran__valeur">27 % · 12 °C</span></dd></div>
+      <div><dt>60 cm</dt><dd><span class="barre" aria-hidden="true"><span style="--v:0.775"></span></span><span class="ecran__valeur">31 % · 11 °C</span></dd></div>
+    </dl>
+    <p class="ecran__conseil"><span class="pastille pastille--vert">Attendre</span> L’eau est encore là à 30 et 60 cm.</p>
+  </div>
+        </div>
+        <p class="demo__note">Maquettes d’illustration : les valeurs affichées sont des exemples, pas des résultats clients.</p>
       </div>
     </div>
   </section>
 
-  <!-- PREUVES : passer data-preuves="masquee" à "visible" quand les vrais chiffres, la citation et les logos sont là. -->
-  <section class="section preuves" id="preuves" data-preuves="masquee" style="--h: 1" aria-labelledby="preuves-h">
-    <div class="wrap">
-      <div class="section-head">
-        <p class="t-label">Les résultats</p>
-        <h2 id="preuves-h">Ce que ça change sur les exploitations.</h2>
-      </div>
-      <dl class="figures">
-        <div class="figure"><dt>exploitations équipées</dt><dd><span class="slot">[CHIFFRE]</span></dd></div>
-        <div class="figure"><dt>d’eau économisée en moyenne</dt><dd><span class="slot">[CHIFFRE]</span> %</dd></div>
-        <div class="figure"><dt>bêtes comptées chaque jour</dt><dd><span class="slot">[CHIFFRE]</span></dd></div>
-        <div class="figure"><dt>parcelles suivies par les sondes</dt><dd><span class="slot">[CHIFFRE]</span></dd></div>
-      </dl>
-      <figure class="preuves__quote">
-        <blockquote>« <span class="slot">[CITATION D’UN CLIENT]</span> »</blockquote>
-        <figcaption class="preuves__who">
-          <!-- photo du client : remplacer la case par <img src="img/client.jpg" alt="[NOM]"> -->
-          <span class="photo-slot" data-photo-slot="client">Photo client</span>
-          <p><strong class="slot">[NOM]</strong><br><span class="slot">[EXPLOITATION]</span></p>
-        </figcaption>
-      </figure>
-      <ul class="logos" aria-label="Clients">
-        <li>Logo client</li><li>Logo client</li><li>Logo client</li><li>Logo client</li><li>Logo client</li><li>Logo client</li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="section application" id="application" aria-labelledby="application-h">
-    <div class="wrap">
-      <div class="section-head">
-        <p class="t-label">Pour qui</p>
+  <!-- 6 · Pour qui ? -->
+  <section class="section" id="application" aria-labelledby="application-h">
+    <div class="conteneur">
+      <div class="entete-section" data-revele>
+        <p class="surtitre">Pour qui</p>
         <h2 id="application-h">Pour ceux qui élèvent, cultivent ou s’organisent à plusieurs.</h2>
       </div>
       <ul class="profils">
-        <li class="profil">
-          <!-- photo à venir : remplacer le dessin par <img src="img/eleveurs.jpg" alt="…"> dans la même case -->
-          <div class="photo-slot" data-photo-slot="eleveurs"><svg viewBox="0 0 80 80" aria-hidden="true"><path d="M28 10h24a7 7 0 0 1 7 7v7l6 36a9 9 0 0 1-9 11H24a9 9 0 0 1-9-11l6-36v-7a7 7 0 0 1 7-7z" fill="#f4c21b"/><circle cx="40" cy="21" r="5" fill="#fff"/><text x="40" y="54" text-anchor="middle" font-family="Barlow, sans-serif" font-size="13" font-weight="600" fill="#24401c">0427</text></svg></div>
+        <li class="profil" data-revele>
+          <span class="profil__icone"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 14c-4-1-7 1-8 4 3 1 6 1 8-1"/><path d="M36 14c4-1 7 1 8 4-3 1-6 1-8-1"/><path d="M14 13c2-3 6-5 10-5s8 2 10 5v11c0 9-5 15-10 15s-10-6-10-15z"/><path d="M19 31c1.5 1.5 3 2 5 2s3.5-.5 5-2"/><circle cx="19" cy="21" r="1.6" class="plein"/><circle cx="29" cy="21" r="1.6" class="plein"/><rect x="31" y="15" width="6" height="7" rx="1.5" class="accent"/></svg></span>
           <h3>Éleveurs</h3>
-          <div class="logiciels"><span class="logiciel logiciel--troupeau">GP Troupeau</span><span class="logiciel logiciel--sol">GP Sol</span></div>
           <p>Le troupeau compté chaque jour sur les images de vos caméras, et une alerte dès qu’une bête manque.</p>
+          <p class="profil__logiciels"><span class="pastille">GP Troupeau</span><span class="pastille pastille--vert">GP Sol</span></p>
         </li>
-        <li class="profil">
-          <!-- photo à venir : remplacer le dessin par <img src="img/cultures.jpg" alt="…"> dans la même case -->
-          <div class="photo-slot" data-photo-slot="cultures"><svg viewBox="0 0 80 80" aria-hidden="true" fill="none" stroke="#24401c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M40 74V14"/><path d="M40 22c-7-1-11-6-11-12 7 0 11 5 11 12zM40 22c7-1 11-6 11-12-7 0-11 5-11 12zM40 36c-7-1-11-6-11-12 7 0 11 5 11 12zM40 36c7-1 11-6 11-12-7 0-11 5-11 12zM40 50c-7-1-11-6-11-12 7 0 11 5 11 12zM40 50c7-1 11-6 11-12-7 0-11 5-11 12z" fill="#f4c21b"/><path d="M10 74h60" stroke="#6b4226" stroke-width="3"/></svg></div>
+        <li class="profil" data-revele>
+          <span class="profil__icone"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 42V10"/><path d="M24 17c-5-1-8-5-8-9 5 0 8 4 8 9zM24 17c5-1 8-5 8-9-5 0-8 4-8 9zM24 27c-5-1-8-5-8-9 5 0 8 4 8 9zM24 27c5-1 8-5 8-9-5 0-8 4-8 9z" class="accent"/><path d="M8 42h32"/></svg></span>
           <h3>Grandes cultures</h3>
-          <div class="logiciels"><span class="logiciel logiciel--sol">GP Sol</span></div>
           <p>L’humidité de chaque parcelle, mesurée à trois profondeurs, pour semer et arroser au bon moment.</p>
+          <p class="profil__logiciels"><span class="pastille pastille--vert">GP Sol</span></p>
         </li>
-        <li class="profil">
-          <!-- photo à venir : remplacer le dessin par <img src="img/vergers.jpg" alt="…"> dans la même case -->
-          <div class="photo-slot" data-photo-slot="vergers"><svg viewBox="0 0 80 80" aria-hidden="true" fill="none" stroke="#24401c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M40 26c-6-6-24-5-24 15 0 16 11 29 19 29 3 0 4-2 5-2s2 2 5 2c8 0 19-13 19-29 0-20-18-21-24-15z" fill="#f4c21b"/><path d="M40 26c0-8 2-13 6-17"/><path d="M45 15c5-5 13-5 16-2-4 5-11 6-16 2z" fill="#4b7a3a" stroke="#24401c"/></svg></div>
+        <li class="profil" data-revele>
+          <span class="profil__icone"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 15c-4-4-15-3-15 9 0 10 7 17 12 17 2 0 2.5-1 3-1s1 1 3 1c5 0 12-7 12-17 0-12-11-13-15-9z" class="accent"/><path d="M24 15c0-4 1-7 4-9"/><path d="M28 10c3-3 8-3 10-1-3 3-7 4-10 1z"/></svg></span>
           <h3>Maraîchage et vergers</h3>
-          <div class="logiciels"><span class="logiciel logiciel--sol">GP Sol</span></div>
           <p>Des sondes au pied des rangs, pour arroser selon ce que boit la culture, pas selon l’heure.</p>
+          <p class="profil__logiciels"><span class="pastille pastille--vert">GP Sol</span></p>
         </li>
-        <li class="profil">
-          <!-- photo à venir : remplacer le dessin par <img src="img/cuma.jpg" alt="…"> dans la même case -->
-          <div class="photo-slot" data-photo-slot="cuma"><svg viewBox="0 0 80 80" aria-hidden="true" fill="none" stroke="#24401c" stroke-width="2.4" stroke-linejoin="round"><path d="M8 70V36l18-14 18 14v34z" fill="#fff"/><path d="M19 70V50h14v20"/><path d="M44 70V30h28v40z" fill="#f4c21b"/><path d="M44 30c0-8 6-14 14-14s14 6 14 14"/><path d="M44 44h28M44 57h28"/><path d="M4 70h72" stroke="#6b4226" stroke-width="3"/></svg></div>
+        <li class="profil" data-revele>
+          <span class="profil__icone"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 40V22l12-9 12 9v18z"/><path d="M13 40V30h8v10"/><path d="M29 40V18h14v22z" class="accent"/><path d="M29 18c0-4 3-7 7-7s7 3 7 7"/><path d="M29 26h14M29 33h14"/><path d="M3 40h42"/></svg></span>
           <h3>Coopératives et CUMA</h3>
-          <div class="logiciels"><span class="logiciel logiciel--troupeau">GP Troupeau</span><span class="logiciel logiciel--sol">GP Sol</span></div>
           <p>Pour équiper vos adhérents : des sondes et du comptage, exploitation par exploitation.</p>
+          <p class="profil__logiciels"><span class="pastille">GP Troupeau</span><span class="pastille pastille--vert">GP Sol</span></p>
         </li>
       </ul>
     </div>
   </section>
 
-  <section class="section equipement" id="equipement" aria-labelledby="equipement-h">
-    <div class="wrap">
-      <div class="equipe" data-steps>
-        <div class="equipe__head">
-          <p class="t-label">Comment on s’équipe</p>
-          <h2 id="equipement-h">Trois étapes, du premier appel à la première alerte.</h2>
-        </div>
-        <ol class="etapes">
-          <li class="etapes__rail" aria-hidden="true"><span class="etapes__fill"></span><svg class="etapes__sonde" viewBox="0 0 120 200" aria-hidden="true"><use href="#sonde" width="120" height="640"/></svg></li>
-          <li class="etape"><span class="etape__n" aria-hidden="true">1</span><h3>Vous nous décrivez l’exploitation.</h3><p>Le nombre de bêtes, les parcelles à suivre, les caméras ou le drone que vous avez déjà.</p></li>
-          <li class="etape"><span class="etape__n" aria-hidden="true">2</span><h3>Le matériel est posé.</h3><p><span class="slot">[MODE D’INSTALLATION]</span> Les sondes se plantent dans la parcelle, les caméras se raccordent à GP Troupeau.</p></li>
-          <li class="etape"><span class="etape__n" aria-hidden="true">3</span><h3>Les alertes arrivent sur votre téléphone.</h3><p>Une bête manque, une parcelle a soif : vous le savez sans aller voir.</p></li>
-        </ol>
+  <!-- 7 · Installation en 3 étapes -->
+  <section class="section section--claire" id="equipement" aria-labelledby="equipement-h">
+    <div class="conteneur">
+      <div class="entete-section entete-section--rangee" data-revele>
+        <div><p class="surtitre">Comment on s’équipe</p>
+        <h2 id="equipement-h">Trois étapes, du premier appel à la première alerte.</h2></div>
+        <a class="bouton bouton--vert" href="contact.html">Demander une démo<svg class="bouton__fleche" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg></a>
       </div>
+      <ol class="etapes">
+        <li data-revele><span class="etapes__n" aria-hidden="true">1</span><h3>Vous décrivez l’exploitation.</h3><p>Le nombre de bêtes, les parcelles à suivre, les caméras ou le drone que vous avez déjà.</p></li>
+        <li data-revele><span class="etapes__n" aria-hidden="true">2</span><h3>Le matériel est installé.</h3><p>Les sondes sont plantées dans vos parcelles, les caméras raccordées à GP Troupeau.</p></li>
+        <li data-revele><span class="etapes__n" aria-hidden="true">3</span><h3>Vous recevez mesures et alertes.</h3><p>Sur votre téléphone : une bête manque, une parcelle a soif, vous le savez sans aller voir.</p></li>
+      </ol>
     </div>
   </section>
-<section class="conclusion" aria-labelledby="close-h">
-    <div class="wrap">
-    <div class="closing__cta close--sonde">
-      <div class="section-head">
-        <h2 id="close-h">Équipez une première parcelle.</h2>
-        <p>Dites-nous ce que vous élevez et ce que vous cultivez. On vous montre GP Troupeau et GP Sol sur votre cas.</p>
-        <div class="btn-row"><a class="btn btn--primary btn--xl" href="contact.html">Demander une démonstration<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a></div>
+
+  <!-- Section « Preuves et réassurance » non affichée : aucun chiffre, témoignage ou logo vérifié n’est encore fourni (donnees.mjs → preuves). -->
+
+  <!-- 9 · Conclusion -->
+  <section class="conclusion" aria-labelledby="conclusion-h">
+    <div class="conclusion__photo"><picture class="">
+      <source type="image/avif" srcset="assets/img/bles-ardeche-640.avif 640w, assets/img/bles-ardeche-960.avif 960w, assets/img/bles-ardeche-1440.avif 1440w, assets/img/bles-ardeche-2000.avif 2000w" sizes="100vw">
+      <source type="image/webp" srcset="assets/img/bles-ardeche-640.webp 640w, assets/img/bles-ardeche-960.webp 960w, assets/img/bles-ardeche-1440.webp 1440w, assets/img/bles-ardeche-2000.webp 2000w" sizes="100vw">
+      <img src="assets/img/bles-ardeche-1440.jpg" srcset="assets/img/bles-ardeche-640.jpg 640w, assets/img/bles-ardeche-960.jpg 960w, assets/img/bles-ardeche-1440.jpg 1440w, assets/img/bles-ardeche-2000.jpg 2000w" sizes="100vw" width="1440" height="959" alt="Champs de blé dorés séparés par des haies, dans la campagne ardéchoise." style="object-position:50% 50%" loading="lazy" decoding="async">
+    </picture></div>
+    <div class="conclusion__voile" aria-hidden="true"></div>
+    <div class="conteneur conclusion__contenu" data-revele>
+      <h2 id="conclusion-h">Équipez une première parcelle.</h2>
+      <p>Dites-nous ce que vous élevez et ce que vous cultivez. On vous montre GP Troupeau et GP Sol sur votre cas.</p>
+      <div class="heros__actions">
+        <a class="bouton bouton--ambre bouton--grand" href="contact.html">Demander une démo<svg class="bouton__fleche" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg></a>
+        <a class="bouton bouton--verre bouton--grand" href="#solutions">Revoir les solutions</a>
       </div>
-      <div class="close__sonde"><svg viewBox="0 0 300 520" role="img" aria-label="La sonde GP Sol plantée, voyant allumé.">
-  <defs><clipPath id="clip-close"><rect x="0" y="150" width="300" height="370" rx="0"/></clipPath></defs>
-  <g clip-path="url(#clip-close)"><rect x="0" y="150" width="300" height="370" fill="#8a5a36"/><path d="M0 238.8 L18.8 239.4 L37.5 242.2 L56.3 240.5 L75 242.9 L93.8 245.1 L112.5 242.5 L131.3 239.2 L150 239.3 L168.8 246.6 L187.5 245.9 L206.3 239.6 L225 244.9 L243.8 239.4 L262.5 244.1 L281.3 242.2 L300 245.2 L300 520 L0 520 Z" fill="#6b4226"/><path d="M0 333.5 L18.8 338.7 L37.5 332.2 L56.3 339.1 L75 333.9 L93.8 333.7 L112.5 338.3 L131.3 333.4 L150 334.3 L168.8 338.4 L187.5 333.8 L206.3 338.8 L225 337.5 L243.8 333.4 L262.5 336.6 L281.3 332.7 L300 335.4 L300 520 L0 520 Z" fill="#4e2f1b"/><g><ellipse cx="52.6" cy="469.2" rx="5.1" ry="3.8" fill="#6e4a30"/><ellipse cx="216.6" cy="362.3" rx="3.3" ry="2.5" fill="#6e4a30"/><ellipse cx="59.1" cy="331.1" rx="2.9" ry="2.1" fill="#875b3a"/><ellipse cx="228.4" cy="387.2" rx="6.3" ry="4.6" fill="#6e4a30"/><ellipse cx="24.6" cy="258" rx="6.4" ry="4.7" fill="#875b3a"/><ellipse cx="263.2" cy="268.1" rx="1.6" ry="1.2" fill="#875b3a"/><ellipse cx="1.5" cy="420" rx="6.8" ry="5" fill="#6e4a30"/><ellipse cx="94" cy="404.2" rx="2.9" ry="2.1" fill="#6e4a30"/><ellipse cx="114.2" cy="467.6" rx="3.1" ry="2.3" fill="#6e4a30"/><ellipse cx="272.5" cy="385.1" rx="4.9" ry="3.7" fill="#6e4a30"/><ellipse cx="198.7" cy="484.4" rx="6.7" ry="5" fill="#6e4a30"/><ellipse cx="102.6" cy="375.9" rx="6.9" ry="5.1" fill="#6e4a30"/><ellipse cx="246.9" cy="383.2" rx="4.3" ry="3.2" fill="#6e4a30"/><ellipse cx="264.4" cy="377.1" rx="6.9" ry="5.1" fill="#6e4a30"/><ellipse cx="67.6" cy="320.8" rx="6.1" ry="4.5" fill="#875b3a"/><ellipse cx="104.7" cy="222.7" rx="4" ry="2.9" fill="#a37550"/><ellipse cx="229.6" cy="387" rx="5.7" ry="4.2" fill="#6e4a30"/><ellipse cx="7.4" cy="483.9" rx="4.8" ry="3.6" fill="#6e4a30"/><ellipse cx="184.9" cy="363.6" rx="2.5" ry="1.9" fill="#6e4a30"/><ellipse cx="183.9" cy="270.8" rx="3.6" ry="2.7" fill="#875b3a"/><ellipse cx="285.8" cy="231" rx="3.1" ry="2.3" fill="#a37550"/><ellipse cx="13" cy="255.5" rx="6.3" ry="4.7" fill="#875b3a"/><ellipse cx="27.9" cy="382.1" rx="6.5" ry="4.8" fill="#6e4a30"/><ellipse cx="1.3" cy="473.1" rx="1.8" ry="1.3" fill="#6e4a30"/><ellipse cx="182.3" cy="358.6" rx="6.5" ry="4.8" fill="#6e4a30"/><ellipse cx="64.1" cy="377.4" rx="5.4" ry="4" fill="#6e4a30"/><ellipse cx="288.1" cy="240" rx="1.4" ry="1" fill="#a37550"/><ellipse cx="88" cy="279.2" rx="5.1" ry="3.8" fill="#875b3a"/><ellipse cx="177.8" cy="290" rx="4.3" ry="3.2" fill="#875b3a"/><ellipse cx="118.9" cy="429" rx="4.5" ry="3.3" fill="#6e4a30"/><ellipse cx="43.2" cy="468.5" rx="3.7" ry="2.7" fill="#6e4a30"/><ellipse cx="272.1" cy="462.6" rx="2.5" ry="1.9" fill="#6e4a30"/><ellipse cx="81.2" cy="269.5" rx="6.8" ry="5" fill="#875b3a"/><ellipse cx="230.8" cy="432.2" rx="1.8" ry="1.3" fill="#6e4a30"/></g></g>
-  <path d="M0 150H300" stroke="#24401c" stroke-width="2" class="coupe__ground-line" pathLength="1"/><path d="M2 150q1.1 -4 2.3 -8M13.7 150q-0.3 -3.6 -0.6 -7.2M21.3 150q-1.3 -6.1 -2.6 -12.2M29.5 150q-1.4 -6.8 -2.8 -13.6M35.9 150q1 -4.1 2.1 -8.3M42.2 150q-1.2 -3.9 -2.3 -7.8M53 150q-1.3 -2.6 -2.5 -5.2M64.2 150q0.5 -3.5 1 -7M69.7 150q0.8 -3.4 1.5 -6.8M79.5 150q0.6 -5.5 1.1 -11.1M88.8 150q-0.2 -4.2 -0.4 -8.4M96.1 150q0.3 -5 0.7 -9.9M105.4 150q-0.4 -5.3 -0.8 -10.7M115.8 150q0.3 -5.5 0.5 -11M185 150q0.4 -3.4 0.8 -6.7M194.4 150q-0.9 -7.2 -1.9 -14.5M205.1 150q1.5 -7 3 -14M214.2 150q-0.7 -4.8 -1.4 -9.7M221.8 150q-1.2 -2.6 -2.3 -5.2M227.9 150q-1.1 -6 -2.1 -12M234.2 150q1 -4.6 2.1 -9.2M243.3 150q-0.6 -6.8 -1.1 -13.6M255.1 150q0.5 -5.9 1.1 -11.7M265.8 150q1.4 -6.4 2.7 -12.9M273.1 150q0 -5.7 0 -11.3M278.2 150q0.2 -4.1 0.3 -8.2M290 150q0.1 -6.3 0.3 -12.6M295.7 150q-1.4 -2.6 -2.8 -5.2" fill="none" stroke="#4b7a3a" stroke-width="1.6" stroke-linecap="round"/>
-  <use href="#sonde" x="115.2" y="44.4" width="69.6" height="371.2" />
-</svg></div>
-    </div>
     </div>
   </section>
 </main>
 
-<footer class="footer closing footer--dark ground-inverse footer--compact" id="contact" aria-label="Pied de page">
-  <div class="wrap">
-    <div class="closing__links">
-      <div class="footer__grid">
-        <div class="footer__brand">
-          <a class="nav__logo" href="index.html"><span class="mark" data-mark="stack" aria-hidden="true"></span>Agri GP</a>
-          <p class="footer__lede">Logiciels pour compter le bétail et lire le sol des parcelles.</p>
-          <!-- BADGES : remplacer chaque case par le badge officiel (kits marketing d'Apple et de Google), dans un lien vers la fiche de l'appli -->
-          <div class="footer__stores" aria-label="Applis mobiles">
-            <span class="store-slot"><span class="slot">[BADGE APP STORE]</span></span>
-            <span class="store-slot"><span class="slot">[BADGE GOOGLE PLAY]</span></span>
-          </div>
-          <!-- RÉSEAUX SOCIAUX : un lien par réseau, avec son icône officielle et un aria-label (« Agri GP sur LinkedIn ») -->
-          <p class="footer__social"><span class="slot">[RÉSEAUX SOCIAUX]</span></p>
-        </div>
-        <div class="footer__col"><h3>Logiciels</h3><ul><li><a href="gp-troupeau.html">GP Troupeau</a></li><li><a href="gp-sol.html">GP Sol</a></li><li><a href="index.html#application">Pour qui</a></li></ul></div>
-        <div class="footer__col"><h3>Ressources</h3><ul><li><a href="gp-sol.html#faq">FAQ GP Sol</a></li><li><a href="gp-troupeau.html#faq">FAQ GP Troupeau</a></li><li><a href="gp-sol.html#installation">Installer une sonde</a></li><li><a href="gp-troupeau.html#installation">Raccorder caméras et drone</a></li></ul></div>
-        <div class="footer__col"><h3>Entreprise</h3><ul><li><a href="index.html#probleme">À propos</a></li><li><a href="contact.html">Contact</a></li><li><a href="mentions-legales.html">Mentions légales</a></li><li><a href="confidentialite.html">Confidentialité</a></li></ul></div>
-        <div class="footer__col footer__support"><h3>Support</h3>
-          <address class="footer__contact">
-            <span><span class="footer__k">Horaires</span><span class="slot">[HORAIRES DU SUPPORT]</span></span>
-            <span><span class="footer__k">Téléphone</span><span class="slot">[TÉLÉPHONE]</span></span>
-            <span><span class="footer__k">E-mail</span><span class="slot">[E-MAIL]</span></span>
-            <span><span class="footer__k">Adresse</span><span class="slot">[ADRESSE]</span></span>
-          </address>
-        </div>
+<footer class="pied">
+  <div class="conteneur">
+    <div class="pied__grille">
+      <div class="pied__marque">
+        <a class="logo logo--clair" href="index.html"><svg class="logo__mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#173F2B"/><rect x="7" y="8" width="18" height="4.4" rx="2.2" fill="#E8A344"/><rect x="7" y="14" width="12.5" height="4.4" rx="2.2" fill="#E8A344"/><rect x="7" y="20" width="7" height="4.4" rx="2.2" fill="#E8A344"/></svg><span>Agri GP</span></a>
+        <p>Logiciels pour compter le bétail et lire le sol des parcelles.</p>
+        
       </div>
-      <div class="footer__legal">
-        <span>&copy; 2026 Agri GP</span>
+      <nav class="pied__col" aria-label="Logiciels"><h2>Logiciels</h2><ul><li><a href="gp-troupeau.html">GP Troupeau</a></li><li><a href="gp-sol.html">GP Sol</a></li><li><a href="index.html#application">Pour qui</a></li></ul></nav>
+      <nav class="pied__col" aria-label="Ressources"><h2>Ressources</h2><ul><li><a href="gp-sol.html#faq">FAQ GP Sol</a></li><li><a href="gp-troupeau.html#faq">FAQ GP Troupeau</a></li><li><a href="gp-sol.html#installation">Installer une sonde</a></li><li><a href="gp-troupeau.html#installation">Raccorder caméras et drone</a></li></ul></nav>
+      <nav class="pied__col" aria-label="Entreprise"><h2>Entreprise</h2><ul><li><a href="index.html#probleme">À propos</a></li><li><a href="contact.html">Contact</a></li><li><a href="mentions-legales.html">Mentions légales</a></li><li><a href="confidentialite.html">Confidentialité</a></li></ul></nav>
+      <div class="pied__col"><h2>Support</h2>
+        <ul class="pied__contact"><li><a href="contact.html">Écrire au support</a></li></ul>
       </div>
+    </div>
+    <div class="pied__bas">
+      <span>&copy; 2026 Agri GP</span>
+      <details class="pied__credits"><summary>Crédits photos</summary><p>Photographies publiées sous la licence Unsplash :</p><ul><li><a href="https://unsplash.com/photos/AxoNnnH1Y98">Héros de l'accueil</a> : Leon Ephraïm</li><li><a href="https://unsplash.com/photos/iZo0ZLGDhq0">Carte GP Troupeau</a> : Bernd Dittrich</li><li><a href="https://unsplash.com/photos/BN6iQEVN0ZQ">Carte GP Sol</a> : Adrian Infernus</li><li><a href="https://unsplash.com/photos/5mb398I76Jo">La personne au centre</a> : Tamas Pap</li><li><a href="https://unsplash.com/photos/GQnt3OceU_Y">Problème : une bête manque</a> : Pierre Goiffon, Saint-Baudille-de-la-Tour, France</li><li><a href="https://unsplash.com/photos/IQVFVH0ajag">Problème : on arrose à l'heure</a> : Dan Meyers</li><li><a href="https://unsplash.com/photos/djqwrpFx59A">Conclusion</a> : Jean-Luc Duchêne, Lagorce, Ardèche, France</li></ul></details>
     </div>
   </div>
 </footer>
-
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/CustomEase.min.js" defer></script>
-<script src="js/recit.js" defer></script>
-<script type="module" src="assets/system.js"></script>
-<script type="module" src="assets/motion/motion.js"></script>
-<script type="module" src="assets/layout/layout.js"></script>
+<script src="js/v2.js" defer></script>
 </body>
 </html>

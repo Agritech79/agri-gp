@@ -33,3 +33,6 @@ assets/ui/*
 !assets/ui/ui.js
 assets/motion/*.html
 assets/motion/meta.json
+
+# Documents de travail
+*.pdf
