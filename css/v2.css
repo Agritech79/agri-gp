@@ -242,6 +242,8 @@ p { text-wrap: pretty; }
 .conclusion__photo, .conclusion__voile { position: absolute; inset: 0; z-index: -1; }
 .conclusion__photo picture { height: 100%; }
 .conclusion__voile { background: linear-gradient(90deg, rgba(23, 63, 43, .9) 0%, rgba(23, 63, 43, .66) 50%, rgba(23, 63, 43, .3) 100%); }
+.conclusion__tel { margin-top: 22px; color: #D5E4D4; }
+.conclusion__tel a { color: #fff; font-weight: 600; }
 .conclusion__contenu { display: grid; gap: 22px; }
 .conclusion h2 { font-size: clamp(38px, 3.4vw + 18px, 68px); max-width: 15ch; }
 .conclusion p { font-size: var(--t-intro); max-width: 52ch; color: #E8F0E6; }
